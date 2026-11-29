@@ -1,0 +1,113 @@
+/* ===================================================
+   STUDIO DOCK: TACTILE PERSISTENT CONTROL BAR
+   =================================================== */
+
+.dockWrapper {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  pointer-events: none;
+  max-width: calc(100vw - 1.5rem);
+}
+
+.dock {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 9999px;
+  background-color: rgba(244, 241, 234, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.navItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9999px;
+  color: #111111;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: transform 0.15s ease-out, background-color 0.18s ease-out, color 0.18s ease-out;
+}
+
+.navItem:hover {
+  background-color: rgba(17, 17, 17, 0.08);
+}
+
+.navItem:active {
+  transform: scale(0.97);
+}
+
+.navItemActive {
+  background-color: #111111;
+  color: #f4f1ea;
+}
+
+.navItemActive:hover {
+  background-color: #111111;
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background-color: rgba(17, 17, 17, 0.14);
+}
+
+.soundBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  background-color: transparent;
+  color: #111111;
+  cursor: pointer;
+  transition: transform 0.15s ease-out, background-color 0.18s ease-out, color 0.18s ease-out, border-color 0.18s ease-out;
+}
+
+.soundBtn:hover {
+  background-color: rgba(17, 17, 17, 0.08);
+}
+
+.soundBtn:active {
+  transform: scale(0.95);
+}
+
+.soundBtnOn {
+  background-color: #e94f37;
+  border-color: #e94f37;
+  color: #ffffff;
+}
+
+.soundBtnOn:hover {
+  background-color: #d43d25;
+}
+
+@media (max-width: 600px) {
+  .label {
+    display: none;
+  }
+
+  .navItem {
+    padding: 8px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navItem,
+  .soundBtn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
