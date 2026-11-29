@@ -149,6 +149,71 @@
   transform: translateX(70%) rotate(8deg) translateY(0px);
 }
 
+/* ================= LOCKED / COMING SOON CARD STYLES ================= */
+.lockedCard {
+  cursor: not-allowed !important;
+  opacity: 0.88;
+  position: relative;
+}
+
+.lockedCard:hover {
+  transform: none !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05) !important;
+}
+
+.lockedOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 13, 16, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+  border-radius: inherit;
+  transition: all 0.3s ease;
+}
+
+.lockedCard:hover .lockedOverlay {
+  background: rgba(12, 13, 16, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.lockedPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(20, 21, 26, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 14px 35px -5px rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lockedPill svg {
+  color: #fbbf24;
+}
+
+.lockedIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fbbf24;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+
 @media (max-width: 768px) {
   .hero {
     padding: 4rem 2rem 1rem;

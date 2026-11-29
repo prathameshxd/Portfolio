@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Lock } from 'lucide-react';
 import { useStudio } from '../context/StudioContext';
 import styles from './FeaturedWork.module.css';
 
@@ -95,7 +95,10 @@ export default function FeaturedWork() {
               <div className={styles.cardLeft}>
                 <div className={styles.tagRow}>
                   <span className={styles.indexTag}>01 / 02</span>
-                  <span className={styles.tagPillMuted}>CASE STUDY · PRODUCT &amp; UX</span>
+                  <span className={styles.labBadge}>
+                    <Lock size={12} />
+                    IN THE LAB · COMING SOON
+                  </span>
                 </div>
 
                 <h3 className={styles.projectTitle}>Session App</h3>
@@ -112,15 +115,10 @@ export default function FeaturedWork() {
                 </div>
 
                 <div className={styles.cardFooter}>
-                  <Link
-                    to="/projects/session"
-                    onClick={() => triggerSound('pop')}
-                    className={styles.caseStudyBtn}
-                    data-cursor-hover="true"
-                  >
-                    <span>Read Case Study</span>
-                    <ArrowUpRight size={15} />
-                  </Link>
+                  <div className={styles.comingSoonTag}>
+                    <Lock size={13} />
+                    <span>In The Lab · Coming Soon</span>
+                  </div>
                 </div>
               </div>
 

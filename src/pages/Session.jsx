@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import { useStudio } from '../context/StudioContext';
