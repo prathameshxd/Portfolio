@@ -6,9 +6,12 @@ import Layout from './components/Layout';
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 import Loader from './components/Loader';
+import StudioDock from './components/StudioDock';
+import { StudioProvider } from './context/StudioContext';
 import Home from './pages/Home';
 
 const Work = lazy(() => import('./pages/Work'));
+const Session = lazy(() => import('./pages/Session'));
 const PathParcel = lazy(() => import('./pages/PathParcel'));
 const Contact = lazy(() => import('./pages/Contact'));
 const About = lazy(() => import('./pages/About'));
@@ -37,6 +40,16 @@ function AnimatedRoutes() {
               <PageWrapper>
                 <Suspense fallback={<Loader />}>
                   <Work />
+                </Suspense>
+              </PageWrapper>
+            } 
+          />
+          <Route 
+            path="projects/session" 
+            element={
+              <PageWrapper>
+                <Suspense fallback={<Loader />}>
+                  <Session />
                 </Suspense>
               </PageWrapper>
             } 
@@ -197,13 +210,14 @@ export default function App() {
   const [loading, setLoading] = useState(true);
 
   return (
-    <>
+    <StudioProvider>
       <AnimatePresence mode="wait">
         {loading && <Preloader key="preloader" onComplete={() => setLoading(false)} />}
       </AnimatePresence>
       {!loading && <AnimatedRoutes />}
+      {!loading && <StudioDock />}
       <Analytics />
       <CustomCursor />
-    </>
+    </StudioProvider>
   );
 }

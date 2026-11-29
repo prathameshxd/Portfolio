@@ -1,0 +1,399 @@
+/* ===================================================
+   FEATURED WORK: STICKY DEPTH STACK + SCROLL CHOREOGRAPHY
+   =================================================== */
+
+.workSection {
+  width: 100%;
+  padding: 5.5rem 3rem 6rem 3rem;
+  background-color: #f4f1ea;
+  color: #111111;
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+/* ================= HEADER & SCROLL RAIL ================= */
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.sectionMono {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e94f37;
+  margin-bottom: 0.5rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.progressTrackWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progressNum {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+.progressTrack {
+  width: 64px;
+  height: 3px;
+  border-radius: 9999px;
+  background-color: rgba(17, 17, 17, 0.14);
+  overflow: hidden;
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  background-color: #e94f37;
+  transform-origin: left center;
+}
+
+.allWorkLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform 0.15s ease-out, border-color 0.2s ease-out, background-color 0.2s ease-out;
+}
+
+.allWorkLink:hover {
+  border-color: #111111;
+  background-color: #ffffff;
+}
+
+.allWorkLink:active {
+  transform: scale(0.97);
+}
+
+/* ================= STICKY DEPTH STACK ================= */
+
+.stackStage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18vh;
+  padding-bottom: 4rem;
+}
+
+.stickySlot {
+  position: sticky;
+  top: 96px;
+  z-index: 1;
+}
+
+.slotSecond {
+  top: 116px;
+  z-index: 2;
+}
+
+.projectCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2.5rem;
+  padding: 2.5rem;
+  border-radius: 24px;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  background-color: #ffffff;
+  box-shadow: 0 24px 60px rgba(17, 17, 17, 0.08);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.sessionCard {
+  background-color: #101319;
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.22);
+}
+
+.pathParcelCard {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.depthVeil {
+  position: absolute;
+  inset: 0;
+  background-color: #05070b;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* ================= LEFT CONTENT ================= */
+
+.cardLeft {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15rem;
+  z-index: 2;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.indexTag,
+.tagPillMuted,
+.labBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.indexTag {
+  background-color: #e94f37;
+  color: #ffffff;
+}
+
+.tagPillMuted {
+  border: 1px solid rgba(17, 17, 17, 0.15);
+  color: rgba(17, 17, 17, 0.72);
+}
+
+.labBadge {
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.labPulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.projectTitle {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.projectSummary {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  opacity: 0.8;
+  max-width: 500px;
+}
+
+.metaPillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.metaChip {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  background-color: rgba(17, 17, 17, 0.05);
+  border: 1px solid rgba(17, 17, 17, 0.09);
+}
+
+.sessionCard .metaChip {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+}
+
+.cardFooter {
+  margin-top: 0.4rem;
+}
+
+.comingSoonNote {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 9999px;
+  background-color: #111111;
+  color: #f4f1ea;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: transform 0.15s ease-out, background-color 0.2s ease-out;
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  background-color: #e94f37;
+}
+
+.primaryCta:active {
+  transform: scale(0.97);
+}
+
+/* ================= RIGHT VISUAL STAGES ================= */
+
+.cardRight {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.thumbnailFrame {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #0b1220;
+}
+
+.sessionThumbnail {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* PathParcel Fanned 3-Screen Scroll Composition */
+.mockupFanStage {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  border-radius: 18px;
+  background-color: #eae5d9;
+  border: 1px solid rgba(17, 17, 17, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1.5rem;
+}
+
+.fanMockup {
+  position: absolute;
+  max-height: 290px;
+  width: auto;
+  border-radius: 18px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.2);
+  object-fit: contain;
+  will-change: transform;
+}
+
+.fanLeft {
+  z-index: 1;
+  max-height: 255px;
+  opacity: 0.92;
+}
+
+.fanCenter {
+  z-index: 3;
+  max-height: 300px;
+}
+
+.fanRight {
+  z-index: 2;
+  max-height: 255px;
+  opacity: 0.92;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 960px) {
+  .stackStage {
+    gap: 2rem;
+    padding-bottom: 1rem;
+  }
+
+  .stickySlot,
+  .slotSecond {
+    position: relative;
+    top: 0;
+  }
+
+  .projectCard {
+    grid-template-columns: 1fr;
+    padding: 1.75rem;
+  }
+
+  .progressTrackWrap {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .workSection {
+    padding: 4rem 1.25rem;
+  }
+
+  .mockupFanStage {
+    min-height: 290px;
+  }
+
+  .fanMockup {
+    max-height: 230px;
+  }
+
+  .fanLeft,
+  .fanRight {
+    max-height: 195px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .allWorkLink,
+  .primaryCta {
+    transition: none !important;
+    transform: none !important;
+  }
+}
