@@ -322,7 +322,7 @@ export default function SessionUiKit() {
             </div>
 
             {/* Two Compact Workspace Folder Cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div className={styles.uikitTwoColSub}>
               {[
                 { id: 'brand', name: 'Brand Refresh', meta: '18 items · Updated today', status: 'Cleans up in 7 days', color: '#4fae95' },
                 { id: 'ux2', name: 'UX Research', meta: '9 items · Opened today', status: 'Cleans up in 3 days', color: '#7b95ff' },
@@ -468,14 +468,11 @@ export default function SessionUiKit() {
             </span>
 
             <div
+              className={styles.uikitDockBar}
               style={{
                 background: 'rgba(32, 32, 32, 0.9)',
-                border: '1px solid #2a2a2a',
-                borderRadius: '999px',
-                padding: '0.4rem',
-                display: 'inline-flex',
-                gap: '0.35rem',
-                margin: '1.5rem 0',
+                margin: '1.5rem auto',
+                maxWidth: '100%',
               }}
             >
               {[
@@ -492,20 +489,13 @@ export default function SessionUiKit() {
                       triggerSound('tick');
                       setActiveNavTab(label);
                     }}
+                    className={styles.uikitDockTab}
                     style={{
                       position: 'relative',
                       background: 'transparent',
                       border: 'none',
-                      padding: '0.6rem 1.25rem',
-                      borderRadius: '999px',
                       color: isSel ? '#7b95ff' : '#9b9b9b',
                       fontFamily: 'inherit',
-                      fontSize: '0.88rem',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.45rem',
                       zIndex: 2,
                     }}
                   >
@@ -794,7 +784,7 @@ export default function SessionUiKit() {
             <div className={styles.uiKitSolidBox}>
               <span className={styles.uiKitBoxTitle}>07 / Canvas tools</span>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+              <div className={styles.canvasToolsTwoCol}>
                 {/* Format a block */}
                 <div
                   style={{

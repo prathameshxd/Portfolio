@@ -120,6 +120,63 @@ function HiFiBoardHeader({ eyebrow, title, description }) {
   );
 }
 
+/* Mobile-first interactive switcher + callout stack for each Hi-Fi board */
+function HiFiMobileShowcase({ screens, callouts = [], extra = null }) {
+  const { triggerSound } = useStudio();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const current = screens[activeIdx] || screens[0];
+
+  return (
+    <div className={styles.mobileHifiStage}>
+      {screens.length > 1 && (
+        <div className={styles.mobileHifiTabs} role="tablist" aria-label="Screen state selector">
+          {screens.map((scr, idx) => (
+            <button
+              key={scr.tabLabel}
+              type="button"
+              role="tab"
+              aria-selected={activeIdx === idx}
+              onClick={() => {
+                triggerSound('tick');
+                setActiveIdx(idx);
+              }}
+              className={`${styles.mobileHifiTab} ${
+                activeIdx === idx ? styles.mobileHifiTabActive : ''
+              }`}
+            >
+              {scr.tabLabel}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className={styles.mobileHifiPhoneWrap}>
+        <img src={current.src} alt={current.alt} className={styles.mobileHifiPhoneImg} />
+        {(current.tag || current.title) && (
+          <div className={styles.mobileHifiCaption}>
+            {current.tag && <span>{current.tag}</span>}
+            {current.title && <h4>{current.title}</h4>}
+            {current.desc && <p>{current.desc}</p>}
+          </div>
+        )}
+      </div>
+
+      {extra}
+
+      {callouts.length > 0 && (
+        <div className={styles.mobileCalloutList}>
+          {callouts.map((c) => (
+            <div key={c.title} className={styles.mobileCalloutItem}>
+              <h4>{c.title}</h4>
+              <p>{c.desc}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function SessionHiFi() {
   const { triggerSound } = useStudio();
   const [homeHoverState, setHomeHoverState] = useState(null);
@@ -196,6 +253,35 @@ export default function SessionHiFi() {
             </div>
           ))}
         </div>
+
+        <HiFiMobileShowcase
+          screens={[
+            {
+              tabLabel: '01 · Capture',
+              src: '/images/hifi-ob1.png',
+              alt: 'Onboarding screen 1 — Collect without stopping',
+              tag: '01 · CAPTURE',
+              title: 'Collect without stopping',
+              desc: 'Save references while researching, without pausing to organize them.',
+            },
+            {
+              tabLabel: '02 · Clear',
+              src: '/images/hifi-ob2.png',
+              alt: 'Onboarding screen 2 — A window you can see',
+              tag: '02 · CLEAR',
+              title: 'A window you can see',
+              desc: 'The 7-day tile makes retention concrete. Choose 1, 3, 7 days or custom.',
+            },
+            {
+              tabLabel: '03 · Keep',
+              src: '/images/hifi-ob3.png',
+              alt: 'Onboarding screen 3 — Stash is a choice',
+              tag: '03 · KEEP',
+              title: 'Stash is a choice',
+              desc: 'Everything clears on its own. Only what the user saves to Stash stays.',
+            },
+          ]}
+        />
       </section>
 
       {/* =================================================================
@@ -305,6 +391,45 @@ export default function SessionHiFi() {
             </div>
           ))}
         </div>
+
+        <HiFiMobileShowcase
+          screens={[
+            {
+              tabLabel: 'Active Session',
+              src: '/images/hifi-active.png',
+              alt: 'State 03 — Active session running',
+              tag: 'STATE 03',
+              title: 'Session running',
+              desc: 'Live controls appear in place.',
+            },
+            {
+              tabLabel: 'Empty Home',
+              src: '/images/hifi-empty.png',
+              alt: 'State 01 — Empty home',
+              tag: 'STATE 01',
+              title: 'No research yet',
+              desc: 'One question, one button.',
+            },
+            {
+              tabLabel: 'Workspaces Ready',
+              src: '/images/hifi-home.png',
+              alt: 'State 02 — Workspaces ready',
+              tag: 'STATE 02',
+              title: 'Workspaces ready',
+              desc: 'Recents show exactly when they clear.',
+            },
+          ]}
+          callouts={[
+            {
+              title: 'A live session card',
+              desc: 'The active workspace rises to the top with its clear-time and a status badge.',
+            },
+            {
+              title: 'Continue or stop, one tap',
+              desc: 'A primary action to resume and a secondary one to end. No menu to dig through.',
+            },
+          ]}
+        />
       </section>
 
       {/* =================================================================
@@ -416,6 +541,67 @@ export default function SessionHiFi() {
             <p>Nothing stands between the user and collecting.</p>
           </div>
         </div>
+
+        <HiFiMobileShowcase
+          screens={[
+            {
+              tabLabel: 'Ephemeral Setup',
+              src: '/images/hifi-setup.png',
+              alt: 'New research setup modal sheet',
+              tag: 'THE WHOLE SETUP',
+              title: 'One sheet, one button',
+              desc: 'Nothing stands between the user and collecting.',
+            },
+          ]}
+          extra={
+            <div className={styles.mobileCompCard} style={{ padding: '1rem' }}>
+              <div className={styles.setupDaysRow} style={{ justifyContent: 'flex-start' }}>
+                {[1, 3, 7].map((day) => {
+                  const isSel = selectedDayTile === day;
+                  return (
+                    <button
+                      key={day}
+                      type="button"
+                      onClick={() => {
+                        triggerSound('pop');
+                        setSelectedDayTile(day);
+                      }}
+                      className={`${styles.setupDayTile} ${
+                        isSel ? styles.setupDayTileActive : ''
+                      }`}
+                    >
+                      {day}
+                    </button>
+                  );
+                })}
+              </div>
+              <span
+                className={styles.hifiCaptionEyebrow}
+                style={{ textAlign: 'left', marginTop: 10, display: 'block' }}
+              >
+                {selectedDayTile === 1
+                  ? '1 DAY — QUICK SPRINT'
+                  : selectedDayTile === 3
+                  ? 'DAYS — OR A CUSTOM WINDOW'
+                  : '7 DAYS — DEEP DISCOVERY'}
+              </span>
+            </div>
+          }
+          callouts={[
+            {
+              title: "Name it, or don't",
+              desc: 'The research name is optional, so starting is never blocked by a blank field.',
+            },
+            {
+              title: 'Clear-time, chosen up front',
+              desc: 'Presets for 1, 3 or 7 days plus a custom window. Three days is preselected.',
+            },
+            {
+              title: 'One tap to begin',
+              desc: 'Collection starts the moment you tap. One workspace at a time, and you can stop anytime.',
+            },
+          ]}
+        />
       </section>
 
       {/* =================================================================
@@ -532,6 +718,66 @@ export default function SessionHiFi() {
             </div>
           ))}
         </div>
+
+        <HiFiMobileShowcase
+          screens={[
+            {
+              tabLabel: 'Copy Text',
+              src: '/images/hifi-text-capture.png',
+              alt: 'Passive text copy capture with confirmation toast',
+              tag: 'TEXT',
+              title: 'Copy text',
+              desc: 'A toast confirms it.',
+            },
+            {
+              tabLabel: 'Screenshot',
+              src: '/images/hifi-screenshot-capture.png',
+              alt: 'Passive screenshot capture with confirmation toast',
+              tag: 'SCREENSHOT',
+              title: 'Take a screenshot',
+              desc: 'A toast confirms it too.',
+            },
+          ]}
+          extra={
+            <div
+              className={styles.mobileCompCard}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1rem',
+                padding: '0.9rem 1.1rem',
+              }}
+            >
+              <div>
+                <span className={styles.hifiCaptionEyebrow} style={{ textAlign: 'left', marginBottom: 4 }}>
+                  SAME WORKSPACE
+                </span>
+                <div className={styles.workspaceChip}>AI Writing Suite</div>
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <div className={styles.noSwitchBig} style={{ fontSize: '1.75rem', lineHeight: 1 }}>
+                  0
+                </div>
+                <span style={{ fontSize: '0.72rem', color: '#6b7280' }}>App switches</span>
+              </div>
+            </div>
+          }
+          callouts={[
+            {
+              title: "Copy, and it's kept",
+              desc: 'Select text on any page and copy it. Session adds it to the active workspace without a context switch.',
+            },
+            {
+              title: 'Passive by design',
+              desc: 'Capture runs while the browser stays in front. No folder to pick and nothing to name.',
+            },
+            {
+              title: 'Confirmation, not interruption',
+              desc: 'A compact toast says what was saved and where, so the page stays readable underneath.',
+            },
+          ]}
+        />
       </section>
 
       {/* =================================================================
@@ -617,6 +863,37 @@ export default function SessionHiFi() {
             elbowX={980}
           />
         </div>
+
+        <HiFiMobileShowcase
+          screens={[
+            {
+              tabLabel: 'Workspace',
+              src: '/images/hifi-workspace.png',
+              alt: 'Session workspace editor with captures and compact toolbar',
+              tag: 'WORKSPACE',
+              title: 'One living research note',
+              desc: 'Captured screenshots, snippets, and your notes side by side.',
+            },
+          ]}
+          callouts={[
+            {
+              title: 'Always know the state',
+              desc: 'A banner shows Collecting, All changes saved and days left, with Stop one tap away.',
+            },
+            {
+              title: 'Captures arrive in the note',
+              desc: 'Screenshots land inside the workspace as blocks, right next to your own text.',
+            },
+            {
+              title: 'Stop is one tap away',
+              desc: 'End the session from the same banner, then review what you collected before it clears.',
+            },
+            {
+              title: 'Edit in place',
+              desc: 'A compact toolbar covers undo, redo, text style, links and lists without leaving the note.',
+            },
+          ]}
+        />
       </section>
 
       {/* =================================================================
@@ -726,6 +1003,45 @@ export default function SessionHiFi() {
             </div>
           ))}
         </div>
+
+        <HiFiMobileShowcase
+          screens={[
+            {
+              tabLabel: 'Stash',
+              src: '/images/hifi-stash.png',
+              alt: 'Stash library screen with color-coded countdowns',
+              tag: 'STASH',
+              title: 'Keep what matters',
+              desc: 'Search, filter, favourite.',
+            },
+            {
+              tabLabel: 'Profile',
+              src: '/images/hifi-profile.png',
+              alt: 'Profile defaults and cleanup privacy controls',
+              tag: 'PROFILE',
+              title: 'Control what clears',
+              desc: 'Defaults, reminders, privacy.',
+            },
+          ]}
+          callouts={[
+            {
+              title: 'Find it by state',
+              desc: 'Search plus All, Recent and Favourites. Every workspace shows its days left, colour-coded by urgency.',
+            },
+            {
+              title: 'Days left, always visible',
+              desc: 'Nothing is kept by accident: each workspace says exactly when it clears.',
+            },
+            {
+              title: 'Cleanup rules live in Profile',
+              desc: 'Auto-cleanup sets the default window, with reminders before research expires.',
+            },
+            {
+              title: 'Privacy, stated plainly',
+              desc: 'Permissions and temporary storage sit one tap away, so users see what Session holds.',
+            },
+          ]}
+        />
       </section>
 
       {/* =================================================================
@@ -806,6 +1122,10 @@ export default function SessionHiFi() {
                 className={styles.closingPhoneRight}
                 whileHover={{ y: -14, rotate: 2 }}
               />
+            </div>
+
+            <div className={styles.mobileClosingPhone}>
+              <img src="/images/hifi-active.png" alt="Session active home" />
             </div>
           </div>
         </div>

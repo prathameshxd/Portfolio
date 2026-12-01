@@ -2090,6 +2090,412 @@
   filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.5));
 }
 
+/* ================= MOBILE UTILITY & RESPONSIVE HELPERS ================= */
+
+.mobileOnly {
+  display: none;
+}
+
+.desktopOnly {
+  display: block;
+}
+
+.surveyArrowSvg,
+.interviewArrowSvg,
+.prioritySplinesSvg {
+  display: block;
+}
+
+.uikitTwoColSub {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.canvasToolsTwoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.uikitDockBar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #141414;
+  border-radius: 999px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #262626;
+  gap: 0.35rem;
+}
+
+.uikitDockTab {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+/* Mobile Interactive Cards & Switchers */
+.mobilePillTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.mobilePillBtn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #ffffff;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  transition: all 0.2s ease;
+}
+
+.mobilePillBtnActive {
+  background: #4f72f8;
+  color: #ffffff;
+  border-color: #4f72f8;
+  box-shadow: 0 6px 16px rgba(79, 114, 248, 0.22);
+}
+
+.mobileCompCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.04);
+}
+
+.mobileCompHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.mobileCompList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.mobileCompRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.mobileCompRow:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.mobileCompRowLabel {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.mobileCompRowHighlight {
+  background: rgba(79, 114, 248, 0.06);
+  border: 1px solid rgba(79, 114, 248, 0.16);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  border-bottom: none;
+}
+
+.mobileCompRowHighlight .mobileCompRowLabel {
+  color: #4f72f8;
+}
+
+.mobileCompRowValue {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+.mobileEmpathyAvatarRow {
+  display: none;
+  align-items: center;
+  gap: 0.85rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 0.45rem 1rem 0.45rem 0.5rem;
+  width: fit-content;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+}
+
+.mobileEmpathyAvatarRow img {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.mobileEmpathyAvatarRow strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #111827;
+}
+
+.mobileEmpathyAvatarRow span {
+  display: block;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.mobileJourneyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.mobileJourneyBlock {
+  background: #f8faff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+}
+
+.mobileJourneyBlock strong {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  margin-bottom: 0.35rem;
+}
+
+.mobileJourneyBlock p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #1f2937;
+}
+
+.mobileJourneyOpp {
+  background: rgba(79, 114, 248, 0.07);
+  border-color: rgba(79, 114, 248, 0.22);
+}
+
+.mobileJourneyOpp strong {
+  color: #4f72f8;
+}
+
+.mobileTreeWrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 1.25rem;
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.04);
+}
+
+.mobileTreeRoot {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.mobileTreeGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.mobileTreeBranch {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.mobileTreeChildren {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid #d1d5db;
+}
+
+.mobileTreeSubGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mobileTreeNested {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-left: 0.75rem;
+  border-left: 1.5px dashed #cbd5e1;
+}
+
+.mobileFlowSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mobileFlowArrow {
+  display: flex;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Mobile Hi-Fi Showcase */
+.mobileHifiStage {
+  display: none;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.mobileHifiTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mobileHifiTab {
+  all: unset;
+  cursor: pointer;
+  padding: 0.46rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #ffffff;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  transition: all 0.2s ease;
+}
+
+.mobileHifiTabActive {
+  background: #3d63ff;
+  color: #ffffff;
+  border-color: #3d63ff;
+  box-shadow: 0 6px 16px rgba(61, 99, 255, 0.24);
+}
+
+.mobileHifiPhoneWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 0.75rem;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 45%, rgba(91, 124, 255, 0.14) 0%, rgba(247, 249, 255, 0.85) 68%, #f8fafd 100%);
+  border: 1px solid #e6ebf5;
+}
+
+.mobileHifiPhoneImg {
+  width: min(260px, 76vw);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 38px rgba(17, 24, 39, 0.15));
+}
+
+.mobileHifiCaption {
+  margin-top: 0.9rem;
+  text-align: center;
+  max-width: 300px;
+}
+
+.mobileHifiCaption span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4f72f8;
+  margin-bottom: 0.2rem;
+}
+
+.mobileHifiCaption h4 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.mobileHifiCaption p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.mobileCalloutList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobileCalloutItem {
+  background: #ffffff;
+  border: 1px solid #e6ebf5;
+  border-left: 3px solid #4f72f8;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.04);
+}
+
+.mobileCalloutItem h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.mobileCalloutItem p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.mobileClosingPhone {
+  display: none;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.mobileClosingPhone img {
+  width: min(250px, 72vw);
+  height: auto;
+  filter: drop-shadow(0 20px 42px rgba(0, 0, 0, 0.45));
+}
+
 /* ================= RESPONSIVE ================= */
 
 @media (max-width: 1024px) {
@@ -2110,6 +2516,9 @@
   }
   .prioritiesStage {
     grid-template-columns: 1fr;
+  }
+  .prioritySplinesSvg {
+    display: none;
   }
   .priorityLavender,
   .priorityThird {
@@ -2138,32 +2547,127 @@
 }
 
 @media (max-width: 768px) {
-  .sectionInner {
-    padding: 4rem 1.25rem;
-  }
-  .hifiBoard {
-    padding: 1.5rem 1.25rem 2rem;
-    overflow-x: auto;
-  }
-  .hifiStage1200 {
-    min-width: 820px;
-  }
-  .closingInner {
-    padding: 0 1.25rem;
-  }
-  .closingPhonesStage {
+  .desktopOnly {
     display: none;
   }
-  .metaGrid2x2,
-  .stickyNotesRow,
-  .interviewCardsRow {
-    grid-template-columns: 1fr;
+  .mobileOnly {
+    display: block;
+  }
+  .mobileEmpathyAvatarRow {
+    display: flex;
+  }
+  .mobileHifiStage,
+  .mobileClosingPhone {
+    display: flex;
+  }
+
+  /* Hero */
+  .heroStage {
+    min-height: auto;
+    padding-top: 1.5rem;
+    padding-bottom: 0;
+  }
+  .heroTopBar {
+    padding: 0 1.25rem;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .heroWordmark {
+    font-size: clamp(3.6rem, 21vw, 6.2rem);
+    margin-top: 1.5rem;
+  }
+  .phonesTrioStage {
+    margin-top: -0.75rem;
+    gap: 0.35rem;
+    padding: 0 0.75rem;
+  }
+  .phoneSideWrap {
+    width: 28%;
+    min-width: 88px;
+  }
+  .phoneCenterWrap {
+    width: 39%;
+    min-width: 120px;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Base sections & typography */
+  .sectionInner {
+    padding: 3rem 1.15rem;
+  }
+  .aboutCard,
+  .pcCard,
+  .paletteCard,
+  .uiKitDashedBox,
+  .uiKitSolidBox,
+  .personaCard,
+  .journeyBoard {
+    padding: 1.35rem 1.15rem;
+    border-radius: 18px;
+  }
+  .reactionPhotoBox {
+    height: 220px;
+  }
+
+  /* Survey & Interview */
+  .surveyHeader {
+    text-align: left;
+    margin-bottom: 1.5rem;
+  }
+  .surveyArrowSvg,
+  .interviewArrowSvg {
+    display: none;
+  }
+  .surveyIntroRow {
+    justify-content: flex-start;
+  }
+  .suggestBanner {
+    padding: 1.15rem 1.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+  .interviewHeroRow {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .interviewTiltCard {
+    transform: none !important;
+  }
+
+  /* Persona & Empathy Map */
+  .personaIdentity {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .personaAvatar {
+    width: 88px;
+    height: 88px;
   }
   .empathyContainer {
     grid-template-columns: 1fr;
   }
+  .empathyQuad {
+    padding: 1.25rem 1.1rem;
+    border-right: none;
+    border-bottom: 1px solid #d1d5db;
+  }
+  .empathyQuad:last-child {
+    border-bottom: none;
+  }
   .empathyCenterAvatar {
     display: none;
+  }
+
+  /* Grids */
+  .metaGrid2x2,
+  .stickyNotesRow,
+  .interviewCardsRow,
+  .uikitTwoColSub,
+  .canvasToolsTwoCol {
+    grid-template-columns: 1fr;
   }
   .processDesktopStage {
     display: none;
@@ -2171,14 +2675,200 @@
   .processMobileGrid {
     display: grid;
   }
-  .phonesTrioStage {
-    margin-top: -1rem;
-    gap: 0.5rem;
+
+  /* Wireframes & Diagrams */
+  .wireframeToolbar {
+    padding: 0.85rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.65rem;
   }
-  .phoneCenterWrap {
-    margin-bottom: 1rem;
+  .wireframeViewport {
+    min-height: 280px;
   }
-  .interviewHeroRow {
-    flex-direction: column;
+  .journeyBoard {
+    overflow-x: visible;
   }
+
+  /* Dark UI Kit */
+  .darkWorld {
+    padding: 3.5rem 0 2.5rem;
+  }
+  .darkInner {
+    padding: 0 1.15rem;
+  }
+  .darkSectionHeading {
+    margin-bottom: 1.75rem;
+  }
+  .typoSplit {
+    gap: 1.75rem;
+    padding-bottom: 2.25rem;
+    margin-bottom: 2.25rem;
+  }
+  .uikitDockBar {
+    justify-content: space-between;
+    padding: 0.35rem 0.4rem;
+  }
+  .uikitDockTab {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  /* Hi-Fi Boards & Closing */
+  .hifiMasterWrap {
+    padding: 0 1rem;
+    gap: 1.75rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+  .hifiBoard {
+    padding: 1.35rem 1.1rem 1.75rem;
+    border-radius: 20px;
+    overflow-x: visible;
+  }
+  .hifiBoard > .hifiTopSection {
+    margin-bottom: 0.5rem;
+  }
+  .hifiStage1200 {
+    display: none;
+  }
+  .closingStage {
+    padding: 3.5rem 0 2.5rem;
+  }
+  .closingInner {
+    padding: 0 1.15rem;
+  }
+  .closingTopHairline {
+    margin-bottom: 2rem;
+  }
+  .closingPhonesStage {
+    display: none;
+  }
+  .closingLinksRow {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .closingLinkPill {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .swatchesGrid {
+    grid-template-columns: 1fr;
+  }
+  .heroPill {
+    font-size: 0.68rem;
+    padding: 0.38rem 0.75rem;
+  }
+  .backLink {
+    font-size: 0.78rem;
+    padding: 0.42rem 0.82rem;
+  }
+  .hifiTitle {
+    font-size: 1.45rem;
+  }
+  .uikitDockTab span {
+    font-size: 0.75rem;
+  }
+}
+
+/* ================= MOBILE DESKTOP-RECOMMENDATION MODAL ================= */
+
+.mobileNoticeOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (min-width: 769px) {
+  .mobileNoticeOverlay {
+    display: none;
+  }
+}
+
+.mobileNoticeCard {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 1.75rem 1.4rem 1.4rem;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+
+.mobileNoticeClose {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mobileNoticeIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  margin: 0 auto 0.95rem;
+  background: rgba(79, 114, 248, 0.12);
+  color: #4f72f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileNoticeEyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4f72f8;
+  margin-bottom: 0.45rem;
+}
+
+.mobileNoticeTitle {
+  margin: 0 0 0.55rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #111827;
+}
+
+.mobileNoticeBody {
+  margin: 0 0 1.25rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+.mobileNoticeBtn {
+  width: 100%;
+  padding: 0.82rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: #4f72f8;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(79, 114, 248, 0.3);
 }

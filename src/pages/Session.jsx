@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, AlertTriangle, MessageSquare, ZoomIn } from 'lucide-react';
+import { ArrowLeft, AlertTriangle, Laptop, MessageSquare, X, ZoomIn } from 'lucide-react';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import { useStudio } from '../context/StudioContext';
@@ -200,7 +200,28 @@ export default function Session() {
   const { triggerSound } = useStudio();
   const heroRef = useRef(null);
   const [hoveredComp, setHoveredComp] = useState(null);
+  const [mobileCompIdx, setMobileCompIdx] = useState(0);
   const [wireframeZoom, setWireframeZoom] = useState(1);
+  const [mobileNoticeDismissed, setMobileNoticeDismissed] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(max-width: 768px)');
+    const update = (e) => setIsMobileViewport(e.matches);
+    setIsMobileViewport(mq.matches);
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const showMobileTip = isMobileViewport && !mobileNoticeDismissed;
+
+  const dismissMobileTip = () => {
+    triggerSound('pop');
+    setMobileNoticeDismissed(true);
+  };
 
   const { scrollYProgress } = useScroll();
   const smoothScaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
@@ -220,6 +241,61 @@ export default function Session() {
         title="Session — Mobile Research Tool Case Study"
         description="Session is a mobile app concept built around one simple idea: give short-term research a place to stay, without letting it become long-term clutter."
       />
+
+      <AnimatePresence>
+        {showMobileTip && (
+          <motion.div
+            className={styles.mobileNoticeOverlay}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={dismissMobileTip}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="session-mobile-tip-title"
+          >
+            <motion.div
+              className={styles.mobileNoticeCard}
+              initial={{ opacity: 0, y: 24, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                aria-label="Close notice"
+                className={styles.mobileNoticeClose}
+                onClick={dismissMobileTip}
+              >
+                <X size={16} />
+              </button>
+
+              <div className={styles.mobileNoticeIcon} aria-hidden="true">
+                <Laptop size={26} />
+              </div>
+
+              <span className={styles.mobileNoticeEyebrow}>Better on desktop</span>
+              <h2 id="session-mobile-tip-title" className={styles.mobileNoticeTitle}>
+                View on a laptop for the best experience
+              </h2>
+              <p className={styles.mobileNoticeBody}>
+                This case study features wide architecture boards, interactive prototypes, and
+                detailed Hi-Fi annotations designed for larger screens.
+              </p>
+
+              <button
+                type="button"
+                className={styles.mobileNoticeBtn}
+                onClick={dismissMobileTip}
+              >
+                Continue on mobile
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Reading Progress Bar */}
       <motion.div className={styles.scrollProgressBar} style={{ scaleX: smoothScaleX }} />
@@ -454,7 +530,14 @@ export default function Session() {
             </p>
 
             {/* Hand-drawn curved ink arrow SVG */}
-            <svg width="160" height="80" viewBox="0 0 180 90" fill="none" style={{ flexShrink: 0 }}>
+            <svg
+              width="160"
+              height="80"
+              viewBox="0 0 180 90"
+              fill="none"
+              className={styles.surveyArrowSvg}
+              style={{ flexShrink: 0 }}
+            >
               <motion.path
                 d="M 165 8 C 165 40, 100 22, 82 55 C 72 75, 42 75, 18 72 M 34 62 L 15 72 L 32 84"
                 stroke="#334155"
@@ -514,7 +597,14 @@ export default function Session() {
             </h2>
           </div>
 
-          <svg width="240" height="70" viewBox="0 0 260 80" fill="none" style={{ marginTop: '2.5rem' }}>
+          <svg
+            width="240"
+            height="70"
+            viewBox="0 0 260 80"
+            fill="none"
+            className={styles.interviewArrowSvg}
+            style={{ marginTop: '2.5rem' }}
+          >
             <motion.path
               d="M 10 25 C 80 5, 160 35, 120 52 C 95 62, 110 22, 165 36 C 200 45, 225 58, 248 64 M 234 52 L 250 65 L 230 70"
               stroke="#334155"
@@ -573,52 +663,109 @@ export default function Session() {
           </p>
         </div>
 
-        <div className={styles.compTableCard}>
-          <table className={styles.compTable}>
-            <thead>
-              <tr>
-                <th className={styles.compRowLabel} />
-                {COMPETITORS.map((comp, idx) => (
-                  <th
-                    key={comp.id}
-                    className={`${styles.compHeaderCell} ${
-                      hoveredComp === idx ? styles.compColActive : ''
-                    } ${hoveredComp !== null && hoveredComp !== idx ? styles.compColDimmed : ''}`}
-                    onMouseEnter={() => {
-                      triggerSound('tick');
-                      setHoveredComp(idx);
-                    }}
-                    onMouseLeave={() => setHoveredComp(null)}
-                  >
-                    <div className={styles.compLogoBox}>
-                      <img src={comp.logo} alt={comp.name} />
-                    </div>
-                    <span className={styles.compName}>{comp.name}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {COMP_ROWS.map((row) => (
-                <tr key={row.label} className={row.highlight ? styles.compRowHighlight : ''}>
-                  <td className={styles.compRowLabel}>{row.label}</td>
-                  {row.cells.map((cell, idx) => (
-                    <td
-                      key={`${row.label}-${idx}`}
-                      className={`${hoveredComp === idx ? styles.compColActive : ''} ${
-                        hoveredComp !== null && hoveredComp !== idx ? styles.compColDimmed : ''
-                      }`}
-                      style={{ fontSize: '0.92rem', lineHeight: 1.55, color: '#1b2230' }}
-                      onMouseEnter={() => setHoveredComp(idx)}
+        <div className={styles.desktopOnly}>
+          <div className={styles.compTableCard}>
+            <table className={styles.compTable}>
+              <thead>
+                <tr>
+                  <th className={styles.compRowLabel} />
+                  {COMPETITORS.map((comp, idx) => (
+                    <th
+                      key={comp.id}
+                      className={`${styles.compHeaderCell} ${
+                        hoveredComp === idx ? styles.compColActive : ''
+                      } ${hoveredComp !== null && hoveredComp !== idx ? styles.compColDimmed : ''}`}
+                      onMouseEnter={() => {
+                        triggerSound('tick');
+                        setHoveredComp(idx);
+                      }}
                       onMouseLeave={() => setHoveredComp(null)}
                     >
-                      {cell}
-                    </td>
+                      <div className={styles.compLogoBox}>
+                        <img src={comp.logo} alt={comp.name} />
+                      </div>
+                      <span className={styles.compName}>{comp.name}</span>
+                    </th>
                   ))}
                 </tr>
+              </thead>
+              <tbody>
+                {COMP_ROWS.map((row) => (
+                  <tr key={row.label} className={row.highlight ? styles.compRowHighlight : ''}>
+                    <td className={styles.compRowLabel}>{row.label}</td>
+                    {row.cells.map((cell, idx) => (
+                      <td
+                        key={`${row.label}-${idx}`}
+                        className={`${hoveredComp === idx ? styles.compColActive : ''} ${
+                          hoveredComp !== null && hoveredComp !== idx ? styles.compColDimmed : ''
+                        }`}
+                        style={{ fontSize: '0.92rem', lineHeight: 1.55, color: '#1b2230' }}
+                        onMouseEnter={() => setHoveredComp(idx)}
+                        onMouseLeave={() => setHoveredComp(null)}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className={styles.mobileOnly}>
+          <div className={styles.mobilePillTabs} role="tablist" aria-label="Competitor selector">
+            {COMPETITORS.map((comp, idx) => (
+              <button
+                key={comp.id}
+                type="button"
+                role="tab"
+                aria-selected={mobileCompIdx === idx}
+                onClick={() => {
+                  triggerSound('tick');
+                  setMobileCompIdx(idx);
+                }}
+                className={`${styles.mobilePillBtn} ${
+                  mobileCompIdx === idx ? styles.mobilePillBtnActive : ''
+                }`}
+              >
+                {comp.name}
+              </button>
+            ))}
+          </div>
+
+          <div className={styles.mobileCompCard}>
+            <div className={styles.mobileCompHeader}>
+              <div className={styles.compLogoBox} style={{ margin: 0, width: 42, height: 42 }}>
+                <img
+                  src={COMPETITORS[mobileCompIdx].logo}
+                  alt={COMPETITORS[mobileCompIdx].name}
+                />
+              </div>
+              <div>
+                <div className={styles.compName} style={{ fontSize: '1.05rem' }}>
+                  {COMPETITORS[mobileCompIdx].name}
+                </div>
+                <span style={{ fontSize: '0.78rem', color: '#6b7280' }}>
+                  Tap tabs above to compare tools
+                </span>
+              </div>
+            </div>
+
+            <div className={styles.mobileCompList}>
+              {COMP_ROWS.map((row) => (
+                <div
+                  key={row.label}
+                  className={`${styles.mobileCompRow} ${
+                    row.highlight ? styles.mobileCompRowHighlight : ''
+                  }`}
+                >
+                  <span className={styles.mobileCompRowLabel}>{row.label}</span>
+                  <span className={styles.mobileCompRowValue}>{row.cells[mobileCompIdx]}</span>
+                </div>
               ))}
-            </tbody>
-          </table>
+            </div>
+          </div>
         </div>
 
         <div className={styles.opportunityBoxWrap}>
@@ -737,6 +884,14 @@ export default function Session() {
       <section className={styles.sectionInner}>
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <span className={styles.eyebrow}>Empathy map</span>
+        </div>
+
+        <div className={styles.mobileEmpathyAvatarRow}>
+          <img src="/images/session-persona-rahul.png" alt="Rahul Verma" />
+          <div>
+            <strong>Rahul Verma</strong>
+            <span>Empathy Map</span>
+          </div>
         </div>
 
         <div className={styles.empathyContainer}>

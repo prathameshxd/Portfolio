@@ -233,6 +233,10 @@ const JOURNEY_STAGES = [
 export function JourneyMapSection() {
   const { triggerSound } = useStudio();
   const [selectedStage, setSelectedStage] = useState(null);
+  const [mobileStageIdx, setMobileStageIdx] = useState(0);
+
+  const activeMobileStage = JOURNEY_STAGES[mobileStageIdx];
+  const ActiveMobileIcon = activeMobileStage.Icon;
 
   return (
     <section className={styles.sectionInner} style={{ paddingTop: '2rem' }}>
@@ -240,135 +244,205 @@ export function JourneyMapSection() {
         <span className={styles.eyebrow}>Journey map</span>
         <h2 className={styles.journeyTitle}>How a quick research task becomes lasting clutter.</h2>
         <p className={styles.journeySub}>
-          Four stages summarised from the research journey in FigJam. Hover or click any stage to isolate.
+          Four stages summarised from the research journey in FigJam.
         </p>
 
-        <div className={styles.journeyGrid}>
-          <div />
-          {JOURNEY_STAGES.map((stage) => {
-            const isActive = selectedStage === stage.id;
-            return (
+        <div className={styles.desktopOnly}>
+          <div className={styles.journeyGrid}>
+            <div />
+            {JOURNEY_STAGES.map((stage) => {
+              const isActive = selectedStage === stage.id;
+              return (
+                <button
+                  key={stage.id}
+                  type="button"
+                  className={`${styles.journeyStagePill} ${
+                    isActive ? styles.journeyStagePillActive : ''
+                  }`}
+                  onMouseEnter={() => {
+                    triggerSound('tick');
+                    setSelectedStage(stage.id);
+                  }}
+                  onMouseLeave={() => setSelectedStage(null)}
+                  onClick={() => setSelectedStage(isActive ? null : stage.id)}
+                  data-cursor-hover="true"
+                >
+                  {stage.label}
+                </button>
+              );
+            })}
+
+            <div className={styles.journeyRowHeader}>Feelings &amp; emotions</div>
+            <div className={styles.emotionGraphBand}>
+              <svg
+                viewBox="0 0 800 175"
+                preserveAspectRatio="none"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+              >
+                <motion.path
+                  d="M 40 120 C 70 85, 85 45, 130 45 C 210 45, 250 85, 320 88 C 420 92, 460 130, 540 130 C 630 130, 680 105, 760 108"
+                  fill="none"
+                  stroke="#94a3b8"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.2, ease: 'easeOut' }}
+                />
+              </svg>
+
+              {JOURNEY_STAGES.map((stage) => {
+                const IconComp = stage.Icon;
+                const isSelected = selectedStage === stage.id;
+                return (
+                  <motion.div
+                    key={stage.id}
+                    className={styles.emotionNodePill}
+                    style={{ top: `${stage.topPct}%`, left: `${stage.leftPct}%` }}
+                    animate={{
+                      scale: isSelected ? 1.12 : 1,
+                      borderColor: isSelected ? '#2b3fb2' : '#94a3b8',
+                    }}
+                    onMouseEnter={() => setSelectedStage(stage.id)}
+                    onMouseLeave={() => setSelectedStage(null)}
+                  >
+                    <span
+                      style={{
+                        width: '24px',
+                        height: '24px',
+                        borderRadius: '50%',
+                        background: stage.iconBg,
+                        color: stage.iconColor,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <IconComp size={14} />
+                    </span>
+                    <span>{stage.emotion}</span>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <div className={styles.journeyRowHeader}>Actions</div>
+            {JOURNEY_STAGES.map((stage) => (
+              <div
+                key={`${stage.id}-action`}
+                className={`${styles.journeyCell} ${
+                  selectedStage === stage.id
+                    ? styles.journeyCellActive
+                    : selectedStage
+                    ? styles.journeyCellDimmed
+                    : ''
+                }`}
+              >
+                {stage.action}
+              </div>
+            ))}
+
+            <div className={styles.journeyRowHeader}>Thoughts</div>
+            {JOURNEY_STAGES.map((stage) => (
+              <div
+                key={`${stage.id}-thought`}
+                className={`${styles.journeyCell} ${
+                  selectedStage === stage.id
+                    ? styles.journeyCellActive
+                    : selectedStage
+                    ? styles.journeyCellDimmed
+                    : ''
+                }`}
+              >
+                {stage.thought}
+              </div>
+            ))}
+
+            <div className={styles.journeyRowHeader}>Opportunities</div>
+            {JOURNEY_STAGES.map((stage) => (
+              <div
+                key={`${stage.id}-opp`}
+                className={`${styles.journeyCell} ${styles.journeyOppCell} ${
+                  selectedStage === stage.id
+                    ? styles.journeyCellActive
+                    : selectedStage
+                    ? styles.journeyCellDimmed
+                    : ''
+                }`}
+              >
+                {stage.opportunity}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.mobileOnly}>
+          <div className={styles.mobilePillTabs} role="tablist" aria-label="Journey stages">
+            {JOURNEY_STAGES.map((stage, idx) => (
               <button
                 key={stage.id}
                 type="button"
-                className={`${styles.journeyStagePill} ${
-                  isActive ? styles.journeyStagePillActive : ''
-                }`}
-                onMouseEnter={() => {
+                role="tab"
+                aria-selected={mobileStageIdx === idx}
+                onClick={() => {
                   triggerSound('tick');
-                  setSelectedStage(stage.id);
+                  setMobileStageIdx(idx);
                 }}
-                onMouseLeave={() => setSelectedStage(null)}
-                onClick={() => setSelectedStage(isActive ? null : stage.id)}
-                data-cursor-hover="true"
+                className={`${styles.mobilePillBtn} ${
+                  mobileStageIdx === idx ? styles.mobilePillBtnActive : ''
+                }`}
               >
                 {stage.label}
               </button>
-            );
-          })}
-
-          <div className={styles.journeyRowHeader}>Feelings &amp; emotions</div>
-          <div className={styles.emotionGraphBand}>
-            <svg
-              viewBox="0 0 800 175"
-              preserveAspectRatio="none"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-            >
-              <motion.path
-                d="M 40 120 C 70 85, 85 45, 130 45 C 210 45, 250 85, 320 88 C 420 92, 460 130, 540 130 C 630 130, 680 105, 760 108"
-                fill="none"
-                stroke="#94a3b8"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, ease: 'easeOut' }}
-              />
-            </svg>
-
-            {JOURNEY_STAGES.map((stage) => {
-              const IconComp = stage.Icon;
-              const isSelected = selectedStage === stage.id;
-              return (
-                <motion.div
-                  key={stage.id}
-                  className={styles.emotionNodePill}
-                  style={{ top: `${stage.topPct}%`, left: `${stage.leftPct}%` }}
-                  animate={{
-                    scale: isSelected ? 1.12 : 1,
-                    borderColor: isSelected ? '#2b3fb2' : '#94a3b8',
-                  }}
-                  onMouseEnter={() => setSelectedStage(stage.id)}
-                  onMouseLeave={() => setSelectedStage(null)}
-                >
-                  <span
-                    style={{
-                      width: '24px',
-                      height: '24px',
-                      borderRadius: '50%',
-                      background: stage.iconBg,
-                      color: stage.iconColor,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <IconComp size={14} />
-                  </span>
-                  <span>{stage.emotion}</span>
-                </motion.div>
-              );
-            })}
+            ))}
           </div>
 
-          <div className={styles.journeyRowHeader}>Actions</div>
-          {JOURNEY_STAGES.map((stage) => (
+          <div className={styles.mobileJourneyCard}>
             <div
-              key={`${stage.id}-action`}
-              className={`${styles.journeyCell} ${
-                selectedStage === stage.id
-                  ? styles.journeyCellActive
-                  : selectedStage
-                  ? styles.journeyCellDimmed
-                  : ''
-              }`}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                padding: '0.45rem 0.85rem',
+                borderRadius: '999px',
+                background: '#f3f4f6',
+                width: 'fit-content',
+                fontSize: '0.85rem',
+                fontWeight: 700,
+                color: '#111827',
+              }}
             >
-              {stage.action}
+              <span
+                style={{
+                  width: 24,
+                  height: 24,
+                  borderRadius: '50%',
+                  background: activeMobileStage.iconBg,
+                  color: activeMobileStage.iconColor,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <ActiveMobileIcon size={14} />
+              </span>
+              Feeling: {activeMobileStage.emotion}
             </div>
-          ))}
 
-          <div className={styles.journeyRowHeader}>Thoughts</div>
-          {JOURNEY_STAGES.map((stage) => (
-            <div
-              key={`${stage.id}-thought`}
-              className={`${styles.journeyCell} ${
-                selectedStage === stage.id
-                  ? styles.journeyCellActive
-                  : selectedStage
-                  ? styles.journeyCellDimmed
-                  : ''
-              }`}
-            >
-              {stage.thought}
+            <div className={styles.mobileJourneyBlock}>
+              <strong>Actions</strong>
+              <p>{activeMobileStage.action}</p>
             </div>
-          ))}
-
-          <div className={styles.journeyRowHeader}>Opportunities</div>
-          {JOURNEY_STAGES.map((stage) => (
-            <div
-              key={`${stage.id}-opp`}
-              className={`${styles.journeyCell} ${styles.journeyOppCell} ${
-                selectedStage === stage.id
-                  ? styles.journeyCellActive
-                  : selectedStage
-                  ? styles.journeyCellDimmed
-                  : ''
-              }`}
-            >
-              {stage.opportunity}
+            <div className={styles.mobileJourneyBlock}>
+              <strong>Thoughts</strong>
+              <p>{activeMobileStage.thought}</p>
             </div>
-          ))}
+            <div className={`${styles.mobileJourneyBlock} ${styles.mobileJourneyOpp}`}>
+              <strong>Opportunity</strong>
+              <p>{activeMobileStage.opportunity}</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -429,6 +503,7 @@ export function NeedsPrioritiesSection() {
           <svg
             viewBox="0 0 1200 420"
             preserveAspectRatio="none"
+            className={styles.prioritySplinesSvg}
             style={{
               position: 'absolute',
               inset: 0,
@@ -564,9 +639,58 @@ const IA_PATHS = [
   { d: 'M510 788.75C550 788.75 550 788.75 590 788.75', branch: 'profile' },
 ];
 
+const IA_MOBILE_BRANCHES = {
+  home: {
+    hub: 'Home',
+    children: [
+      { label: 'Start research', sub: ['Research setup', 'Name (optional) · Duration'] },
+      {
+        label: 'Active research',
+        sub: [
+          'Workspace',
+          'Screenshots · Links & text · Notes',
+          'Pause / Resume · Stop research',
+          'Keep items · Extend time',
+          'Export · Clear workspace',
+        ],
+      },
+      { label: 'Recent & favourites', sub: ['Workspace'] },
+    ],
+  },
+  stash: {
+    hub: 'Stash',
+    children: [
+      { label: 'All research', sub: ['Workspace'] },
+      { label: 'Kept items', sub: ['Item details', 'View source · Export · Remove'] },
+      { label: 'Search & filters', sub: [] },
+    ],
+  },
+  profile: {
+    hub: 'Profile',
+    children: [
+      { label: 'Research defaults', sub: ['Duration · Reminders'] },
+      { label: 'Permissions & privacy', sub: [] },
+      { label: 'Storage', sub: ['Storage used · Clear temporary data'] },
+      { label: 'Help & feedback', sub: [] },
+    ],
+  },
+  onboarding: {
+    hub: 'First Visit Flow',
+    children: [
+      { label: 'Splash', sub: [] },
+      { label: 'Onboarding', sub: [] },
+      { label: 'Permission setup', sub: ['Optional · set up now or later'] },
+      { label: 'Home', sub: [] },
+    ],
+  },
+};
+
 export function InfoArchSection() {
   const { triggerSound } = useStudio();
   const [hoveredBranch, setHoveredBranch] = useState(null);
+  const [mobileIaTab, setMobileIaTab] = useState('home');
+
+  const activeIaBranch = IA_MOBILE_BRANCHES[mobileIaTab];
 
   return (
     <section className={styles.ambientSection}>
@@ -580,87 +704,144 @@ export function InfoArchSection() {
           A place for every part of the task.
         </h2>
 
-        <div className={styles.exactDiagramScroll}>
-          <div className={styles.exactCanvasIA}>
-            {/* SVG Cubic Bezier Tree Connectors positioned identically to Figma */}
-            <svg
-              viewBox="0 0 790 847.5"
-              style={{
-                position: 'absolute',
-                left: `${(130 / 1312) * 100}%`,
-                top: `${(50 / 918) * 100}%`,
-                width: `${(790 / 1312) * 100}%`,
-                height: `${(847.5 / 918) * 100}%`,
-                overflow: 'visible',
-                pointerEvents: 'none',
-              }}
-            >
-              {IA_PATHS.map((p, i) => {
-                const isActive = hoveredBranch === p.branch;
-                const isDimmed = hoveredBranch && hoveredBranch !== 'root' && !isActive;
+        <div className={styles.desktopOnly}>
+          <div className={styles.exactDiagramScroll}>
+            <div className={styles.exactCanvasIA}>
+              {/* SVG Cubic Bezier Tree Connectors positioned identically to Figma */}
+              <svg
+                viewBox="0 0 790 847.5"
+                style={{
+                  position: 'absolute',
+                  left: `${(130 / 1312) * 100}%`,
+                  top: `${(50 / 918) * 100}%`,
+                  width: `${(790 / 1312) * 100}%`,
+                  height: `${(847.5 / 918) * 100}%`,
+                  overflow: 'visible',
+                  pointerEvents: 'none',
+                }}
+              >
+                {IA_PATHS.map((p, i) => {
+                  const isActive = hoveredBranch === p.branch;
+                  const isDimmed = hoveredBranch && hoveredBranch !== 'root' && !isActive;
+                  return (
+                    <motion.path
+                      key={i}
+                      d={p.d}
+                      fill="none"
+                      stroke={isActive ? '#2b3fb2' : '#C9D3EF'}
+                      strokeWidth={isActive ? 2.2 : 1.5}
+                      animate={{ opacity: isDimmed ? 0.22 : 1 }}
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.9, delay: i * 0.015 }}
+                    />
+                  );
+                })}
+              </svg>
+
+              {/* Caption beneath Permission setup */}
+              <span
+                style={{
+                  position: 'absolute',
+                  left: `${(421 / 1312) * 100}%`,
+                  top: `${(81 / 918) * 100}%`,
+                  fontSize: 'clamp(10px, 0.95vw, 13px)',
+                  fontWeight: 500,
+                  color: '#5c6270',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                Optional · set up now or later
+              </span>
+
+              {/* Interactive Positioned Pill Nodes */}
+              {IA_NODES.map((node, i) => {
+                const isHighlighted = hoveredBranch === node.branch;
+                const isDimmed = hoveredBranch && hoveredBranch !== 'root' && node.branch !== 'root' && !isHighlighted;
                 return (
-                  <motion.path
-                    key={i}
-                    d={p.d}
-                    fill="none"
-                    stroke={isActive ? '#2b3fb2' : '#C9D3EF'}
-                    strokeWidth={isActive ? 2.2 : 1.5}
-                    animate={{ opacity: isDimmed ? 0.22 : 1 }}
-                    initial={{ pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, delay: i * 0.015 }}
-                  />
+                  <motion.button
+                    key={`${node.label}-${i}`}
+                    type="button"
+                    onMouseEnter={() => {
+                      triggerSound('tick');
+                      setHoveredBranch(node.branch);
+                    }}
+                    onMouseLeave={() => setHoveredBranch(null)}
+                    onClick={() => setHoveredBranch(hoveredBranch === node.branch ? null : node.branch)}
+                    className={node.blue ? styles.exactNodeBlue : styles.exactNodeOutline}
+                    animate={{
+                      opacity: isDimmed ? 0.35 : 1,
+                      scale: isHighlighted ? 1.03 : 1,
+                    }}
+                    style={{
+                      left: `${(node.x / 1312) * 100}%`,
+                      top: `${(node.y / 918) * 100}%`,
+                      width: `${(node.w / 1312) * 100}%`,
+                      height: `${(44 / 918) * 100}%`,
+                    }}
+                    data-cursor-hover="true"
+                  >
+                    {node.label}
+                  </motion.button>
                 );
               })}
-            </svg>
+            </div>
+          </div>
+        </div>
 
-            {/* Caption beneath Permission setup */}
-            <span
-              style={{
-                position: 'absolute',
-                left: `${(421 / 1312) * 100}%`,
-                top: `${(81 / 918) * 100}%`,
-                fontSize: 'clamp(10px, 0.95vw, 13px)',
-                fontWeight: 500,
-                color: '#5c6270',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              Optional · set up now or later
-            </span>
+        <div className={styles.mobileOnly}>
+          <div className={styles.mobilePillTabs} role="tablist" aria-label="Information architecture branches">
+            {[
+              { id: 'home', label: 'Home' },
+              { id: 'stash', label: 'Stash' },
+              { id: 'profile', label: 'Profile' },
+              { id: 'onboarding', label: 'Onboarding' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={mobileIaTab === tab.id}
+                onClick={() => {
+                  triggerSound('tick');
+                  setMobileIaTab(tab.id);
+                }}
+                className={`${styles.mobilePillBtn} ${
+                  mobileIaTab === tab.id ? styles.mobilePillBtnActive : ''
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
 
-            {/* Interactive Positioned Pill Nodes */}
-            {IA_NODES.map((node, i) => {
-              const isHighlighted = hoveredBranch === node.branch;
-              const isDimmed = hoveredBranch && hoveredBranch !== 'root' && node.branch !== 'root' && !isHighlighted;
-              return (
-                <motion.button
-                  key={`${node.label}-${i}`}
-                  type="button"
-                  onMouseEnter={() => {
-                    triggerSound('tick');
-                    setHoveredBranch(node.branch);
-                  }}
-                  onMouseLeave={() => setHoveredBranch(null)}
-                  onClick={() => setHoveredBranch(hoveredBranch === node.branch ? null : node.branch)}
-                  className={node.blue ? styles.exactNodeBlue : styles.exactNodeOutline}
-                  animate={{
-                    opacity: isDimmed ? 0.35 : 1,
-                    scale: isHighlighted ? 1.03 : 1,
-                  }}
-                  style={{
-                    left: `${(node.x / 1312) * 100}%`,
-                    top: `${(node.y / 918) * 100}%`,
-                    width: `${(node.w / 1312) * 100}%`,
-                    height: `${(44 / 918) * 100}%`,
-                  }}
-                  data-cursor-hover="true"
-                >
-                  {node.label}
-                </motion.button>
-              );
-            })}
+          <div className={styles.mobileTreeWrap}>
+            <div className={styles.mobileTreeRoot}>
+              <span className={styles.nodePillBlue}>Session · {activeIaBranch.hub}</span>
+            </div>
+            <div className={styles.mobileTreeGrid}>
+              {activeIaBranch.children.map((child) => (
+                <div key={child.label} className={styles.mobileTreeBranch}>
+                  <span className={styles.nodePillBlue} style={{ width: 'fit-content' }}>
+                    {child.label}
+                  </span>
+                  {child.sub.length > 0 && (
+                    <div className={styles.mobileTreeChildren}>
+                      {child.sub.map((s) => (
+                        <span
+                          key={s}
+                          className={styles.nodePillOutline}
+                          style={{ fontSize: '0.8rem', padding: '0.42rem 0.78rem' }}
+                        >
+                          {s}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -732,9 +913,37 @@ const FLOW_PATHS = [
   { d: 'M714.75 646.75L720.75 650.75L714.75 654.75', group: 'profile' },
 ];
 
+const FLOW_MOBILE_PATHS = {
+  workspace: [
+    { label: 'Start', blue: false },
+    { label: 'Onboarding · First visit', blue: true },
+    { label: 'Home', blue: true },
+    { label: 'Set up research', blue: false },
+    { label: 'Choose saving mode', blue: false },
+    { label: 'Workspace', blue: true },
+    { label: 'Collect & review references (loop)', blue: false },
+    { label: 'Stop research · When finished', blue: false },
+    { label: 'Session ends → Start new research', blue: false },
+  ],
+  stash: [
+    { label: 'Home', blue: true },
+    { label: 'Stash', blue: true },
+    { label: 'Open saved research', blue: false },
+    { label: 'Workspace', blue: true },
+  ],
+  profile: [
+    { label: 'Home', blue: true },
+    { label: 'Profile', blue: true },
+    { label: 'Manage settings', blue: false },
+  ],
+};
+
 export function UserFlowSection() {
   const { triggerSound } = useStudio();
   const [hoveredGroup, setHoveredGroup] = useState(null);
+  const [mobileFlowTab, setMobileFlowTab] = useState('workspace');
+
+  const mobileSteps = FLOW_MOBILE_PATHS[mobileFlowTab];
 
   return (
     <section className={styles.ambientSection}>
@@ -744,111 +953,159 @@ export function UserFlowSection() {
           <span className={styles.eyebrow}>User Flow</span>
         </div>
 
-        <div className={styles.exactDiagramScroll}>
-          <div className={styles.exactCanvasFlow}>
-            {/* Exact SVG Directional Connectors & Loops */}
-            <svg
-              viewBox="0 0 1089.5 655.5"
-              style={{
-                position: 'absolute',
-                left: `${(192 / 1440) * 100}%`,
-                top: `${(58 / 760) * 100}%`,
-                width: `${(1089.5 / 1440) * 100}%`,
-                height: `${(655.5 / 760) * 100}%`,
-                overflow: 'visible',
-                pointerEvents: 'none',
-              }}
-            >
-              {FLOW_PATHS.map((p, i) => {
-                const isActive = hoveredGroup === p.group;
-                const isDimmed = hoveredGroup && hoveredGroup !== 'spine' && !isActive;
+        <div className={styles.desktopOnly}>
+          <div className={styles.exactDiagramScroll}>
+            <div className={styles.exactCanvasFlow}>
+              {/* Exact SVG Directional Connectors & Loops */}
+              <svg
+                viewBox="0 0 1089.5 655.5"
+                style={{
+                  position: 'absolute',
+                  left: `${(192 / 1440) * 100}%`,
+                  top: `${(58 / 760) * 100}%`,
+                  width: `${(1089.5 / 1440) * 100}%`,
+                  height: `${(655.5 / 760) * 100}%`,
+                  overflow: 'visible',
+                  pointerEvents: 'none',
+                }}
+              >
+                {FLOW_PATHS.map((p, i) => {
+                  const isActive = hoveredGroup === p.group;
+                  const isDimmed = hoveredGroup && hoveredGroup !== 'spine' && !isActive;
+                  return (
+                    <motion.path
+                      key={i}
+                      d={p.d}
+                      fill="none"
+                      stroke={isActive ? '#2b3fb2' : '#BBC8E9'}
+                      strokeWidth={isActive ? 2.2 : 1.5}
+                      strokeLinecap="round"
+                      animate={{ opacity: isDimmed ? 0.25 : 1 }}
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.85, delay: i * 0.015 }}
+                    />
+                  );
+                })}
+              </svg>
+
+              {/* Annotations matching exact Figma coordinates */}
+              <span
+                style={{
+                  position: 'absolute',
+                  left: `${(291 / 1440) * 100}%`,
+                  top: `${(351 / 760) * 100}%`,
+                  fontSize: 'clamp(10px, 0.9vw, 13px)',
+                  fontWeight: 500,
+                  color: '#5c6270',
+                }}
+              >
+                First visit
+              </span>
+              <span
+                style={{
+                  position: 'absolute',
+                  left: `${(784 / 1440) * 100}%`,
+                  top: `${(159 / 760) * 100}%`,
+                  fontSize: 'clamp(9.5px, 0.85vw, 12px)',
+                  fontWeight: 500,
+                  color: '#5c6270',
+                }}
+              >
+                When finished
+              </span>
+              <span
+                style={{
+                  position: 'absolute',
+                  left: `${(1050 / 1440) * 100}%`,
+                  top: `${(141 / 760) * 100}%`,
+                  fontSize: 'clamp(9.5px, 0.85vw, 12px)',
+                  fontWeight: 500,
+                  color: '#5c6270',
+                }}
+              >
+                Keep collecting
+              </span>
+
+              {/* Exact Positioned Interactive Flow Nodes */}
+              {FLOW_NODES.map((node, i) => {
+                const isHighlighted = hoveredGroup === node.group;
+                const isDimmed = hoveredGroup && hoveredGroup !== 'spine' && node.group !== 'spine' && !isHighlighted;
                 return (
-                  <motion.path
-                    key={i}
-                    d={p.d}
-                    fill="none"
-                    stroke={isActive ? '#2b3fb2' : '#BBC8E9'}
-                    strokeWidth={isActive ? 2.2 : 1.5}
-                    strokeLinecap="round"
-                    animate={{ opacity: isDimmed ? 0.25 : 1 }}
-                    initial={{ pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.85, delay: i * 0.015 }}
-                  />
+                  <motion.button
+                    key={`${node.label}-${i}`}
+                    type="button"
+                    onMouseEnter={() => {
+                      triggerSound('tick');
+                      setHoveredGroup(node.group);
+                    }}
+                    onMouseLeave={() => setHoveredGroup(null)}
+                    onClick={() => setHoveredGroup(hoveredGroup === node.group ? null : node.group)}
+                    className={node.blue ? styles.exactNodeBlue : styles.exactNodeOutline}
+                    animate={{
+                      opacity: isDimmed ? 0.35 : 1,
+                      scale: isHighlighted ? 1.03 : 1,
+                    }}
+                    style={{
+                      left: `${(node.x / 1440) * 100}%`,
+                      top: `${(node.y / 760) * 100}%`,
+                      width: `${(node.w / 1440) * 100}%`,
+                      height: `${(56 / 760) * 100}%`,
+                    }}
+                    data-cursor-hover="true"
+                  >
+                    {node.label}
+                  </motion.button>
                 );
               })}
-            </svg>
+            </div>
+          </div>
+        </div>
 
-            {/* Annotations matching exact Figma coordinates */}
-            <span
-              style={{
-                position: 'absolute',
-                left: `${(291 / 1440) * 100}%`,
-                top: `${(351 / 760) * 100}%`,
-                fontSize: 'clamp(10px, 0.9vw, 13px)',
-                fontWeight: 500,
-                color: '#5c6270',
-              }}
-            >
-              First visit
-            </span>
-            <span
-              style={{
-                position: 'absolute',
-                left: `${(784 / 1440) * 100}%`,
-                top: `${(159 / 760) * 100}%`,
-                fontSize: 'clamp(9.5px, 0.85vw, 12px)',
-                fontWeight: 500,
-                color: '#5c6270',
-              }}
-            >
-              When finished
-            </span>
-            <span
-              style={{
-                position: 'absolute',
-                left: `${(1050 / 1440) * 100}%`,
-                top: `${(141 / 760) * 100}%`,
-                fontSize: 'clamp(9.5px, 0.85vw, 12px)',
-                fontWeight: 500,
-                color: '#5c6270',
-              }}
-            >
-              Keep collecting
-            </span>
+        <div className={styles.mobileOnly}>
+          <div className={styles.mobilePillTabs} role="tablist" aria-label="User flow paths">
+            {[
+              { id: 'workspace', label: 'Research Loop' },
+              { id: 'stash', label: 'Stash' },
+              { id: 'profile', label: 'Profile' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={mobileFlowTab === tab.id}
+                onClick={() => {
+                  triggerSound('tick');
+                  setMobileFlowTab(tab.id);
+                }}
+                className={`${styles.mobilePillBtn} ${
+                  mobileFlowTab === tab.id ? styles.mobilePillBtnActive : ''
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
 
-            {/* Exact Positioned Interactive Flow Nodes */}
-            {FLOW_NODES.map((node, i) => {
-              const isHighlighted = hoveredGroup === node.group;
-              const isDimmed = hoveredGroup && hoveredGroup !== 'spine' && node.group !== 'spine' && !isHighlighted;
-              return (
-                <motion.button
-                  key={`${node.label}-${i}`}
-                  type="button"
-                  onMouseEnter={() => {
-                    triggerSound('tick');
-                    setHoveredGroup(node.group);
-                  }}
-                  onMouseLeave={() => setHoveredGroup(null)}
-                  onClick={() => setHoveredGroup(hoveredGroup === node.group ? null : node.group)}
-                  className={node.blue ? styles.exactNodeBlue : styles.exactNodeOutline}
-                  animate={{
-                    opacity: isDimmed ? 0.35 : 1,
-                    scale: isHighlighted ? 1.03 : 1,
-                  }}
-                  style={{
-                    left: `${(node.x / 1440) * 100}%`,
-                    top: `${(node.y / 760) * 100}%`,
-                    width: `${(node.w / 1440) * 100}%`,
-                    height: `${(56 / 760) * 100}%`,
-                  }}
-                  data-cursor-hover="true"
-                >
-                  {node.label}
-                </motion.button>
-              );
-            })}
+          <div className={styles.mobileTreeWrap}>
+            <div className={styles.mobileFlowSteps}>
+              {mobileSteps.map((step, idx) => (
+                <div key={step.label}>
+                  <div
+                    className={step.blue ? styles.nodePillBlue : styles.nodePillOutline}
+                    style={{ justifyContent: 'center', width: '100%' }}
+                  >
+                    {step.label}
+                  </div>
+                  {idx < mobileSteps.length - 1 && (
+                    <div className={styles.mobileFlowArrow} aria-hidden="true">
+                      ↓
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
