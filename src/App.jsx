@@ -6,7 +6,6 @@ import Layout from './components/Layout';
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 import Loader from './components/Loader';
-import StudioDock from './components/StudioDock';
 import { StudioProvider } from './context/StudioContext';
 import Home from './pages/Home';
 
@@ -215,7 +214,6 @@ export default function App() {
         {loading && <Preloader key="preloader" onComplete={() => setLoading(false)} />}
       </AnimatePresence>
       {!loading && <AnimatedRoutes />}
-      {!loading && <StudioDock />}
       <Analytics />
       <CustomCursor />
     </StudioProvider>
