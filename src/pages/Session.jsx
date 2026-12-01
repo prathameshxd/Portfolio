@@ -869,30 +869,7 @@ export default function Session() {
          ================================================================= */}
       <SessionHiFi />
 
-      <div style={{ backgroundColor: '#0f1d47' }}>
-        <nav className={styles.bottomNav} style={{ marginTop: 0, borderTopColor: 'rgba(255,255,255,0.12)' }}>
-          <Link
-            to="/projects/pathparcel"
-            className={styles.bottomLink}
-            onClick={() => triggerSound('tick')}
-            data-cursor-hover="true"
-          >
-            <span>Next Case Study</span>
-            <strong>PathParcel →</strong>
-          </Link>
-
-          <Link
-            to="/projects"
-            className={styles.bottomLink}
-            style={{ textAlign: 'right' }}
-            onClick={() => triggerSound('tick')}
-            data-cursor-hover="true"
-          >
-            <span>All Selected Work</span>
-            <strong>Back to Projects ↗</strong>
-          </Link>
-        </nav>
-
+      <div style={{ backgroundColor: '#1a45c7' }}>
         <Footer />
       </div>
     </div>

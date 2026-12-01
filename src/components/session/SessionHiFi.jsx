@@ -135,41 +135,6 @@ function HiFiBoardHeader({ index, eyebrow, title, description }) {
   );
 }
 
-function HiFiBoardFooter({ prevTarget, prevLabel, nextTarget, nextLabel }) {
-  const { triggerSound } = useStudio();
-  const scrollToId = (id) => {
-    triggerSound('tick');
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  return (
-    <div className={styles.hifiBoardFooter}>
-      {prevTarget ? (
-        <button type="button" onClick={() => scrollToId(prevTarget)} className={styles.hifiStepBtn}>
-          <span className={styles.hifiStepMeta}>BACK</span>
-          <strong className={styles.hifiStepLabel}>{prevLabel}</strong>
-        </button>
-      ) : (
-        <div />
-      )}
-
-      {nextTarget && (
-        <button
-          type="button"
-          onClick={() => scrollToId(nextTarget)}
-          className={styles.hifiStepBtn}
-          style={{ textAlign: 'right', alignItems: 'flex-end' }}
-        >
-          <span className={`${styles.hifiStepMeta} ${styles.hifiStepMetaNext}`}>NEXT</span>
-          <strong className={`${styles.hifiStepLabel} ${styles.hifiStepLabelNext}`}>
-            {nextLabel}
-          </strong>
-        </button>
-      )}
-    </div>
-  );
-}
-
 export default function SessionHiFi() {
   const { triggerSound } = useStudio();
   const [homeHoverState, setHomeHoverState] = useState(null);
@@ -246,8 +211,6 @@ export default function SessionHiFi() {
             </div>
           ))}
         </div>
-
-        <HiFiBoardFooter nextTarget="hifi-02" nextLabel="02 Adaptive home  →" />
       </section>
 
       {/* =================================================================
@@ -357,13 +320,6 @@ export default function SessionHiFi() {
             </div>
           ))}
         </div>
-
-        <HiFiBoardFooter
-          prevTarget="hifi-01"
-          prevLabel="01 Onboarding"
-          nextTarget="hifi-03"
-          nextLabel="03 Ephemeral setup  →"
-        />
       </section>
 
       {/* =================================================================
@@ -475,13 +431,6 @@ export default function SessionHiFi() {
             <p>Nothing stands between the user and collecting.</p>
           </div>
         </div>
-
-        <HiFiBoardFooter
-          prevTarget="hifi-02"
-          prevLabel="02 Adaptive home"
-          nextTarget="hifi-04"
-          nextLabel="04 Live capture  →"
-        />
       </section>
 
       {/* =================================================================
@@ -598,13 +547,6 @@ export default function SessionHiFi() {
             </div>
           ))}
         </div>
-
-        <HiFiBoardFooter
-          prevTarget="hifi-03"
-          prevLabel="03 Ephemeral setup"
-          nextTarget="hifi-05"
-          nextLabel="05 Workspace  →"
-        />
       </section>
 
       {/* =================================================================
@@ -690,13 +632,6 @@ export default function SessionHiFi() {
             elbowX={980}
           />
         </div>
-
-        <HiFiBoardFooter
-          prevTarget="hifi-04"
-          prevLabel="04 Live capture"
-          nextTarget="hifi-06"
-          nextLabel="06 Stash & profile  →"
-        />
       </section>
 
       {/* =================================================================
@@ -806,13 +741,6 @@ export default function SessionHiFi() {
             </div>
           ))}
         </div>
-
-        <HiFiBoardFooter
-          prevTarget="hifi-05"
-          prevLabel="05 Workspace"
-          nextTarget="hifi-closing"
-          nextLabel="Thank you  →"
-        />
       </section>
 
       {/* =================================================================
