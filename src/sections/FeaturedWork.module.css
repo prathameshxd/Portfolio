@@ -292,6 +292,16 @@
   background-color: #e94f37;
 }
 
+.sessionCard .primaryCta {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.sessionCard .primaryCta:hover {
+  background-color: #5b7cff;
+  color: #ffffff;
+}
+
 .primaryCta:active {
   transform: scale(0.97);
 }

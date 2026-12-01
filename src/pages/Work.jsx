@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import Tilt from 'react-parallax-tilt';
-import { Lock } from 'lucide-react';
 import Footer from '../components/Footer';
 import TextAnimate from '../components/TextAnimate';
 import styles from './Work.module.css';
@@ -36,7 +35,7 @@ export default function Work() {
       </section>
 
       <section className={styles.projectsSection}>
-        {/* ================= PROJECT 01: SESSION (ABOVE PATHPARCEL) — LOCKED COMING SOON ================= */}
+        {/* ================= PROJECT 01: SESSION (ABOVE PATHPARCEL) ================= */}
         <motion.div
           initial={{ opacity: 0, y: 70, scale: 0.96 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -44,35 +43,40 @@ export default function Work() {
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           style={{ marginBottom: '2.5rem' }}
         >
-          <div className={`${styles.projectCard} ${styles.lockedCard}`}>
-            {/* Locked Coming Soon Overlay */}
-            <div className={styles.lockedOverlay}>
-              <div className={styles.lockedPill}>
-                <Lock size={15} />
-                <span>Case Study Locked · Coming Soon</span>
+          <Tilt tiltMaxAngleX={3} tiltMaxAngleY={3} tiltReverse={true} style={{ display: 'block' }}>
+            <Link
+              to="/projects/session"
+              className={styles.projectCard}
+              data-cursor-hover="true"
+              onClick={() => triggerSound('pop')}
+              onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
+                e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
+              }}
+            >
+              <div className={styles.cardContent}>
+                <p className="label-mono">CASE STUDY · MOBILE RESEARCH &amp; UX</p>
+                <h2>Session</h2>
+                <p>
+                  A temporary workspace where visual research clears itself automatically, while your best finds stay safe in Stash.
+                </p>
+                <div className={styles.viewProject}>
+                  Read Case Study <span>→</span>
+                </div>
               </div>
-            </div>
-
-            <div className={styles.cardContent}>
-              <p className="label-mono">CASE STUDY · MOBILE RESEARCH &amp; UX</p>
-              <h2>Session</h2>
-              <p>
-                A temporary workspace where visual research clears itself automatically, while your best finds stay safe in Stash.
-              </p>
-              <div className={styles.lockedIndicator}>
-                <Lock size={13} />
-                <span>In The Lab · Coming Soon</span>
+              <div className={styles.cardImagePlaceholder}>
+                <img
+                  src="/images/session-thumbnail.jpg"
+                  alt="Session App Showcase"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  loading="lazy"
+                />
               </div>
-            </div>
-            <div className={styles.cardImagePlaceholder}>
-              <img 
-                src="/images/session-thumbnail.jpg" 
-                alt="Session App Showcase" 
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                loading="lazy" 
-              />
-            </div>
-          </div>
+            </Link>
+          </Tilt>
         </motion.div>
 
         {/* ================= PROJECT 02: PATHPARCEL ================= */}
