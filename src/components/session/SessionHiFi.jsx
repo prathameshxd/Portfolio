@@ -105,25 +105,10 @@ function HiFiCallout({
   );
 }
 
-/* Header & Progress Bar shared across Hi-Fi boards */
-function HiFiBoardHeader({ index, eyebrow, title, description }) {
-  const total = 6;
+/* Header shared across Hi-Fi boards */
+function HiFiBoardHeader({ eyebrow, title, description }) {
   return (
     <div className={styles.hifiTopSection}>
-      <div className={styles.hifiMetaBar}>
-        <span className={styles.hifiCounter}>0{index} / 06</span>
-        <div className={styles.hifiProgressSegs} aria-hidden="true">
-          {Array.from({ length: total }).map((_, i) => (
-            <span
-              key={i}
-              className={`${styles.hifiProgressBar} ${
-                i < index ? styles.hifiProgressBarActive : ''
-              }`}
-            />
-          ))}
-        </div>
-      </div>
-
       <div className={styles.hifiHeaderGrid}>
         <div>
           <span className={styles.hifiEyebrow}>{eyebrow}</span>
