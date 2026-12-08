@@ -238,7 +238,7 @@ export default function Session() {
   return (
     <div className={styles.sessionPage}>
       <SEO
-        title="Session — Mobile Research Tool Case Study"
+        title="Session | Mobile Research Tool Case Study"
         description="Session is a mobile app concept built around one simple idea: give short-term research a place to stay, without letting it become long-term clutter."
       />
 
@@ -341,7 +341,7 @@ export default function Session() {
           >
             <img
               src="/images/session-mokker-left.png"
-              alt="Session onboarding screen — Your Best Finds, Safe in Stash"
+              alt="Session onboarding screen: Your Best Finds, Safe in Stash"
               className={styles.phoneRenderImg}
             />
           </motion.div>
@@ -357,7 +357,7 @@ export default function Session() {
           >
             <img
               src="/images/session-mokker-center.png"
-              alt="Session active workspace screen — Capture Without Breaking Focus"
+              alt="Session active workspace screen: Capture Without Breaking Focus"
               className={styles.phoneRenderImg}
             />
           </motion.div>
@@ -373,7 +373,7 @@ export default function Session() {
           >
             <img
               src="/images/session-mokker-right.png"
-              alt="Session onboarding screen — Research That Clears Itself"
+              alt="Session onboarding screen: Research That Clears Itself"
               className={styles.phoneRenderImg}
             />
           </motion.div>
@@ -430,7 +430,7 @@ export default function Session() {
               </p>
               <p className={styles.aboutCardText}>
                 Session explores a temporary workspace for professionals researching on their
-                phones—bringing related information together and giving users control over how long
+                phones, bringing related information together and giving users control over how long
                 it stays.
               </p>
             </motion.div>
@@ -524,7 +524,7 @@ export default function Session() {
 
           <div className={styles.surveyIntroRow}>
             <p className={styles.surveyIntroText}>
-              I explored how people save information during short-term mobile research—and what
+              I explored how people save information during short-term mobile research, and what
               happens when they revisit it or finish the task. The responses highlighted quick saving
               habits, organisation effort and delayed cleanup.
             </p>
@@ -794,7 +794,7 @@ export default function Session() {
             <div className={styles.personaIdentity}>
               <img
                 src="/images/session-persona-rahul.png"
-                alt="Rahul Verma — Freelance visual designer"
+                alt="Rahul Verma, Freelance visual designer"
                 className={styles.personaAvatar}
               />
               <h2 className={styles.personaName}>Rahul Verma</h2>

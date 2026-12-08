@@ -1,472 +1,740 @@
-.bentoSection {
-  padding: 6rem 4rem 2rem 4rem;
+/* ===================================================
+   ABOUT: SPATIAL BLUEPRINT & DESIGNER'S DESK PLAYGROUND
+   Features:
+   - Blueprint grid vs Pixel-perfect render modes
+   - Physical 3D Flip Polaroids with handwritten notes
+   - Interactive tape ruler with millimeter notches
+   - Draggable Figma/Dev component pins & sticky pads
+   - Career timeline spec sheet
+   =================================================== */
+
+.spatialSection {
+  position: relative;
   width: 100%;
-  max-width: 1600px;
+  max-width: 1380px;
   margin: 0 auto;
+  padding: 6rem 2.5rem 6rem 2.5rem;
+  overflow: visible;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ================= DESK BACKGROUND MODES ================= */
+
+/* Pixel-perfect dark luxury mat */
+.modePixel {
+  --desk-bg: #0f1013;
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --grid-subline: rgba(255, 255, 255, 0.015);
+  --accent-color: #e94f37;
+  --accent-glow: rgba(233, 79, 55, 0.2);
+  --card-bg: rgba(20, 21, 26, 0.82);
+  --card-border: rgba(255, 255, 255, 0.09);
+  --card-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.65);
+  --text-primary: #ffffff;
+  --text-muted: rgba(244, 241, 234, 0.72);
+  --mono-badge-bg: rgba(233, 79, 55, 0.12);
+  --mono-badge-text: #ff7a64;
+}
+
+/* Technical Cyan/Cobalt Blueprint mat */
+.modeWireframe {
+  --desk-bg: #07131e;
+  --grid-line: rgba(56, 189, 248, 0.15);
+  --grid-subline: rgba(56, 189, 248, 0.05);
+  --accent-color: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --card-bg: rgba(8, 24, 38, 0.88);
+  --card-border: rgba(56, 189, 248, 0.35);
+  --card-shadow: 0 20px 50px -10px rgba(2, 6, 23, 0.85);
+  --text-primary: #f0f9ff;
+  --text-muted: rgba(186, 230, 253, 0.75);
+  --mono-badge-bg: rgba(56, 189, 248, 0.15);
+  --mono-badge-text: #38bdf8;
+}
+
+.deskSurface {
   position: relative;
-}
-
-.sectionTitle {
-  font-size: 2.5rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin-bottom: 3rem;
-}
-
-.bentoGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(2, minmax(250px, auto));
-  gap: 1.5rem;
-}
-
-/* Card Base */
-.bentoCard {
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  border-radius: 24px;
-  padding: 2.5rem;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s ease, box-shadow 0.4s ease;
-  cursor: pointer;
-}
-
-/* Spotlight Glow Border Effect */
-.bentoCard::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(
-    600px circle at var(--mouse-x, 0) var(--mouse-y, 0),
-    rgba(0, 0, 0, 0.15),
-    transparent 40%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.bentoGrid:hover .bentoCard::before {
-  opacity: 1;
-}
-
-:global(body.theme-dark) .bentoCard::before {
-  background: radial-gradient(
-    600px circle at var(--mouse-x, 0) var(--mouse-y, 0),
-    rgba(255, 255, 255, 0.4),
-    transparent 40%
-  );
-}
-
-.bentoCard:hover {
-  background: rgba(0, 0, 0, 0.05);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-  transform: translateY(-4px);
-}
-
-/* Specific Cards */
-.cardMain {
-  grid-column: span 2;
-  grid-row: span 2;
-  justify-content: center;
-  background: var(--bg-dark);
-  color: var(--text-dark);
-}
-
-.cardMain:hover {
-  background: #0a0a0b;
-}
-
-.cardMainText {
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  opacity: 0.9;
-}
-
-.cardAccent {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.cardEdu {
-  grid-column: span 2;
-  grid-row: span 1;
-  justify-content: flex-end;
-}
-
-.cardAvailability {
-  grid-column: span 1;
-  grid-row: span 1;
-  justify-content: space-between;
-  background: #0B0B0C;
-  color: var(--text-dark);
+  width: 100%;
+  border-radius: 32px;
+  background-color: var(--desk-bg);
+  background-image: 
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(var(--grid-subline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-subline) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  background-position: -1px -1px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 3rem;
   overflow: hidden;
-  padding: 0;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
 }
 
-.cardAvailability:hover {
-  background: #0e0e10;
-}
+/* ================= TOP DESK TOOLBAR ================= */
 
-.cardHobbies {
-  grid-column: span 1;
-  grid-row: span 1;
-  justify-content: flex-end;
-  background: var(--bg-dark);
-  color: var(--text-dark);
-}
-
-/* Content Styles */
-.statValue {
-  font-size: 3rem;
-  font-weight: 800;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
-  letter-spacing: -0.05em;
-  line-height: 1;
-}
-
-.statLabel {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  text-transform: none;
-  color: inherit;
-  margin-bottom: 0.5rem;
-  opacity: 0.7;
-}
-
-.statDesc {
-  font-size: 1rem;
-  line-height: 1.5;
-  opacity: 0.8;
-}
-
-.cardIcon {
-  position: absolute;
-  top: 2.5rem;
-  right: 2.5rem;
-  font-size: 2rem;
-  opacity: 0.2;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.bentoCard:hover .cardIcon {
-  opacity: 0.5;
-  transform: scale(1.1) rotate(5deg);
-}
-
-/* ── Availability Card Premium Styles ── */
-
-/* Gradient mesh background */
-.availMesh {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 60% at 80% 0%, rgba(233, 79, 55, 0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 80% at 0% 100%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
-  opacity: 0.7;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.cardAvailability:hover .availMesh {
-  opacity: 1;
-}
-
-/* Header with status badge */
-.availHeader {
+.deskHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--card-border);
   position: relative;
-  z-index: 1;
-  padding: 2rem 2rem 0 2rem;
+  z-index: 30;
 }
 
-.statusBadge {
+.deskTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.liveIndicator {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulseDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  box-shadow: 0 0 14px var(--accent-color);
+  animation: radarPing 2.2s ease-in-out infinite;
+}
+
+@keyframes radarPing {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.8); opacity: 0.4; }
+}
+
+.deskLabel {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.deskSubLabel {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* ================= INTERACTIVE MODE SWITCH ================= */
+
+.modeSwitchContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modeToggleBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 0.4rem 0.9rem;
-  border-radius: 100px;
-}
-
-.statusDot {
-  width: 8px;
-  height: 8px;
-  background: #10B981;
-  border-radius: 50%;
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
-  animation: pulse-glow 2s ease-in-out infinite;
-  flex-shrink: 0;
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 6px rgba(16, 185, 129, 0.5); }
-  50% { box-shadow: 0 0 14px rgba(16, 185, 129, 0.9), 0 0 24px rgba(16, 185, 129, 0.3); }
-}
-
-.statusText {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  gap: 0.65rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Body content */
-.availBody {
-  position: relative;
-  z-index: 1;
-  padding: 1.25rem 2rem 2rem 2rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  justify-content: flex-end;
+.modeToggleBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--accent-glow);
 }
 
-.availLogoWrap {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1rem;
-  overflow: hidden;
-  transition: border-color 0.3s ease, background 0.3s ease;
-}
-
-.cardAvailability:hover .availLogoWrap {
-  border-color: rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.availLogo {
-  width: 32px;
-  height: auto;
-  filter: brightness(1.2);
-  object-fit: contain;
-}
-
-.availRole {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
+.modeActiveTag {
+  background: var(--mono-badge-bg);
+  color: var(--mono-badge-text);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
   font-weight: 700;
-  color: #fff;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.3rem;
 }
 
-.availCompany {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.4);
-  letter-spacing: 0.02em;
-}
+/* ================= PHYSICAL TAPE RULER (MEASUREMENT BAR) ================= */
 
-/* Bottom accent bar */
-.availAccent {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent) 0%, rgba(99, 102, 241, 0.6) 50%, transparent 100%);
-  opacity: 0;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 2;
-}
-
-.cardAvailability:hover .availAccent {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-/* Hobbies Image Background */
-.hobbiesBg {
+.tapeRuler {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.7;
-  transition: transform 0.8s ease;
-  z-index: 0;
-  border-radius: inherit;
-}
-
-.bentoCard:hover .hobbiesBg {
-  transform: scale(1.05);
-}
-
-.cardHobbies::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
-  z-index: 0;
+  right: 0;
+  height: 20px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.25) 0,
+    rgba(255, 255, 255, 0.25) 1px,
+    transparent 1px,
+    transparent 10px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.5) 0,
+    rgba(255, 255, 255, 0.5) 1px,
+    transparent 1px,
+    transparent 50px
+  );
+  opacity: 0.35;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  border-radius: inherit;
 }
 
-.bentoCard.cardHobbies:hover::after {
-  opacity: 1;
+/* ================= SPATIAL CANVAS STAGE ================= */
+
+.spatialStage {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 10;
 }
 
-.cardHobbies * {
-  z-index: 1;
+/* ================= LEFT WING: THE DESIGNER'S MANIFESTO & SPEC ================= */
+
+.storyDeck {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
-/* Glassmorphism Pill */
-.glassPill {
+.manifestoCard {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: var(--card-shadow);
+  position: relative;
+}
+
+.blueprintCoords {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.75rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  color: var(--accent-color);
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.specBadge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 0.5rem 1rem;
-  border-radius: 100px;
-  margin-bottom: auto;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.bentoCard.cardHobbies:hover .glassPill {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.pillText {
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  gap: 0.4rem;
+  background: var(--mono-badge-bg);
+  color: var(--mono-badge-text);
+  border: 1px dashed var(--accent-color);
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  margin-bottom: 1.25rem;
 }
 
-.hobbiesText {
-  color: #fff;
-  font-size: 1.125rem;
-  font-weight: 500;
-  line-height: 1.4;
-  margin-top: auto;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+.hugeStatement {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0 0 1.5rem 0;
 }
 
-.bentoCard.cardHobbies:hover .hobbiesText {
-  opacity: 1;
-  transform: translateY(0);
+.hugeStatement em {
+  font-style: italic;
+  color: #fed7aa;
 }
+
+.manifestoParagraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  font-size: 1.04rem;
+  line-height: 1.68;
+  color: var(--text-muted);
+}
+
+.highlightCode {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.88rem;
+  color: var(--accent-color);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ================= TIMELINE BLUEPRINT SCHEMATIC ================= */
+
+.schematicCard {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 2.2rem;
+  box-shadow: var(--card-shadow);
+}
+
+.schematicHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.schematicTitle {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.resumeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.resumeBtn:hover {
+  background: var(--text-primary);
+  color: #0c0d0e;
+  transform: translateY(-2px);
+}
+
+.timelineSchematicList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.timelineRow {
+  all: unset;
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+}
+
+.timelineRow:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--card-border);
+  transform: translateX(4px);
+}
+
+.timelineRowActive {
+  background: rgba(233, 79, 55, 0.07);
+  border-color: var(--accent-color);
+}
+
+.timeDate {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.timeRoleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.timeRole {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.timeCompany {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.timeDetailDrawer {
+  margin-top: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ================= RIGHT WING: THE PHYSICAL DESK PLAYGROUND ================= */
+
+.deskPlayground {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+}
+
+/* ================= 3D FLIPPABLE POLAROID PHOTO ================= */
+
+.polaroidFrame {
+  perspective: 1200px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.polaroidInner {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border-radius: 20px;
+  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+}
+
+.isFlipped {
+  transform: rotateY(180deg);
+}
+
+/* FRONT: Real photo with authentic tape & handwritten marker */
+.polaroidFront,
+.polaroidBack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.polaroidFront {
+  background: #fdfbf7;
+  color: #17181c;
+  padding: 1.25rem 1.25rem 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.polaroidTape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  width: 110px;
+  height: 26px;
+  background: rgba(254, 240, 138, 0.7);
+  backdrop-filter: blur(2px);
+  border-left: 2px dashed rgba(0, 0, 0, 0.15);
+  border-right: 2px dashed rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.polaroidPhotoContainer {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+
+.polaroidImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) brightness(0.97) saturate(0.96);
+  transition: transform 0.4s ease;
+}
+
+.polaroidFront:hover .polaroidImg {
+  transform: scale(1.03);
+}
+
+.polaroidBottomLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+}
+
+.handwrittenTitle {
+  font-family: 'Caveat', 'Comic Sans MS', cursive, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #1f2937;
+  letter-spacing: -0.01em;
+}
+
+.flipHintBadge {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+}
+
+/* BACK OF POLAROID: Index Card with Personal Field Notes */
+.polaroidBack {
+  background: #18191f;
+  color: #f4f1ea;
+  border: 1px solid var(--card-border);
+  padding: 2.25rem;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.backHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+  padding-bottom: 1rem;
+}
+
+.backTitle {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.backStamp {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.backNotes {
+  font-family: 'Caveat', cursive, sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: #fed7aa;
+  margin: 1.25rem 0;
+}
+
+.backMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.backMetaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.backMetaLabel {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.62rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.backMetaVal {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ================= DRAGGABLE STICKERS / BLUEPRINT LABELS ================= */
+
+.stickerTray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  background: var(--card-bg);
+  border: 1px dashed var(--card-border);
+  border-radius: 20px;
+}
+
+.draggableTag {
+  cursor: grab;
+  user-select: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+  will-change: transform;
+}
+
+.draggableTag:active {
+  cursor: grabbing;
+}
+
+.tagPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+}
+
+.tagUi {
+  background: #ffffff;
+  color: #0f1013;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.tagMotion {
+  background: #1c1d22;
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.tagCode {
+  background: #182234;
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.tagTrek {
+  background: #0f241d;
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+/* ================= 35MM PHOTO REEL VIEWFINDER ================= */
+
+.viewfinderCard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.viewfinderTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.viewfinderTitle {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.filmThumbGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.thumbBtn {
+  all: unset;
+  position: relative;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.thumbBtn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.thumbBtnActive {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ================= RESPONSIVE ================= */
 
 @media (max-width: 1024px) {
-  .bentoGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .cardMain {
-    grid-column: span 2;
-    grid-row: span 1;
-    min-height: 350px;
-  }
-  .cardEdu {
-    grid-column: span 2;
+  .spatialStage {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 }
 
 @media (max-width: 768px) {
-  .bentoSection {
-    padding: 4rem 1.5rem;
+  .spatialSection {
+    padding: 4rem 1.25rem;
   }
-  .bentoGrid {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    gap: 1.25rem;
-  }
-  .bentoCard::before {
-    display: none;
-  }
-  .cardMain, .cardEdu, .cardAvailability, .cardHobbies {
-    grid-column: span 1;
-    grid-row: auto;
-    min-height: 220px;
-  }
-  .glassPill {
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .hobbiesText {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .cardHobbies::after {
-    opacity: 1;
-  }
-  .availHeader {
-    padding: 1.5rem 1.5rem 0 1.5rem;
-  }
-  .availBody {
-    padding: 1rem 1.5rem 1.5rem 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .bentoSection {
-    padding: 3.5rem 1rem;
-  }
-  .sectionTitle {
-    font-size: 2rem;
-    margin-bottom: 1.75rem;
-  }
-  .bentoCard {
+  .deskSurface {
     padding: 1.75rem 1.25rem;
-    border-radius: 20px;
+    border-radius: 24px;
   }
-  .cardMainText {
-    font-size: 1.35rem;
+  .deskHeader {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
   }
-  .statValue {
-    font-size: 2.5rem;
+  .timelineRow {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
-  .availHeader {
-    padding: 1.25rem 1.25rem 0 1.25rem;
-  }
-  .availBody {
-    padding: 0.75rem 1.25rem 1.25rem 1.25rem;
-  }
-  .availRole {
-    font-size: 1.1rem;
+  .filmThumbGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

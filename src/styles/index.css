@@ -1,24 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
 
 :root {
-  --bg-dark: #0B0B0C;
-  --bg-light: #F5F2E9;
+  --bg-dark: #141413;
+  --bg-light: #FAF9F5;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F3F1EA;
+  --border-hairline: #E6E2D8;
   --text-dark: #F7F6F2;
-  --text-light: #0B0B0C;
+  --text-light: #141413;
   
-  /* Theme-aware variables (CREAM EXPERIMENT) */
+  /* Theme-aware variables (MINIMALIST EDITORIAL PAPER) */
   --bg-primary: var(--bg-light);
   --text-primary: var(--text-light);
   
-  --accent: #E94F37; /* A nice red/orange that pops on cream */
-  --gray: #666666;
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --accent: #2E5BFF;
+  --accent-warm: #E94F37;
+  --gray: #65635D;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Schibsted Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --font-space: 'Space Grotesk', sans-serif;
-  --font-syne: 'Syne', sans-serif;
-  --font-outfit: 'Outfit', sans-serif;
-  --nav-height: 80px;
+  --font-space: var(--font-display);
+      --nav-height: 80px;
   --cursor-color: var(--text-light);
 }
 
@@ -36,8 +38,7 @@ html {
 
 body {
   font-family: var(--font-display);
-  background: #F5F2E9;
-  background: linear-gradient(135deg, #F5F2E9 0%, #EBE6D8 35%, #F7F4EB 70%, #E8E2D2 100%);
+  background: var(--bg-primary);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

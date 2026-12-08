@@ -1,10 +1,10 @@
 /* ==========================================================================
-   SESSION CASE STUDY — INTERACTIVE FIGMA RECREATION
+   SESSION CASE STUDY: INTERACTIVE FIGMA RECREATION
    Typography: Manrope | Editorial Cobalt (#2B3FB2) | Dark UI (#191919)
    ========================================================================== */
 
 .sessionPage {
-  font-family: 'Manrope', var(--font-heading, sans-serif);
+  font-family: var(--font-heading, sans-serif);
   background-color: #ffffff;
   color: #1b2230;
   min-height: 100vh;

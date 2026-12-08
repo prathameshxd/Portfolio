@@ -7,7 +7,7 @@ import styles from './WorkExperience.module.css';
 const EXPERIENCES = [
   {
     id: 'yupe',
-    period: 'Aug 2026 — Sep 2026',
+    period: 'Aug 2026 - Sep 2026',
     company: 'YuPe',
     role: 'UX/UI Design Intern',
     bullets: [

@@ -1,0 +1,489 @@
+/* ===================================================
+   CALM DIAL: one slider quiets three interfaces
+   =================================================== */
+
+.section {
+  --calm: 0;
+  padding: 5.5rem 2rem;
+}
+
+.inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 3rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c7972;
+  margin-bottom: 0.7rem;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #141413;
+  margin: 0;
+}
+
+.heading em {
+  font-style: italic;
+  color: #2e5bff;
+}
+
+.lead {
+  margin: 0.9rem auto 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #65635d;
+}
+
+/* ---------- Dial ---------- */
+
+.dial {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+}
+
+.dialEnd {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c7972;
+  transition: color 0.3s ease;
+}
+
+.dialEndOn {
+  color: #2e5bff;
+}
+
+.trackWrap {
+  position: relative;
+  flex: 1;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.ticks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.tick,
+.tickMajor {
+  width: 1px;
+  height: 10px;
+  background: #d9d4c7;
+}
+
+.tickMajor {
+  height: 18px;
+  background: #b9b3a5;
+}
+
+.fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, #e0702f, #2e5bff);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.range {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: grab;
+}
+
+.range:active {
+  cursor: grabbing;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 44px;
+  background: transparent;
+}
+
+.range::-moz-range-track {
+  height: 44px;
+  background: transparent;
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 44px;
+  margin-top: 0;
+  border-radius: 999px;
+  background: #141413;
+  border: 3px solid #faf9f5;
+  box-shadow: 0 6px 18px rgba(20, 20, 19, 0.25);
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.range::-moz-range-thumb {
+  width: 20px;
+  height: 38px;
+  border-radius: 999px;
+  background: #141413;
+  border: 3px solid #faf9f5;
+  box-shadow: 0 6px 18px rgba(20, 20, 19, 0.25);
+}
+
+.isCalm .range::-webkit-slider-thumb {
+  background: #2e5bff;
+}
+
+.isCalm .range::-moz-range-thumb {
+  background: #2e5bff;
+}
+
+.range:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+
+.range:focus-visible {
+  outline: none;
+}
+
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #2e5bff;
+  outline-offset: 3px;
+}
+
+.rangeHint::-webkit-slider-thumb {
+  animation: nudge 2.4s ease-in-out 1s infinite;
+}
+
+@keyframes nudge {
+  0%, 70%, 100% { transform: translateX(0); }
+  80% { transform: translateX(10px); }
+  90% { transform: translateX(-2px); }
+}
+
+/* ---------- Cards ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid #ece8de;
+  overflow: hidden;
+}
+
+.screen {
+  position: relative;
+  height: 272px;
+  padding: 1.1rem 1.1rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  /* plain paper: the only marks on it are the reviewer's pen */
+  background-color: #f6f4ee;
+  border-bottom: 1px solid #ece8de;
+  overflow: hidden;
+}
+
+/* A design-review note scribbled on each screen. Red while the UI is noisy,
+   it is rewritten in calm ink once the dial reaches "calm". */
+.critique {
+  margin-top: auto;
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.critiqueText {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1;
+  color: #c8402c;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+.critiqueCalm .critiqueText {
+  color: #2f6b4f;
+}
+
+.critiqueLine {
+  width: 100%;
+  height: 8px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+.critiqueLine path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.critique {
+  color: #c8402c;
+}
+
+.critiqueCalm {
+  color: #2f6b4f;
+}
+
+.screenLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c7972;
+}
+
+.stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.noiseField {
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px dashed #d4cdbd;
+  font-size: 0.8rem;
+  color: #65635d;
+  transform-origin: center;
+}
+
+.calmBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.2rem 0.5rem;
+}
+
+.calmQuestion {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #141413;
+}
+
+.dayRow {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.dayChip {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #d9d4c7;
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #57554f;
+}
+
+.dayChipOn {
+  background: #141413;
+  border-color: #141413;
+  color: #fff;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e2dccf;
+  font-size: 0.8rem;
+  color: #65635d;
+}
+
+.toast:nth-child(2) {
+  align-self: flex-end;
+}
+
+.toastWarn {
+  background: #fff6ed;
+  border-color: #f3c9a4;
+  color: #a4501b;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.savedPill {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.75rem 0.7rem 1rem;
+  border-radius: 999px;
+  background: #1f6e4d;
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(31, 110, 77, 0.22);
+}
+
+.undo {
+  margin-left: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.75rem;
+}
+
+.toolbar {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.toolBtn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e2dccf;
+  color: #57554f;
+}
+
+.primaryTool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 0.7rem;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e2dccf;
+  color: #57554f;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.primaryToolCalm {
+  height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: #141413;
+  border-color: #141413;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(20, 20, 19, 0.2);
+}
+
+.cardText {
+  padding: 1.25rem 1.3rem 1.5rem;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #2e5bff;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #141413;
+  margin: 0.35rem 0 0.55rem;
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #65635d;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .dial {
+    gap: 0.75rem;
+    position: sticky;
+    top: 96px;
+    z-index: 5;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-primary, #faf9f5) 92%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rangeHint::-webkit-slider-thumb,
+  .spin {
+    animation: none;
+  }
+}

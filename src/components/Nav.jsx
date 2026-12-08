@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Nav.module.css';
 
@@ -22,18 +22,25 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const { pathname } = useLocation();
+  // Light nav while it floats over the painted sky (home and contact).
+  const onHero = (pathname === '/' || pathname === '/contact') && !isScrolled && !isOpen;
+
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
 
   const navLinks = [
     { path: '/', label: 'Home' },
-    { path: '/projects', label: 'Projects' },
+    { path: '/projects', label: 'Work' },
+    { path: '/about', label: 'About' },
   ];
 
   const signatureText = "Prathamesh";
 
   return (
-    <header className={`${styles.header} ${isScrolled ? styles.scrolled : styles.top}`}>
+    <header
+      className={`${styles.header} ${isScrolled ? styles.scrolled : styles.top} ${onHero ? styles.onHero : ''}`}
+    >
       <div className={styles.navContainer}>
         <NavLink to="/" className={styles.logo} onClick={closeMenu} aria-label="Home">
           <svg width="200" height="40" viewBox="0 0 200 40" className={styles.logoSvg}>

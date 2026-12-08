@@ -1,176 +1,340 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiCamera, FiBookOpen } from 'react-icons/fi';
-import TextAnimate from '../components/TextAnimate';
+import {
+  ArrowUpRight,
+  Sparkles,
+  Camera,
+  Layers,
+  Code2,
+  RotateCw,
+} from 'lucide-react';
+import { useStudio } from '../context/StudioContext';
 import styles from './AboutBento.module.css';
 
-const hobbiesImages = [
-  { src: '/images/20250108_173040.webp', position: 'center' },
-  { src: '/images/20250109_071622.webp', position: 'center' },
-  { src: '/images/20251125_071838.webp', position: 'center' },
-  { src: '/images/20260202_123630.webp', position: 'center' },
-  { src: '/images/20260202_144804.webp', position: 'center' },
-  { src: '/images/20260203_162926.webp', position: 'bottom' },
-  { src: '/images/IMG-20250716-WA0049.webp', position: 'center' },
-  { src: '/images/IMG-20250716-WA0145.webp', position: 'center' }
+const HOBBIES_IMAGES = [
+  { src: '/images/20250108_173040.webp', label: 'Sahyadri Ridge', alt: 'Sahyadri mountain trek ridge' },
+  { src: '/images/20250109_071622.webp', label: 'Morning Mist', alt: 'Misty mountain sunrise' },
+  { src: '/images/20251125_071838.webp', label: 'Golden Valley', alt: 'Golden hour mountain valley' },
+  { src: '/images/20260202_123630.webp', label: 'Highland Trail', alt: 'Highland rugged trail' },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08
-    }
-  }
-};
+const WORK_MILESTONES = [
+  {
+    id: 'intelgrader',
+    period: 'Sep – Nov 2026',
+    role: 'Product Design Intern',
+    company: 'Intelgrader',
+    spec: '01 // SCALABLE DESIGN SYSTEM',
+    detail: 'Architecting end-to-end design systems & intuitive workflows for grading and intelligence platforms.',
+    active: true,
+  },
+  {
+    id: 'yupe',
+    period: 'Aug – Sep 2026',
+    role: 'UX/UI Design Intern',
+    company: 'YuPe',
+    spec: '02 // AI FINANCIAL AGENT',
+    detail: 'Spearheaded Yufi AI financial guidance and Finboard interaction flows (500+ active users).',
+    active: false,
+  },
+  {
+    id: 'education',
+    period: '2023 – 2026',
+    role: 'B.Sc. Computer Science',
+    company: 'Mumbai University',
+    spec: '03 // CORE CS & HCI',
+    detail: 'Studied algorithms, human-computer interaction, and modern full-stack web engineering.',
+    active: false,
+  },
+];
 
-const cardVariants = {
-  hidden: { opacity: 0, scale: 0.96, y: 24 },
-  visible: { 
-    opacity: 1, 
-    scale: 1, 
-    y: 0,
-    transition: { 
-      type: 'spring', stiffness: 120, damping: 20
-    }
-  }
-};
-
-const wordVariants = {
-  hidden: { opacity: 0, y: 8 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { 
-      type: 'spring', stiffness: 140, damping: 16
-    }
-  }
-};
-
-const textContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.03, delayChildren: 0.2 }
-  }
-};
-
-const textString = "My foundation in computer science allows me to approach UX design with a highly structured, analytical mindset, ensuring the interfaces I conceptualize are built on logical, accessible systems rather than just aesthetics.";
+const STICKER_CHIPS = [
+  { id: 'ui', label: 'UI/UX Design', sub: 'Systems & Micro-copy', type: 'tagUi', rotate: -3 },
+  { id: 'motion', label: 'Motion Choreography', sub: 'Framer & CSS', type: 'tagMotion', rotate: 4 },
+  { id: 'code', label: 'Creative Engineering', sub: 'React / Node', type: 'tagCode', rotate: -5 },
+  { id: 'trek', label: '1,200m+ Climber', sub: 'Sahyadri Range', type: 'tagTrek', rotate: 3 },
+];
 
 export default function AboutBento() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const gridRef = useRef(null);
-  const rafRef = useRef(null);
+  const { triggerSound } = useStudio();
+  const [designMode, setDesignMode] = useState('pixel'); // 'pixel' | 'wireframe'
+  const [isPolaroidFlipped, setIsPolaroidFlipped] = useState(false);
+  const [selectedPhotoIdx, setSelectedPhotoIdx] = useState(0);
+  const [activeMilestoneId, setActiveMilestoneId] = useState(WORK_MILESTONES[0].id);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % hobbiesImages.length);
-    }, 4500);
-    return () => clearInterval(interval);
-  }, []);
+  const deskContainerRef = useRef(null);
 
-  const handleMouseMove = (e) => {
-    if (!gridRef.current) return;
-    const grid = gridRef.current;
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    
-    const clientX = e.clientX;
-    const clientY = e.clientY;
-    
-    rafRef.current = requestAnimationFrame(() => {
-      const rect = grid.getBoundingClientRect();
-      grid.style.setProperty('--mouse-x', `${clientX - rect.left}px`);
-      grid.style.setProperty('--mouse-y', `${clientY - rect.top}px`);
-    });
+  const toggleDesignMode = () => {
+    triggerSound('pop');
+    setDesignMode((prev) => (prev === 'pixel' ? 'wireframe' : 'pixel'));
   };
 
+  const handlePolaroidClick = () => {
+    triggerSound('tick');
+    setIsPolaroidFlipped((prev) => !prev);
+  };
+
+  const handleMilestoneClick = (id) => {
+    triggerSound('tick');
+    setActiveMilestoneId(id);
+  };
+
+  const currentPhoto = HOBBIES_IMAGES[selectedPhotoIdx];
+  const activeMilestone = WORK_MILESTONES.find((m) => m.id === activeMilestoneId);
+
   return (
-    <section className={styles.bentoSection}>
-      <TextAnimate as="h2" by="character" className={styles.sectionTitle}>
-        About
-      </TextAnimate>
+    <section
+      id="about"
+      className={`${styles.spatialSection} ${
+        designMode === 'wireframe' ? styles.modeWireframe : styles.modePixel
+      }`}
+    >
+      <div ref={deskContainerRef} className={styles.deskSurface}>
+        {/* Physical Tape Ruler Notches */}
+        <div className={styles.tapeRuler} aria-hidden="true" />
 
-      <motion.div 
-        ref={gridRef}
-        onMouseMove={handleMouseMove}
-        className={styles.bentoGrid}
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
-      >
-        {/* Main Statement Card */}
-        <motion.div variants={cardVariants} className={`${styles.bentoCard} ${styles.cardMain}`}>
-          <motion.p 
-            className={styles.cardMainText}
-            variants={textContainerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-          >
-            {textString.split(" ").map((word, i) => (
-              <span key={i} style={{ display: 'inline-block', marginRight: '0.25em' }}>
-                <motion.span variants={wordVariants} style={{ display: 'inline-block' }}>
-                  {word === "computer" || word === "science" ? <span className={styles.cardAccent}>{word}</span> : word}
-                </motion.span>
+        {/* ================= DESK TOP CONTROLS & STATUS ================= */}
+        <header className={styles.deskHeader}>
+          <div className={styles.deskTitleGroup}>
+            <div className={styles.liveIndicator}>
+              <span className={styles.pulseDot} />
+            </div>
+            <div>
+              <div className={styles.deskLabel}>Designer&apos;s Infinite Desk // SPEC V3</div>
+              <div className={styles.deskSubLabel}>
+                Spatial Blueprint · Coordinate 19.0760° N, 72.8777° E
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.modeSwitchContainer}>
+            <button
+              type="button"
+              onClick={toggleDesignMode}
+              className={styles.modeToggleBtn}
+              data-cursor-hover="true"
+              title="Toggle between Pixel-Perfect Render and Blueprint Wireframe"
+            >
+              <Code2 size={14} />
+              <span>Mode:</span>
+              <span className={styles.modeActiveTag}>
+                {designMode === 'pixel' ? 'Pixel Perfect ✨' : 'Blueprint Wireframe 📐'}
               </span>
-            ))}
-          </motion.p>
-        </motion.div>
+            </button>
+          </div>
+        </header>
 
-        {/* Education Card */}
-        <motion.div variants={cardVariants} className={`${styles.bentoCard} ${styles.cardEdu}`}>
-          <FiBookOpen className={styles.cardIcon} />
-          <h3 className={styles.statValue}>2026</h3>
-          <p className={styles.statLabel}>B.Sc. Computer Science</p>
-          <p className={styles.statDesc}>Mumbai University (2023–2026)</p>
-        </motion.div>
+        {/* ================= MAIN SPATIAL STAGE ================= */}
+        <div className={styles.spatialStage}>
+          {/* ================= LEFT WING: THE MANIFESTO & CAREER SPEC ================= */}
+          <div className={styles.storyDeck}>
+            {/* Story Card */}
+            <article className={styles.manifestoCard}>
+              <span className={styles.blueprintCoords}>FIGMA // 02_ABOUT_DESK</span>
+              <span className={styles.specBadge}>
+                <Sparkles size={12} /> THE PHILOSOPHY
+              </span>
 
-        {/* Current Role Card */}
-        <motion.div variants={cardVariants} className={`${styles.bentoCard} ${styles.cardAvailability}`}>
-          <div className={styles.availMesh}></div>
-          <div className={styles.availHeader}>
-            <div className={styles.statusBadge}>
-              <span className={styles.statusDot}></span>
-              <span className={styles.statusText}>Currently</span>
+              <h2 className={styles.hugeStatement}>
+                Crafting software where <em>messy systems</em> feel calm and tactile.
+              </h2>
+
+              <div className={styles.manifestoParagraphs}>
+                <p>
+                  I&apos;m a product designer and creative technologist with roots in{' '}
+                  <span className={styles.highlightCode}>Computer Science</span>. I don&apos;t just
+                  draw rectangle wireframes; I obsess over how components react, damp, and feel in
+                  real production.
+                </p>
+                <p>
+                  Whether architecting design systems at <strong>Intelgrader</strong>, building
+                  AI-first fintech at <strong>YuPe</strong>, or navigating uncharted Sahyadri mountain
+                  ridges, my focus is always clarity, intention, and irresistible micro-interactions.
+                </p>
+              </div>
+            </article>
+
+            {/* Career Timeline Schematic */}
+            <div className={styles.schematicCard}>
+              <div className={styles.schematicHeader}>
+                <h3 className={styles.schematicTitle}>
+                  <Layers size={18} /> Career Schematics
+                </h3>
+                <a
+                  href="/Prathamesh_UXDesign.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.resumeBtn}
+                  onClick={() => triggerSound('pop')}
+                  data-cursor-hover="true"
+                >
+                  <span>Open Full PDF CV</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              </div>
+
+              <div className={styles.timelineSchematicList}>
+                {WORK_MILESTONES.map((item) => {
+                  const isSelected = item.id === activeMilestoneId;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleMilestoneClick(item.id)}
+                      className={`${styles.timelineRow} ${
+                        isSelected ? styles.timelineRowActive : ''
+                      }`}
+                      data-cursor-hover="true"
+                    >
+                      <span className={styles.timeDate}>{item.period}</span>
+                      <div className={styles.timeRoleGroup}>
+                        <span className={styles.timeRole}>{item.role}</span>
+                        <span className={styles.timeCompany}>{item.company}</span>
+                      </div>
+                      <span className={styles.highlightCode}>{item.spec}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Live Spec Readout */}
+              <AnimatePresence mode="wait">
+                {activeMilestone && (
+                  <motion.div
+                    key={activeMilestone.id}
+                    className={styles.timeDetailDrawer}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    💡 {activeMilestone.detail}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
-          <div className={styles.availBody}>
-            <div className={styles.availLogoWrap}>
-              <img src="/intelgrader-logo.png" alt="Intelgrader" className={styles.availLogo} />
+
+          {/* ================= RIGHT WING: THE PHYSICAL DESK PLAYGROUND ================= */}
+          <div className={styles.deskPlayground}>
+            {/* 3D Flippable Polaroid */}
+            <div
+              className={styles.polaroidFrame}
+              onClick={handlePolaroidClick}
+              data-cursor-hover="true"
+              title="Click to flip Polaroid"
+            >
+              <div
+                className={`${styles.polaroidInner} ${
+                  isPolaroidFlipped ? styles.isFlipped : ''
+                }`}
+              >
+                {/* FRONT: Authentic Polaroid Photo */}
+                <div className={styles.polaroidFront}>
+                  <div className={styles.polaroidTape} />
+                  <div className={styles.polaroidPhotoContainer}>
+                    <img
+                      src="/avatar.webp"
+                      alt="Prathamesh Patil"
+                      className={styles.polaroidImg}
+                    />
+                  </div>
+                  <div className={styles.polaroidBottomLabel}>
+                    <span className={styles.handwrittenTitle}>Prathamesh Patil</span>
+                    <span className={styles.flipHintBadge}>
+                      <RotateCw size={11} /> Click to flip
+                    </span>
+                  </div>
+                </div>
+
+                {/* BACK: Index Card Field Notes */}
+                <div className={styles.polaroidBack}>
+                  <div className={styles.backHeader}>
+                    <span className={styles.backTitle}>// FIELD_LOG_2026.TXT</span>
+                    <span className={styles.backStamp}>VERIFIED PRODUCT DESIGNER</span>
+                  </div>
+
+                  <p className={styles.backNotes}>
+                    &ldquo;Obsessed with tactile micro-interactions, clean design tokens, and
+                    trekking remote Sahyadri summits with 35mm cameras.&rdquo;
+                  </p>
+
+                  <div className={styles.backMetaGrid}>
+                    <div className={styles.backMetaItem}>
+                      <span className={styles.backMetaLabel}>BASE LOCATION</span>
+                      <span className={styles.backMetaVal}>Maharashtra, IN</span>
+                    </div>
+                    <div className={styles.backMetaItem}>
+                      <span className={styles.backMetaLabel}>FAVORITE STACK</span>
+                      <span className={styles.backMetaVal}>Figma + React + Motion</span>
+                    </div>
+                    <div className={styles.backMetaItem}>
+                      <span className={styles.backMetaLabel}>HIGHEST SUMMIT</span>
+                      <span className={styles.backMetaVal}>Kalsubai (1,646m)</span>
+                    </div>
+                    <div className={styles.backMetaItem}>
+                      <span className={styles.backMetaLabel}>AVAILABILITY</span>
+                      <span className={styles.backMetaVal}>Product &amp; AI Roles</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <h3 className={styles.availRole}>Product Design Intern</h3>
-            <p className={styles.availCompany}>@ Intelgrader</p>
+
+            {/* Draggable Role Stickers Tray */}
+            <div className={styles.stickerTray}>
+              {STICKER_CHIPS.map((chip) => (
+                <motion.div
+                  key={chip.id}
+                  drag
+                  dragConstraints={deskContainerRef}
+                  dragElastic={0.2}
+                  whileHover={{ scale: 1.08, zIndex: 40 }}
+                  whileDrag={{ scale: 1.15, zIndex: 50 }}
+                  onDragStart={() => triggerSound('pop')}
+                  className={styles.draggableTag}
+                  style={{ rotate: chip.rotate }}
+                >
+                  <div className={`${styles.tagPill} ${styles[chip.type]}`}>
+                    <span>{chip.label}</span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* 35mm Photography Viewfinder Selector */}
+            <div className={styles.viewfinderCard}>
+              <div className={styles.viewfinderTop}>
+                <span className={styles.viewfinderTitle}>
+                  <Camera size={13} /> 35mm FILM VIEWFINDER // {currentPhoto.label}
+                </span>
+              </div>
+
+              <div className={styles.filmThumbGrid}>
+                {HOBBIES_IMAGES.map((img, idx) => {
+                  const isSelected = idx === selectedPhotoIdx;
+                  return (
+                    <button
+                      key={img.src}
+                      type="button"
+                      onClick={() => {
+                        triggerSound('tick');
+                        setSelectedPhotoIdx(idx);
+                      }}
+                      className={`${styles.thumbBtn} ${
+                        isSelected ? styles.thumbBtnActive : ''
+                      }`}
+                      data-cursor-hover="true"
+                    >
+                      <img src={img.src} alt={img.alt} className={styles.thumbImg} />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-          <div className={styles.availAccent}></div>
-        </motion.div>
-
-        {/* Hobbies Card */}
-        <motion.div variants={cardVariants} className={`${styles.bentoCard} ${styles.cardHobbies}`}>
-
-          <AnimatePresence>
-            <motion.div
-              key={currentImageIndex}
-              className={styles.hobbiesBg}
-              style={{
-                backgroundImage: `url(${hobbiesImages[currentImageIndex].src})`,
-                backgroundPosition: hobbiesImages[currentImageIndex].position
-              }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.7 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.2 }}
-            />
-          </AnimatePresence>
-
-          <div className={styles.glassPill}>
-            <FiCamera style={{ color: '#fff', fontSize: '1.2rem' }} />
-            <span className={styles.pillText}>Off the Grid</span>
-          </div>
-          <p className={styles.hobbiesText}>Trekking the Sahyadri mountains & landscape photography.</p>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

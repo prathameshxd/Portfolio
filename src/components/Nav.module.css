@@ -18,6 +18,35 @@
   padding-top: 1.5rem;
 }
 
+/* Over the home meadow hero: invert the tokens the top nav reads */
+.header.onHero {
+  --text-primary: #ffffff;
+  --bg-primary: #141413;
+  color: #ffffff;
+}
+
+.header.onHero .navContainer {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.header.onHero .navLink,
+.header.onHero .resumeButton {
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 8px rgba(8, 12, 20, 0.3);
+}
+
+.header.onHero .navLink:hover,
+.header.onHero .resumeButton:hover,
+.header.onHero .navLink.active {
+  color: #ffffff;
+}
+
+.header.onHero .ctaButton {
+  background-color: #ffffff;
+  color: #141413;
+}
+
 .navContainer {
   pointer-events: auto;
   display: flex;
@@ -40,14 +69,14 @@
 }
 
 .header.scrolled .navContainer {
-  max-width: 680px;
-  height: 60px;
-  padding: 0 0.5rem 0 1.5rem;
-  background-color: #000;
+  max-width: 720px;
+  height: 58px;
+  padding: 0 0.55rem 0 1.5rem;
+  background-color: rgba(255, 255, 255, 0.9);
   border-radius: 9999px;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 36px rgba(20, 20, 19, 0.08), 0 0 0 1px rgba(20, 20, 19, 0.08);
 }
 
 .logo {
@@ -171,7 +200,7 @@
 }
 
 .header.scrolled .navLink {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(20, 20, 19, 0.62);
 }
 
 .navLink:hover {
@@ -179,7 +208,7 @@
 }
 
 .header.scrolled .navLink:hover {
-  color: #fff;
+  color: #141413;
 }
 
 .navLink.active {
@@ -188,7 +217,7 @@
 }
 
 .header.scrolled .navLink.active {
-  color: #fff;
+  color: #141413;
 }
 
 .magicUnderline {
@@ -220,7 +249,7 @@
 }
 
 .header.scrolled .resumeButton {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(20, 20, 19, 0.62);
 }
 
 .resumeButton:hover {
@@ -228,7 +257,7 @@
 }
 
 .header.scrolled .resumeButton:hover {
-  color: #fff;
+  color: #141413;
 }
 
 .ctaButton {
@@ -271,8 +300,8 @@
 }
 
 .header.scrolled .ctaButton {
-  background-color: #fff;
-  color: #000;
+  background-color: #141413;
+  color: #FAF9F5;
 }
 
 .ctaButton:hover {
@@ -438,20 +467,8 @@
   }
 }
 
-/* Dynamic Text Colors for Scroll State */
+/* Scrolled pill is light: keep logo and menu icon dark */
 .header.scrolled .logo,
-.header.scrolled .navLink,
 .header.scrolled .hamburger {
-  color: #fff;
-}
-.header.top .logo,
-.header.top .navLink,
-.header.top .hamburger {
-  color: var(--text-primary);
-}
-.header.scrolled .resumeButton {
-  color: #fff;
-}
-.header.top .resumeButton {
-  color: var(--text-primary);
+  color: #141413;
 }

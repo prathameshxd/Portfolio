@@ -18,18 +18,24 @@ export default function Work() {
       />
       <section className={styles.hero}>
         <div className={styles.heroContent}>
-          <TextAnimate 
-            as="h1" 
-            by="character" 
-            className="h1-display" 
-            startDelay={0.7} 
-            stagger={0.05}
-            style={{ marginBottom: '1rem' }}
+          <TextAnimate
+            as="h1"
+            by="word"
+            startDelay={0.15}
+            stagger={0.04}
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: 'clamp(2.85rem, 5.5vw, 4.5rem)',
+              fontWeight: 400,
+              lineHeight: 1.06,
+              color: '#141413',
+              marginBottom: '0.85rem',
+            }}
           >
             Selected Work
           </TextAnimate>
           <p className={styles.subtitle}>
-            A showcase of my recent case studies and products. Crafted with intention.
+            Product &amp; UI/UX case studies crafted around human habits, calm clarity, and intuitive flows.
           </p>
         </div>
       </section>

@@ -75,7 +75,7 @@ export default function FeaturedWork() {
 
         {/* ================= STICKY DEPTH-STACKING SCROLL STAGE ================= */}
         <div ref={stackRef} className={styles.stackStage}>
-          {/* CARD 01 (FIRST): SESSION APP — COMING SOON */}
+          {/* CARD 01 (FIRST): SESSION APP | COMING SOON */}
           <div className={styles.stickySlot}>
             <motion.article
               className={`${styles.projectCard} ${styles.sessionCard}`}
@@ -100,7 +100,7 @@ export default function FeaturedWork() {
 
                 <h3 className={styles.projectTitle}>Session App</h3>
                 <p className={styles.projectSummary}>
-                  Capture visual research without breaking focus—an ephemeral workspace where
+                  Capture visual research without breaking focus in an ephemeral workspace where
                   temporary screenshots clear themselves after 1, 3, or 7 days, while your
                   best finds stay safe in Stash.
                 </p>
@@ -138,7 +138,7 @@ export default function FeaturedWork() {
             </motion.article>
           </div>
 
-          {/* CARD 02 (SECOND): PATHPARCEL — CASE STUDY WITH SCROLL-FANNED MOCKUPS */}
+          {/* CARD 02 (SECOND): PATHPARCEL | CASE STUDY WITH SCROLL-FANNED MOCKUPS */}
           <div className={`${styles.stickySlot} ${styles.slotSecond}`}>
             <article className={`${styles.projectCard} ${styles.pathParcelCard}`}>
               <div className={styles.cardLeft}>

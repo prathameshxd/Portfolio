@@ -1,0 +1,376 @@
+/* ===================================================
+   GAME TITLE SCREEN: each favourite in its own weather
+   =================================================== */
+
+@property --tint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5a1414;
+}
+
+.wrap {
+  width: 100%;
+}
+
+.screen {
+  --tint: #5a1414;
+  position: relative;
+  aspect-ratio: 2.2 / 1;
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #08080a;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 60px -20px rgba(20, 20, 19, 0.45);
+  transition: --tint 1.2s ease;
+}
+
+.tsushima { --tint: #7a1616; }
+.tlou { --tint: #3d5230; }
+.rdr { --tint: #8c3315; }
+.uncharted { --tint: #1f6070; }
+
+/* cinema letterbox */
+.screen::before,
+.screen::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9%;
+  background: #000;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.screen::before { top: 0; }
+.screen::after { bottom: 0; }
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 55%, var(--tint) 0%, transparent 70%),
+    radial-gradient(ellipse 120% 60% at 50% 120%, rgba(0, 0, 0, 0.9), transparent 60%);
+  opacity: 0.95;
+}
+
+/* subtle film grain */
+.glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+}
+
+.logoWrap {
+  position: absolute;
+  z-index: 3;
+  inset: 20% 0;
+  display: grid;
+  place-items: center;
+}
+
+.logo {
+  width: min(52%, 460px);
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.6));
+}
+
+.logoWhite {
+  filter: brightness(0) invert(1) drop-shadow(0 8px 30px rgba(0, 0, 0, 0.6));
+}
+
+.pressStart {
+  all: unset;
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 12.5%;
+  translate: -50% 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  white-space: nowrap;
+  animation: blink 2.2s ease-in-out infinite;
+}
+
+.pressStart:hover,
+.pressStart:focus-visible {
+  color: #fff;
+  animation: none;
+}
+
+.pressStart:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.key {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin: 0 0.25em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.counter {
+  position: absolute;
+  z-index: 5;
+  top: 12.5%;
+  right: 3%;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Weather ---------- */
+
+.weather {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  will-change: transform, opacity;
+}
+
+/* Ghost of Tsushima: red leaves carried on the wind */
+.leaves .particle {
+  width: calc(12px * var(--s));
+  height: calc(7px * var(--s));
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #e0313f, #9e1020);
+  opacity: 0.85;
+  animation-name: leafFall;
+}
+
+@keyframes leafFall {
+  0% { transform: translate3d(-80px, -140px, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  50% { transform: translate3d(60px, 40px, 0) rotate(260deg); }
+  90% { opacity: 0.9; }
+  100% { transform: translate3d(220px, 220px, 0) rotate(540deg); opacity: 0; }
+}
+
+/* The Last of Us: fireflies */
+.fireflies .particle {
+  width: calc(5px * var(--s));
+  height: calc(5px * var(--s));
+  border-radius: 50%;
+  background: #f1f7a8;
+  box-shadow: 0 0 10px 3px rgba(225, 240, 120, 0.55);
+  animation-name: firefly;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes firefly {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  45% { transform: translate3d(26px, -30px, 0); opacity: 0.3; }
+  70% { transform: translate3d(-14px, -52px, 0); opacity: 1; }
+  100% { transform: translate3d(10px, -80px, 0); opacity: 0; }
+}
+
+/* Red Dead Redemption 2: warm drifting dust */
+.dust .particle {
+  width: calc(3px * var(--s));
+  height: calc(3px * var(--s));
+  border-radius: 50%;
+  background: #ffd29b;
+  opacity: 0.6;
+  animation-name: dust;
+}
+
+@keyframes dust {
+  0% { transform: translate3d(-40px, 20px, 0); opacity: 0; }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.5; }
+  100% { transform: translate3d(180px, -60px, 0); opacity: 0; }
+}
+
+/* Uncharted: glints of treasure */
+.glints .particle {
+  width: calc(12px * var(--s));
+  height: calc(12px * var(--s));
+  background:
+    linear-gradient(90deg, transparent 45%, #ffe6a6 50%, transparent 55%),
+    linear-gradient(0deg, transparent 45%, #ffe6a6 50%, transparent 55%);
+  animation-name: glint;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes glint {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  12% { transform: scale(1) rotate(45deg); opacity: 1; }
+  24% { transform: scale(0) rotate(90deg); opacity: 0; }
+}
+
+/* ---------- Controls ---------- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.arrow {
+  all: unset;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #d9d4c7;
+  color: #141413;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.arrow:hover {
+  border-color: #141413;
+}
+
+.arrow:focus-visible,
+.track:focus-visible {
+  outline: 2px solid #2e5bff;
+  outline-offset: 3px;
+}
+
+.tracks {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.track {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.3rem 0;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.trackTitle {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #9b958a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.3s ease;
+}
+
+.track:hover .trackTitle,
+.trackOn .trackTitle {
+  color: #141413;
+}
+
+.bar {
+  position: relative;
+  height: 2px;
+  border-radius: 2px;
+  background: #e2ddd1;
+  overflow: hidden;
+}
+
+.barFill {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: #141413;
+}
+
+.barRun {
+  animation: fill linear forwards;
+}
+
+.barFull {
+  width: 100%;
+}
+
+@keyframes fill {
+  to { width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .screen {
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+  }
+
+  .logo {
+    width: 72%;
+  }
+
+  .pressStart {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
+  .tracks {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .trackTitle {
+    display: none;
+  }
+
+  .controls {
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressStart {
+    animation: none;
+  }
+
+  .screen {
+    transition: none;
+  }
+}

@@ -1,5 +1,5 @@
 # Robots.txt for prathameshxd.vercel.app
-# Portfolio of Prathamesh Patil — UI/UX Designer
+# Portfolio of Prathamesh Patil | UI/UX Designer
 
 User-agent: *
 Allow: /

@@ -1,0 +1,468 @@
+/* ===================================================
+   GUESTBOOK: write on a slip, pin it to the wall
+   =================================================== */
+
+.section {
+  padding: 5.5rem 2rem 7rem;
+}
+
+.inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.head {
+  max-width: 620px;
+  margin-bottom: 2.75rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c7972;
+  margin-bottom: 0.6rem;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #141413;
+  margin: 0 0 0.9rem;
+}
+
+.heading em {
+  font-style: italic;
+  color: #2e5bff;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #65635d;
+  text-wrap: pretty;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* ---------- paper tints (keys match the stored note colours) ---------- */
+
+.paperYellow { --paper: #f7ebb4; --paper-ink: #5a4a12; }
+.paperPink { --paper: #f6d6cf; --paper-ink: #6b2e22; }
+.paperBlue { --paper: #d7e2f4; --paper-ink: #233c66; }
+.paperGreen { --paper: #d9e8d2; --paper-ink: #2d4d26; }
+
+/* ---------- washi tape, shared by the draft and every slip ---------- */
+
+.tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 74px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 255, 255, 0.55);
+  border-left: 1px dashed rgba(20, 20, 19, 0.08);
+  border-right: 1px dashed rgba(20, 20, 19, 0.08);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06);
+  backdrop-filter: blur(1px);
+}
+
+/* ---------- composer ---------- */
+
+.composer {
+  position: sticky;
+  top: 110px;
+}
+
+.draft {
+  position: relative;
+  padding: 1.6rem 1.4rem 1rem;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 3px;
+  transform: rotate(-1.2deg);
+  box-shadow:
+    0 1px 1px rgba(20, 20, 19, 0.06),
+    0 14px 30px -12px rgba(20, 20, 19, 0.28);
+  transition: background 0.35s ease, color 0.35s ease, transform 0.35s ease;
+}
+
+.draft:focus-within {
+  transform: rotate(0deg);
+}
+
+.draftText {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  resize: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.3;
+  padding: 0;
+  outline: none;
+}
+
+.draftText::placeholder,
+.draftName::placeholder {
+  color: currentColor;
+  opacity: 0.45;
+}
+
+.draftFoot {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid color-mix(in srgb, var(--paper-ink) 18%, transparent);
+}
+
+.dash {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+}
+
+.draftName {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  padding: 0;
+  outline: none;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  opacity: 0.55;
+}
+
+.countLow {
+  opacity: 1;
+  color: #b5371f;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.papers {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.papersLabel {
+  float: left;
+  margin-right: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c7972;
+}
+
+.paperOption {
+  cursor: pointer;
+}
+
+.swatch {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid rgba(20, 20, 19, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.paperOption input:checked + .swatch {
+  box-shadow: 0 0 0 2px #fbfaf6, 0 0 0 3.5px #141413;
+}
+
+.paperOption input:focus-visible + .swatch {
+  box-shadow: 0 0 0 2px #fbfaf6, 0 0 0 3.5px #2e5bff;
+}
+
+.paperOption:hover .swatch {
+  transform: scale(1.12);
+}
+
+.pin {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.2rem;
+  background: #141413;
+  color: #fbfaf6;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pin:hover:not(:disabled) {
+  background: #2e5bff;
+  transform: translateY(-1px);
+}
+
+.pin:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.pin:focus-visible {
+  outline: 2px solid #2e5bff;
+  outline-offset: 3px;
+}
+
+.error {
+  min-height: 1.3em;
+  margin: 0.8rem 0 0;
+  font-size: 0.85rem;
+  color: #b5371f;
+}
+
+/* ---------- the wall ---------- */
+
+.wall {
+  min-height: 520px;
+  padding: 1.25rem 1.5rem 2rem;
+  border-radius: 24px;
+  background: #efe9dc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px #e4ddcd;
+}
+
+.wallBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.wallCount {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c7972;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pager button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #d6cfbf;
+  background: #fbfaf6;
+  color: #141413;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pager button:hover {
+  border-color: #141413;
+}
+
+.pager button:focus-visible {
+  outline: 2px solid #2e5bff;
+  outline-offset: 2px;
+}
+
+.pageNum {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #65635d;
+  min-width: 4.5em;
+  text-align: center;
+}
+
+.slips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem 1.25rem;
+}
+
+.slip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 168px;
+  padding: 1.3rem 1rem 0.85rem;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 2px;
+  box-shadow:
+    0 1px 1px rgba(20, 20, 19, 0.05),
+    0 10px 20px -10px rgba(20, 20, 19, 0.25);
+}
+
+.slipText {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.slipFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.85rem;
+}
+
+.slipAuthor {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.slipDate {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+}
+
+.slipOwner {
+  --paper: #fbfaf6;
+  --paper-ink: #141413;
+  outline: 1px solid #e4ddcd;
+}
+
+.ownerStamp {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  padding: 0.1rem 0.45rem;
+  border: 1.5px solid #2e5bff;
+  border-radius: 4px;
+  color: #2e5bff;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(6deg);
+}
+
+.empty {
+  margin: 4rem 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #7c7972;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 1100px) {
+  .slips {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .composer {
+    position: static;
+    max-width: 440px;
+  }
+
+  .slips {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3.5rem 1.25rem 5rem;
+  }
+
+  .wall {
+    min-height: 0;
+    padding: 1rem 0.9rem 1.5rem;
+    border-radius: 18px;
+  }
+
+  .slips {
+    gap: 1.6rem 0.8rem;
+  }
+
+  .slip {
+    min-height: 140px;
+    padding: 1.2rem 0.8rem 0.75rem;
+  }
+
+  .slipText {
+    font-size: 1rem;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draft,
+  .swatch,
+  .pin {
+    transition: none;
+  }
+}

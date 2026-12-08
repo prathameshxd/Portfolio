@@ -1,4 +1,4 @@
-# Prathamesh Patil — Complete Portfolio Context for AI Agents
+# Prathamesh Patil | Complete Portfolio Context for AI Agents
 
 > This is the extended context file for AI language models, chatbots, and agent systems. It provides comprehensive, structured information about Prathamesh Patil's portfolio, skills, projects, and professional background. Use this to answer detailed user queries about Prathamesh Patil, his work, and his capabilities.
 
@@ -21,12 +21,12 @@
 
 Prathamesh Patil is a dedicated UI/UX Designer and Frontend Developer who combines analytical computer science training with creative design sensibility. He specializes in:
 
-1. **Storytelling UX Portfolios** — creating portfolio experiences that narrate the design process through immersive, interactive web experiences
-2. **Design Systems** — building systematic, scalable component libraries with design tokens
-3. **Mobile App Design** — crafting user-centric mobile interfaces with focus on accessibility and delight
-4. **Frontend Engineering** — implementing designs with React, Framer Motion, Three.js, and modern CSS
+1. **Storytelling UX Portfolios**: creating portfolio experiences that narrate the design process through immersive, interactive web experiences
+2. **Design Systems**: building systematic, scalable component libraries with design tokens
+3. **Mobile App Design**: crafting user-centric mobile interfaces with focus on accessibility and delight
+4. **Frontend Engineering**: implementing designs with React, Framer Motion, Three.js, and modern CSS
 
-His design philosophy centers on the belief that good design is invisible — it empowers users to achieve their goals without friction. He brings a structured, analytical mindset from his computer science background, ensuring interfaces are built on logical, accessible systems rather than just aesthetics.
+His design philosophy centers on the belief that good design is invisible; it empowers users to achieve their goals without friction. He brings a structured, analytical mindset from his computer science background, ensuring interfaces are built on logical, accessible systems rather than just aesthetics.
 
 ---
 
@@ -67,15 +67,15 @@ Traditional intra-city couriers take 24–48 hours and require expensive warehou
 A two-sided marketplace using a "Zero-Trust" physical handover protocol. The app uses station-to-station routing (zero route deviation for commuters), OTP-verified pickups and drop-offs, photographic proof of parcel condition, and instant UPI payouts.
 
 ### Design Process
-1. **Empathize** — User interviews with Mumbai commuters and small business owners
-2. **Define** — Identified trust as the ultimate barrier; commuters refuse route deviation
-3. **Ideate** — Designed a rigid station-to-station model with dual verification
-4. **Design** — Created high-fidelity mockups for dual-mode app (Sender/Commuter)
-5. **Test** — Validated with usability testing across both personas
+1. **Empathize**: User interviews with Mumbai commuters and small business owners
+2. **Define**: Identified trust as the ultimate barrier; commuters refuse route deviation
+3. **Ideate**: Designed a rigid station-to-station model with dual verification
+4. **Design**: Created high-fidelity mockups for dual-mode app (Sender/Commuter)
+5. **Test**: Validated with usability testing across both personas
 
 ### User Personas
-1. **Rahul M. (The Commuter)** — 20-year-old B.A. Finance student from Kalyan. Commutes 3 hours daily on Mumbai local trains. Wants passive income without route deviation.
-2. **Priya S. (The Sender)** — 32-year-old D2C small business owner from Dadar. Needs same-day intra-city delivery at affordable rates with full transparency.
+1. **Rahul M. (The Commuter)**: 20-year-old B.A. Finance student from Kalyan. Commutes 3 hours daily on Mumbai local trains. Wants passive income without route deviation.
+2. **Priya S. (The Sender)**: 32-year-old D2C small business owner from Dadar. Needs same-day intra-city delivery at affordable rates with full transparency.
 
 ### Key Design Decisions
 - Zero route deviation policy for commuters
@@ -123,11 +123,11 @@ Full detailed case study: https://www.behance.net/gallery/250193989/Pathparcel-D
 - CSS Modules for zero-conflict scoped styles
 
 ### AI & Developer Integration
-- `/llms.txt` — Standard LLM context file
-- `/llms-full.txt` — Extended context (this file)
-- `/openapi.json` — OpenAPI 3.0 specification
-- `/api/v1/projects` — REST API for project data
-- `/developers` — Human-readable developer portal
+- `/llms.txt`: Standard LLM context file
+- `/llms-full.txt`: Extended context (this file)
+- `/openapi.json`: OpenAPI 3.0 specification
+- `/api/v1/projects`: REST API for project data
+- `/developers`: Human-readable developer portal
 - Content negotiation middleware (Accept: text/markdown → serves llms.txt)
 
 ---

@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 
 const SITE_URL = "https://prathameshxd.vercel.app";
 const DEFAULT_TITLE = "Prathamesh Patil | UI/UX Designer & Portfolio";
-const DEFAULT_DESCRIPTION = "Explore the portfolio of Prathamesh Patil — a UI/UX Designer specializing in storytelling design, user research, design systems, and frontend development. Based in Kalyan, Maharashtra, India.";
+const DEFAULT_DESCRIPTION = "Explore the portfolio of Prathamesh Patil, a UI/UX Designer specializing in storytelling design, user research, design systems, and frontend development. Based in Kalyan, Maharashtra, India.";
 const DEFAULT_IMAGE = `${SITE_URL}/photo.webp`;
 const AUTHOR_NAME = "Prathamesh Patil";
 const TWITTER_HANDLE = "@prathameshxd";

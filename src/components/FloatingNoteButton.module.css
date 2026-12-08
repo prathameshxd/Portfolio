@@ -1,53 +1,56 @@
+/* Floating shortcut to the guestbook, styled as a small paper slip. */
 .floatingBtn {
   position: fixed;
+  right: 1.75rem;
+  bottom: 1.75rem;
   z-index: 90;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--accent);
-  color: var(--bg-dark);
-  border: none;
-  border-radius: 9999px;
-  padding: 0.75rem 1.2rem;
-  font-family: var(--font-mono);
-  font-weight: bold;
-  font-size: 0.875rem;
+  padding: 0.7rem 1.05rem 0.7rem 0.9rem;
+  border: 1px solid rgba(20, 20, 19, 0.08);
+  border-radius: 999px;
+  background: #f7ebb4;
+  color: #5a4a12;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  transition: all 0.3s cubic-bezier(0.86, 0, 0.07, 1);
-  mix-blend-mode: normal; /* Override any global blend modes just in case */
+  box-shadow: 0 1px 1px rgba(20, 20, 19, 0.06), 0 12px 26px -12px rgba(20, 20, 19, 0.35);
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.3s ease, translate 0.3s ease;
+}
+
+:global(body.note-wall-visible) .floatingBtn {
+  opacity: 0;
+  translate: 0 12px;
+  pointer-events: none;
+}
+
+.floatingBtn:hover {
+  background: #141413;
+  color: #fbfaf6;
+}
+
+.floatingBtn:focus-visible {
+  outline: 2px solid #2e5bff;
+  outline-offset: 3px;
 }
 
 .icon {
-  font-size: 1.25rem;
-}
-
-.homePos, .otherPos {
-  top: auto;
-  bottom: 2rem;
-  right: 2rem;
-  transform: none;
-  border-radius: 9999px;
-}
-
-.homePos:hover, .otherPos:hover {
-  transform: scale(1.05);
+  font-size: 1.05rem;
 }
 
 @media (max-width: 768px) {
-  .homePos, .otherPos {
-    bottom: 1.5rem;
-    right: 1.5rem;
-    border-radius: 50%;
-    padding: 1rem;
-    width: 3.5rem;
-    height: 3.5rem;
+  .floatingBtn {
+    right: 1.1rem;
+    bottom: 1.1rem;
+    width: 3.1rem;
+    height: 3.1rem;
+    padding: 0;
     justify-content: center;
   }
-  .homePos:hover, .otherPos:hover {
-    transform: scale(1.05);
-  }
+
   .text {
-    display: none; /* Just show icon on mobile */
+    display: none;
   }
 }

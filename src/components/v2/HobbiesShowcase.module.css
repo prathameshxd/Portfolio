@@ -1,0 +1,362 @@
+/* ===================================================
+   OUTSIDE FIGMA: scattered trek prints + game worlds canvas section
+   =================================================== */
+
+.wrapper {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.section {
+  padding: 2rem 2rem 3.5rem;
+  overflow-x: clip;
+}
+
+.inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.headRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--games-muted, #7c7972);
+  margin-bottom: 0.65rem;
+  transition: color 600ms ease;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--games-ink, #141413);
+  margin: 0;
+  transition: color 600ms ease;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--games-em, #2e5bff);
+  transition: color 600ms ease;
+}
+
+.note {
+  max-width: 420px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--games-copy, #65635d);
+  transition: color 600ms ease;
+}
+
+/* ---------- Trek prints ---------- */
+
+.board {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 0 2.5rem;
+  min-height: 360px;
+}
+
+.print {
+  position: relative;
+  flex: 0 0 auto;
+  width: 172px;
+  margin: 0 -22px;
+  padding: 10px 10px 0;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgba(20, 20, 19, 0.08),
+    0 14px 30px rgba(20, 20, 19, 0.14);
+  user-select: none;
+}
+
+.printWide {
+  width: 224px;
+}
+
+@media (pointer: fine) {
+  .print {
+    cursor: grab;
+    touch-action: none;
+  }
+}
+
+.printPhoto {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ece8de;
+}
+
+.printWide .printPhoto {
+  aspect-ratio: 4 / 3;
+}
+
+.printPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.printCaption {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: #3a3935;
+  text-align: center;
+  padding: 0.55rem 0 0.7rem;
+}
+
+/* ---------- Story-Mode Games Section (Behind-Content Canvas) ---------- */
+
+.gamesSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  scroll-margin-top: 90px;
+  padding: 7.75rem 3.25rem 7.5rem;
+  background-color: #faf9f5;
+  color: var(--games-ink);
+  transition: color 750ms ease;
+  --games-ink: #141413;
+  --games-muted: #7c7972;
+  --games-copy: #65635d;
+  --games-em: #2e5bff;
+  --games-hand: #4b4943;
+}
+
+.gamesSectionDark {
+  --games-ink: #f4f3ee;
+  --games-muted: #b2b8ae;
+  --games-copy: #d2d7ce;
+  --games-em: #93c5fd;
+  --games-hand: #d8ddd3;
+}
+
+/* The chosen game's world lights up inside an inset stage with clean,
+   rounded edges, so dark worlds never smear grey into the cream page. */
+.gamesBackdropStage {
+  position: absolute;
+  inset: 2.25rem 1.25rem;
+  border-radius: 40px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  transform: translateZ(0);
+}
+
+.gamesTintLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gamesCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gamesContent {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.gamesStageWrap {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.gamesHandNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--games-muted);
+  transition: color 600ms ease;
+}
+
+.gamesHandNote span {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--games-hand);
+  transition: color 600ms ease;
+}
+
+.gamesBoard {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.35rem 1.15rem;
+  padding: 2rem 1rem 2.25rem;
+  min-height: 360px;
+}
+
+.gameTileCard {
+  position: relative;
+  flex: 0 0 auto;
+  width: 156px;
+  padding: 6px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1.5px solid #e6e2d8;
+  box-shadow:
+    0 2px 4px rgba(20, 20, 19, 0.06),
+    0 14px 32px rgba(20, 20, 19, 0.14);
+  user-select: none;
+  margin: 0;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gameTileCard:focus-visible {
+  outline: 2.5px solid var(--tile-accent, #2e5bff);
+  outline-offset: 4px;
+}
+
+.gameTileActive {
+  border-color: var(--tile-accent, #2e5bff);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--tile-accent, #2e5bff) 26%, transparent),
+    0 18px 38px rgba(0, 0, 0, 0.26);
+}
+
+.gameArtWrap {
+  aspect-ratio: 3 / 4;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #141413;
+  position: relative;
+}
+
+.gameArtWrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.gameArtWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.gameLabelCaption {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #272724;
+  text-align: center;
+  padding: 0.5rem 0.25rem 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+  .section {
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .gamesSection {
+    padding: 5.5rem 1.5rem 5rem;
+  }
+
+  .gamesBackdropStage {
+    inset: 1.25rem 0.5rem;
+    border-radius: 28px;
+  }
+
+  .board {
+    flex-wrap: wrap;
+    gap: 0.5rem 0;
+    min-height: 0;
+    padding: 1.5rem 0;
+  }
+
+  .print {
+    width: 46%;
+    margin: 0 -2%;
+  }
+
+  .printWide {
+    width: 52%;
+  }
+
+  .printCaption {
+    font-size: 1.2rem;
+  }
+
+  .gamesBoard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 1rem 0 1.5rem;
+    min-height: 0;
+  }
+
+  .gameTileCard {
+    width: 100%;
+    min-width: 0;
+    border-radius: 16px;
+    padding: 5px;
+  }
+
+  .gameArtWrap {
+    border-radius: 12px;
+  }
+
+  .gameLabelCaption {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.2rem 0.2rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .gamesBoard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}

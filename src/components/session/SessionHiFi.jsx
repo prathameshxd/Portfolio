@@ -211,7 +211,7 @@ export default function SessionHiFi() {
 
           <motion.img
             src="/images/hifi-ob1.png"
-            alt="Onboarding screen 1 — Collect without stopping"
+            alt="Onboarding screen 1: Collect without stopping"
             className={styles.hifiPhoneAbs}
             style={{ left: pctX(194.39), top: pctY(175), width: pctX(271.219) }}
             whileHover={{ y: -12, scale: 1.03 }}
@@ -220,7 +220,7 @@ export default function SessionHiFi() {
 
           <motion.img
             src="/images/hifi-ob2.png"
-            alt="Onboarding screen 2 — A window you can see"
+            alt="Onboarding screen 2: A window you can see"
             className={styles.hifiPhoneAbs}
             style={{ left: pctX(550.49), top: pctY(35), width: pctX(339.023), zIndex: 5 }}
             whileHover={{ y: -14, scale: 1.03 }}
@@ -229,7 +229,7 @@ export default function SessionHiFi() {
 
           <motion.img
             src="/images/hifi-ob3.png"
-            alt="Onboarding screen 3 — Stash is a choice"
+            alt="Onboarding screen 3: Stash is a choice"
             className={styles.hifiPhoneAbs}
             style={{ left: pctX(974.39), top: pctY(175), width: pctX(271.219) }}
             whileHover={{ y: -12, scale: 1.03 }}
@@ -259,7 +259,7 @@ export default function SessionHiFi() {
             {
               tabLabel: '01 · Capture',
               src: '/images/hifi-ob1.png',
-              alt: 'Onboarding screen 1 — Collect without stopping',
+              alt: 'Onboarding screen 1: Collect without stopping',
               tag: '01 · CAPTURE',
               title: 'Collect without stopping',
               desc: 'Save references while researching, without pausing to organize them.',
@@ -267,7 +267,7 @@ export default function SessionHiFi() {
             {
               tabLabel: '02 · Clear',
               src: '/images/hifi-ob2.png',
-              alt: 'Onboarding screen 2 — A window you can see',
+              alt: 'Onboarding screen 2: A window you can see',
               tag: '02 · CLEAR',
               title: 'A window you can see',
               desc: 'The 7-day tile makes retention concrete. Choose 1, 3, 7 days or custom.',
@@ -275,7 +275,7 @@ export default function SessionHiFi() {
             {
               tabLabel: '03 · Keep',
               src: '/images/hifi-ob3.png',
-              alt: 'Onboarding screen 3 — Stash is a choice',
+              alt: 'Onboarding screen 3: Stash is a choice',
               tag: '03 · KEEP',
               title: 'Stash is a choice',
               desc: 'Everything clears on its own. Only what the user saves to Stash stays.',
@@ -306,7 +306,7 @@ export default function SessionHiFi() {
 
           <motion.img
             src="/images/hifi-empty.png"
-            alt="State 01 — Empty home"
+            alt="State 01: Empty home"
             className={styles.hifiPhoneAbs}
             style={{ left: pctX(204.05), top: pctY(295), width: pctX(251.898) }}
             animate={{ y: homeHoverState === 'empty' ? -14 : 0, scale: homeHoverState === 'empty' ? 1.04 : 1 }}
@@ -320,7 +320,7 @@ export default function SessionHiFi() {
 
           <motion.img
             src="/images/hifi-active.png"
-            alt="State 03 — Active session running"
+            alt="State 03: Active session running"
             className={styles.hifiPhoneAbs}
             style={{ left: pctX(535.96), top: pctY(55), width: pctX(368.082), zIndex: 5 }}
             animate={{ y: homeHoverState === 'active' ? -14 : 0, scale: homeHoverState === 'active' ? 1.03 : 1 }}
@@ -334,7 +334,7 @@ export default function SessionHiFi() {
 
           <motion.img
             src="/images/hifi-home.png"
-            alt="State 02 — Workspaces ready"
+            alt="State 02: Workspaces ready"
             className={styles.hifiPhoneAbs}
             style={{ left: pctX(984.08), top: pctY(295), width: pctX(251.846) }}
             animate={{ y: homeHoverState === 'home' ? -14 : 0, scale: homeHoverState === 'home' ? 1.04 : 1 }}
@@ -397,7 +397,7 @@ export default function SessionHiFi() {
             {
               tabLabel: 'Active Session',
               src: '/images/hifi-active.png',
-              alt: 'State 03 — Active session running',
+              alt: 'State 03: Active session running',
               tag: 'STATE 03',
               title: 'Session running',
               desc: 'Live controls appear in place.',
@@ -405,7 +405,7 @@ export default function SessionHiFi() {
             {
               tabLabel: 'Empty Home',
               src: '/images/hifi-empty.png',
-              alt: 'State 01 — Empty home',
+              alt: 'State 01: Empty home',
               tag: 'STATE 01',
               title: 'No research yet',
               desc: 'One question, one button.',
@@ -413,7 +413,7 @@ export default function SessionHiFi() {
             {
               tabLabel: 'Workspaces Ready',
               src: '/images/hifi-home.png',
-              alt: 'State 02 — Workspaces ready',
+              alt: 'State 02: Workspaces ready',
               tag: 'STATE 02',
               title: 'Workspaces ready',
               desc: 'Recents show exactly when they clear.',
@@ -486,10 +486,10 @@ export default function SessionHiFi() {
             </div>
             <span className={styles.hifiCaptionEyebrow} style={{ textAlign: 'left', marginTop: 12 }}>
               {selectedDayTile === 1
-                ? '1 DAY — QUICK SPRINT'
+                ? '1 DAY · QUICK SPRINT'
                 : selectedDayTile === 3
-                ? 'DAYS — OR A CUSTOM WINDOW'
-                : '7 DAYS — DEEP DISCOVERY'}
+                ? 'DAYS · OR A CUSTOM WINDOW'
+                : '7 DAYS · DEEP DISCOVERY'}
             </span>
           </div>
 
@@ -580,10 +580,10 @@ export default function SessionHiFi() {
                 style={{ textAlign: 'left', marginTop: 10, display: 'block' }}
               >
                 {selectedDayTile === 1
-                  ? '1 DAY — QUICK SPRINT'
+                  ? '1 DAY · QUICK SPRINT'
                   : selectedDayTile === 3
-                  ? 'DAYS — OR A CUSTOM WINDOW'
-                  : '7 DAYS — DEEP DISCOVERY'}
+                  ? 'DAYS · OR A CUSTOM WINDOW'
+                  : '7 DAYS · DEEP DISCOVERY'}
               </span>
             </div>
           }

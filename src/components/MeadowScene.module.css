@@ -1,0 +1,292 @@
+/* ===================================================
+   MEADOW SCENE: PHOTOREALISTIC DAY / DUSK / NIGHT
+   =================================================== */
+
+.scene {
+  position: absolute;
+  inset: -16px;
+  width: calc(100% + 32px);
+  height: calc(100% + 32px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background-color: #0b0f14;
+  --stars-opacity: 0;
+  --fireflies-opacity: 0;
+}
+
+.scene.dusk {
+  --stars-opacity: 0.2;
+  --fireflies-opacity: 0.25;
+}
+
+.scene.night {
+  --stars-opacity: 0.9;
+  --fireflies-opacity: 0.85;
+}
+
+/* ================= 1. PHOTOREALISTIC STACK ================= */
+
+.photoStack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.photoLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+  transform: translateZ(0);
+  animation: photoIn 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes photoIn {
+  from { opacity: 0; }
+}
+
+/* ================= 2. SUBTLE ATMOSPHERIC MIST ================= */
+
+.mistLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mistWisp {
+  position: absolute;
+  height: 220px;
+  width: 60%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+  filter: blur(28px);
+  will-change: transform;
+}
+
+.mist1 {
+  top: 22%;
+  left: -10%;
+  animation: mistDrift 36s ease-in-out infinite alternate;
+}
+
+.mist2 {
+  top: 38%;
+  right: -12%;
+  opacity: 0.7;
+  animation: mistDriftReverse 44s ease-in-out infinite alternate;
+}
+
+@keyframes mistDrift {
+  0% { transform: translate3d(-4%, 0, 0); }
+  100% { transform: translate3d(12%, -2%, 0); }
+}
+
+@keyframes mistDriftReverse {
+  0% { transform: translate3d(6%, 0, 0); }
+  100% { transform: translate3d(-10%, 2%, 0); }
+}
+
+/* ================= 3. NIGHT STARS & FIREFLIES ================= */
+
+.starsContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: var(--stars-opacity);
+  transition: opacity 1.4s ease;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  animation: starTwinkle 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.3; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+.firefliesLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: var(--fireflies-opacity);
+  transition: opacity 1.4s ease;
+  pointer-events: none;
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #BEF264;
+  box-shadow: 0 0 10px 2px rgba(190, 242, 100, 0.8);
+  animation: fireflyFloat ease-in-out infinite alternate;
+}
+
+@keyframes fireflyFloat {
+  0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0.2; }
+  50% { opacity: 0.95; }
+  100% { transform: translate3d(20px, -22px, 0) scale(1.15); opacity: 0.35; }
+}
+
+/* ================= 4. INTERACTIVE REAL SHEEP HOTSPOTS ================= */
+
+.sheepHotspotContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.sheepHotspot {
+  position: absolute;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sheepHotspot:hover {
+  transform: scale(1.1);
+}
+
+/* Aligned over the actual sheep in meadow-real-day.jpg */
+.sheep1 {
+  left: 10%;
+  bottom: 18%;
+  width: 90px;
+  height: 70px;
+}
+
+.sheep2 {
+  left: 33%;
+  bottom: 24%;
+  width: 90px;
+  height: 60px;
+}
+
+.sheep3 {
+  left: 68%;
+  bottom: 25%;
+  width: 115px;
+  height: 85px;
+}
+
+.sheep4 {
+  left: 82%;
+  bottom: 30%;
+  width: 95px;
+  height: 70px;
+}
+
+.sheepBubble {
+  position: absolute;
+  bottom: 105%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #0F172A;
+  padding: 5px 11px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  animation: bubblePop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 30;
+}
+
+.sheepBubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.95) transparent transparent transparent;
+}
+
+@keyframes bubblePop {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.75) translateY(6px); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); }
+}
+
+/* ================= 5. CONTRAST & BOTTOM BLEND ================= */
+
+.contrastVignette {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.06) 55%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  pointer-events: none;
+}
+
+.bottomFade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--bg-primary, #faf9f5) 55%, transparent) 55%,
+    var(--bg-primary, #faf9f5) 100%
+  );
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ================= RESPONSIVE & REDUCED MOTION ================= */
+
+@media (max-width: 768px) {
+  .mistLayer,
+  .firefliesLayer,
+  .sheepHotspotContainer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoStack,
+  .photoLayer,
+  .starsContainer,
+  .firefliesLayer {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .photoLayer,
+  .mist1,
+  .mist2,
+  .star,
+  .firefly {
+    animation: none !important;
+  }
+}

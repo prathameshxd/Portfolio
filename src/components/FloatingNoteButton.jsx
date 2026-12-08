@@ -19,17 +19,17 @@ export default function FloatingNoteButton() {
 
   return (
     <motion.button
-      className={`${styles.floatingBtn} ${isHome ? styles.homePos : styles.otherPos}`}
+      className={styles.floatingBtn}
       onClick={handleClick}
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       data-cursor-hover="true"
-      aria-label="Leave a Note"
+      aria-label="Leave a note"
     >
       <FiEdit3 className={styles.icon} />
-      <span className={styles.text}>Leave a Note</span>
+      <span className={styles.text}>Leave a note</span>
     </motion.button>
   );
 }

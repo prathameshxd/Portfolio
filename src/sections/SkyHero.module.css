@@ -1,0 +1,187 @@
+/* ===================================================
+   SKY HERO: painted clouds melting into the page
+   =================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(100svh, 960px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-height, 80px) + 6rem) 1.5rem 5rem;
+  text-align: center;
+}
+
+/* ---------- Sky ---------- */
+
+.sky {
+  --sky-x: 0px;
+  --sky-y: 0px;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 82%;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+}
+
+.skyImage {
+  position: absolute;
+  inset: -24px;
+  background: url('/images/home/anime-sky.webp') center top / cover no-repeat;
+  transform: translate3d(var(--sky-x), var(--sky-y), 0);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: skyBreathe 38s ease-in-out infinite alternate;
+}
+
+@keyframes skyBreathe {
+  from { scale: 1; }
+  to { scale: 1.06; }
+}
+
+/* soft cream halo so the headline always sits on light */
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 56%;
+  width: min(1100px, 120vw);
+  height: 70%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--bg-primary, #faf9f5) 88%, transparent) 0%,
+    color-mix(in srgb, var(--bg-primary, #faf9f5) 55%, transparent) 42%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ---------- Copy ---------- */
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hello {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  color: #141413;
+  margin: 0 0 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.wave {
+  display: inline-block;
+  transform-origin: 70% 75%;
+  animation: wave 2.6s ease-in-out 1s 2;
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.9rem, 7vw, 5.6rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: #141413;
+  margin: 0 0 1.5rem;
+  text-wrap: balance;
+}
+
+.title em {
+  font-style: italic;
+  color: #2e5bff;
+}
+
+.copy {
+  max-width: 580px;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.7;
+  color: #57554f;
+  margin: 0 0 2.4rem;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.55rem;
+  border-radius: 999px;
+  background: #141413;
+  color: #faf9f5;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.primaryBtn:hover {
+  background: #2e5bff;
+  transform: translateY(-2px);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #d9d4c7;
+  color: #141413;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.secondaryBtn:hover {
+  border-color: #141413;
+  transform: translateY(-2px);
+}
+
+.primaryBtn:focus-visible,
+.secondaryBtn:focus-visible {
+  outline: 2px solid #2e5bff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 92svh;
+    padding: calc(var(--nav-height, 80px) + 4rem) 1.25rem 3.5rem;
+  }
+
+  .sky {
+    height: 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skyImage,
+  .wave {
+    animation: none;
+  }
+}

@@ -1,0 +1,477 @@
+/* ===================================================
+   TOPOGRAPHIC STUDIO HERO (CONTINUOUS CONTOUR LOOPS)
+   =================================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background-color: #f4f1ea;
+  color: #111111;
+}
+
+/* ================= 1. TOPOGRAPHIC CANVAS (NO MOUSE SHIFT) ================= */
+
+.topoCanvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.topoSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Flowing contour lines */
+.contourLine {
+  fill: none;
+  stroke: rgba(17, 17, 17, 0.11);
+  stroke-width: 1.3;
+  stroke-dasharray: 28 14 8 14;
+}
+
+.contourLineAccent {
+  fill: none;
+  stroke: rgba(233, 79, 55, 0.34);
+  stroke-width: 1.6;
+  stroke-dasharray: 36 16 10 16;
+}
+
+.flowSlow {
+  animation: contourFlow 22s linear infinite;
+}
+
+.flowMedium {
+  animation: contourFlow 16s linear infinite;
+}
+
+.flowReverse {
+  animation: contourFlowReverse 26s linear infinite;
+}
+
+@keyframes contourFlow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -256; }
+}
+
+@keyframes contourFlowReverse {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 256; }
+}
+
+/* Concentric Summit Circles: continuous dash flow + gentle breathing */
+.summitGroupTop {
+  transform-origin: 1088px 226px;
+  animation: summitBreathe 8s ease-in-out infinite alternate;
+}
+
+.summitGroupBottom {
+  transform-origin: 288px 691px;
+  animation: summitBreathe 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes summitBreathe {
+  0% { transform: scale(0.97); }
+  100% { transform: scale(1.04); }
+}
+
+.contourRing {
+  fill: none;
+  stroke: rgba(17, 17, 17, 0.11);
+  stroke-width: 1.25;
+  stroke-dasharray: 20 12;
+}
+
+.contourRingAccent {
+  fill: none;
+  stroke: rgba(233, 79, 55, 0.32);
+  stroke-width: 1.5;
+  stroke-dasharray: 24 10;
+}
+
+.ringOuter {
+  animation: contourFlow 20s linear infinite;
+}
+
+.ringMid {
+  animation: contourFlowReverse 15s linear infinite;
+}
+
+.ringInner {
+  animation: contourFlow 12s linear infinite;
+}
+
+.elevationStamp {
+  position: absolute;
+  right: 2rem;
+  top: calc(var(--nav-height, 80px) + 1rem);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: rgba(17, 17, 17, 0.42);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* ================= 2. FOREGROUND LAYOUT ================= */
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--nav-height, 80px) + 1rem) 3rem 5.5rem 3rem;
+}
+
+/* ================= TOP METADATA STRIP ================= */
+
+.metaBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.availabilityPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+}
+
+.metaMono {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.78;
+}
+
+/* ================= CENTER STATEMENT ================= */
+
+.statementZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: auto 0;
+  padding: 1.5rem 0;
+}
+
+.headlineStage {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.75rem 3.5rem;
+}
+
+.heroHeadline {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.35rem, 6vw, 5.4rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.line {
+  display: block;
+}
+
+.accentWord {
+  color: #e94f37;
+}
+
+/* ================= FLOATING STICKER CHIPS (EXACT REFERENCE STYLE) ================= */
+
+.floatingChip {
+  position: absolute;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 20px rgba(17, 17, 17, 0.16));
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floatingChip:hover {
+  z-index: 15;
+}
+
+.floatingChip:active {
+  transform: scale(0.96);
+}
+
+.chipIconCircle {
+  position: absolute;
+  top: -13px;
+  left: 6px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.chipCard {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 18px 9px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  color: #111111;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color 0.18s ease-out, color 0.18s ease-out;
+}
+
+.floatingChipActive .chipCard {
+  color: #f4f1ea;
+}
+
+/* Folded corner dog-ear in top-right */
+.chipFold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(
+    225deg,
+    #111111 48%,
+    var(--chip-accent, #84cc16) 52%
+  );
+  border-bottom-left-radius: 3px;
+}
+
+.chipLabel {
+  position: relative;
+  z-index: 1;
+}
+
+/* Exact placement & angles matching the reference */
+.chip_product {
+  top: -2px;
+  right: 12px;
+  transform: rotate(8deg);
+  animation: chipBob1 5.5s ease-in-out infinite;
+}
+
+.chip_ux {
+  top: 46%;
+  right: 18px;
+  transform: rotate(-4deg);
+  animation: chipBob2 6.5s ease-in-out infinite;
+}
+
+.chip_ai {
+  bottom: 18px;
+  left: -8px;
+  transform: rotate(-8deg);
+  animation: chipBob3 6s ease-in-out infinite;
+}
+
+@keyframes chipBob1 {
+  0%, 100% { transform: translateY(0px) rotate(8deg); }
+  50% { transform: translateY(-6px) rotate(10deg); }
+}
+
+@keyframes chipBob2 {
+  0%, 100% { transform: translateY(0px) rotate(-4deg); }
+  50% { transform: translateY(-5px) rotate(-2deg); }
+}
+
+@keyframes chipBob3 {
+  0%, 100% { transform: translateY(0px) rotate(-8deg); }
+  50% { transform: translateY(-6px) rotate(-6deg); }
+}
+
+.roleInsightSlot {
+  margin-top: 1.35rem;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roleInsightText {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.insightDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.roleSubHint {
+  font-size: 0.78rem;
+  opacity: 0.6;
+}
+
+/* ================= BOTTOM EDITORIAL STRIP ================= */
+
+.bottomStrip {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(17, 17, 17, 0.1);
+}
+
+.philosophyNote {
+  max-width: 380px;
+}
+
+.philosophyNote p {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+.scrollPrompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background-color: #111111;
+  color: #f4f1ea;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform 0.15s ease-out, background-color 0.2s ease-out;
+}
+
+.scrollPrompt:hover {
+  transform: translateY(-2px);
+  background-color: #e94f37;
+}
+
+.scrollPrompt:active {
+  transform: scale(0.97);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .heroInner {
+    padding: calc(var(--nav-height, 80px) + 0.75rem) 1.25rem 6rem 1.25rem;
+  }
+
+  .elevationStamp {
+    display: none;
+  }
+
+  .headlineStage {
+    padding: 2.25rem 0.5rem;
+  }
+
+  .heroHeadline {
+    font-size: clamp(1.75rem, 8.4vw, 2.7rem);
+  }
+
+  .chipCard {
+    font-size: 0.68rem;
+    padding: 8px 12px 7px 11px;
+  }
+
+  .chipIconCircle {
+    width: 22px;
+    height: 22px;
+    top: -10px;
+    left: 4px;
+  }
+
+  .chip_product {
+    top: -10px;
+    right: 4px;
+  }
+
+  .chip_ux {
+    top: 44%;
+    right: -4px;
+  }
+
+  .chip_ai {
+    bottom: -10px;
+    left: 4px;
+  }
+
+  .bottomStrip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flowSlow,
+  .flowMedium,
+  .flowReverse,
+  .summitGroupTop,
+  .summitGroupBottom,
+  .ringOuter,
+  .ringMid,
+  .ringInner,
+  .chip_product,
+  .chip_ux,
+  .chip_ai {
+    animation: none !important;
+  }
+
+  .floatingChip,
+  .scrollPrompt {
+    transition: none !important;
+    transform: none !important;
+  }
+}
