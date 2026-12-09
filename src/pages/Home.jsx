@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import SkyHero from '../sections/SkyHero';
-import CalmDial from '../sections/CalmDial';
+import BringToTable from '../sections/BringToTable';
 import ExperienceList from '../sections/ExperienceList';
 import NoteWall from '../sections/NoteWall';
 import { useStudio } from '../context/StudioContext';
@@ -55,7 +55,7 @@ export default function Home() {
       <SkyHero />
 
       {/* ================= THREE THINGS I CARE ABOUT ================= */}
-      <CalmDial />
+      <BringToTable />
 
       {/* ================= SELECTED WORK ================= */}
       <section id="selected-work" className={styles.sectionWrap}>

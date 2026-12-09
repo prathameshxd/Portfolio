@@ -1,0 +1,40 @@
+/* ==========================================================================
+   CONTINUOUS DUSK TIDE WAVE TRANSITION
+   Single uninterrupted upward sweep across routes using GPU transform.
+   ========================================================================== */
+
+.waveBand {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 173vh;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.waveCrestTop {
+  width: 100%;
+  height: 22vh;
+  display: block;
+  flex-shrink: 0;
+}
+
+.waveCore {
+  width: 100%;
+  height: 128vh;
+  margin-top: -2px;
+  margin-bottom: -2px;
+  background: #141824;
+  flex-shrink: 0;
+}
+
+.waveCrestBottom {
+  width: 100%;
+  height: 23vh;
+  display: block;
+  flex-shrink: 0;
+}

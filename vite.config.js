@@ -12,6 +12,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            if (id.includes('/three/') || id.includes('@react-three') || id.includes('three-stdlib') || id.includes('three-mesh-bvh')) return 'vendor-three';
             if (id.includes('framer-motion')) return 'vendor-framer';
             if (id.includes('firebase')) return 'vendor-firebase';
             if (id.includes('ogl')) return 'vendor-ogl';

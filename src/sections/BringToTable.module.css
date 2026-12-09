@@ -1,0 +1,392 @@
+/* ===================================================
+   WHAT I BRING: a 3D tabletop beside five statements
+   =================================================== */
+
+.section {
+  padding: 5.5rem 2rem 4rem;
+}
+
+.inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.head {
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c7972;
+  margin-bottom: 0.7rem;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #141413;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.heading em {
+  font-style: italic;
+  color: #2e5bff;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #65635d;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+/* ---------- the table ---------- */
+
+.stage {
+  position: sticky;
+  top: 12vh;
+  height: 76vh;
+  max-height: 640px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stageInner {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Real 3D table (three.js). */
+.canvasWrap {
+  position: absolute;
+  inset: 0;
+}
+
+.canvasWrap canvas {
+  touch-action: pan-y;
+}
+
+/* Fallback when WebGL is unavailable: a CSS-drawn table that tilts toward the mouse. */
+.scene {
+  position: absolute;
+  inset: 0;
+  transform: perspective(1400px) rotateY(calc(var(--tilt-x, 0) * 5deg)) rotateX(calc(var(--tilt-y, 0) * -4deg));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A real table: a photo-scanned oak top in perspective, its front edge,
+   four legs and a soft shadow on the floor. */
+.table {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tableTop {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 12%;
+  bottom: 26%;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 234, 0.5) 0%, rgba(255, 248, 234, 0.26) 55%, rgba(255, 248, 234, 0.12) 100%),
+    url('/images/bring/oak.webp') center / 60% auto repeat;
+  transform: perspective(1100px) rotateX(44deg);
+  transform-origin: 50% 100%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* the thickness of the top, seen at its front edge */
+.tableEdge {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 74%;
+  height: 3.6%;
+  border-radius: 0 0 10px 10px;
+  background:
+    linear-gradient(180deg, rgba(40, 22, 4, 0.08), rgba(40, 22, 4, 0.3)),
+    url('/images/bring/oak.webp') center / 60% auto repeat;
+  box-shadow: 0 10px 18px -8px rgba(60, 40, 14, 0.45);
+}
+
+.leg {
+  position: absolute;
+  width: 3.4%;
+  border-radius: 0 0 4px 4px;
+  background:
+    linear-gradient(90deg, rgba(255, 248, 234, 0.12), rgba(40, 22, 4, 0.3)),
+    url('/images/bring/oak.webp') center / 300% auto;
+}
+
+.legFrontL,
+.legFrontR {
+  top: 77%;
+  bottom: 1%;
+}
+
+.legFrontL {
+  left: 7%;
+}
+
+.legFrontR {
+  right: 7%;
+}
+
+/* back legs: further away, so shorter, slimmer and in shade */
+.legBackL,
+.legBackR {
+  top: 70%;
+  bottom: 8%;
+  width: 2.6%;
+  filter: brightness(0.72);
+}
+
+.legBackL {
+  left: 17%;
+}
+
+.legBackR {
+  right: 17%;
+}
+
+.floorShadow {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -2%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(80, 60, 30, 0.22), rgba(80, 60, 30, 0));
+}
+
+.object {
+  position: absolute;
+  width: 23%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -88%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.object:focus-visible {
+  outline: 2px solid #2e5bff;
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+.objectImg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.objectOn .objectImg {
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+/* soft contact shadow at the object's foot */
+.shadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -6%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(84, 66, 34, 0.55), rgba(84, 66, 34, 0));
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0.25rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #3a3935;
+}
+
+.captionNum {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.7rem;
+  color: #2e5bff;
+}
+
+/* ---------- the statements ---------- */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 18vh 0 22vh;
+  counter-reset: none;
+}
+
+.item {
+  min-height: 34vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 0;
+  border-top: 1px solid #e6e2d8;
+  opacity: 0.38;
+  transition: opacity 0.4s ease;
+}
+
+.item:last-child {
+  border-bottom: 1px solid #e6e2d8;
+}
+
+.itemActive {
+  opacity: 1;
+}
+
+.itemButton {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.itemButton:focus-visible {
+  outline: 2px solid #2e5bff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #7c7972;
+  transition: color 0.3s ease;
+}
+
+.itemActive .num {
+  color: #2e5bff;
+}
+
+.itemTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 2.6vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #141413;
+}
+
+.itemLine {
+  margin: 0.85rem 0 0 2.1rem;
+  max-width: 440px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #54524c;
+  text-wrap: pretty;
+}
+
+/* ---------- small screens: the table pins on top, statements scroll under it ---------- */
+
+@media (max-width: 900px) {
+  .section {
+    padding: 3.5rem 1.25rem 2rem;
+  }
+
+  .head {
+    margin-bottom: 1rem;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .stage {
+    top: 64px;
+    height: 44vh;
+    max-height: 400px;
+    z-index: 2;
+    background: linear-gradient(to bottom, #faf9f5 88%, rgba(250, 249, 245, 0));
+    padding-bottom: 0.75rem;
+  }
+
+  .caption {
+    font-size: 1rem;
+  }
+
+  .object {
+    width: 19%;
+  }
+
+  .list {
+    padding: 4vh 0 18vh;
+  }
+
+  .item {
+    min-height: 38vh;
+    padding: 1.25rem 0;
+  }
+
+  .itemLine {
+    margin-left: 0;
+  }
+
+  .itemButton {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .num,
+  .scene {
+    transition: none;
+  }
+
+  .objectOn .objectImg {
+    animation: none;
+  }
+}

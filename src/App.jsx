@@ -1,11 +1,11 @@
-import { useState, Suspense, lazy } from 'react';
+import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import PropTypes from 'prop-types';
-import Layout from './components/Layout';
+import { AnimatePresence, useReducedMotion } from 'framer-motion';
+import Nav from './components/Nav';
+import FloatingNoteButton from './components/FloatingNoteButton';
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
-import Loader from './components/Loader';
+import DuskTideWave from './components/v2/PageTransition';
 import { StudioProvider } from './context/StudioContext';
 import Home from './pages/Home';
 
@@ -18,192 +18,159 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 const Developers = lazy(() => import('./pages/Developers'));
 import { Analytics } from "@vercel/analytics/react";
 
-function AnimatedRoutes() {
-  const location = useLocation();
+const WAVE_SWAP_DELAY_MS = 400;
 
-  return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Layout />}>
-          <Route 
-            index 
-            element={
-              <PageWrapper>
-                <Home />
-              </PageWrapper>
-            } 
-          />
-          <Route 
-            path="projects" 
-            element={
-              <PageWrapper>
-                <Suspense fallback={<Loader />}>
-                  <Work />
-                </Suspense>
-              </PageWrapper>
-            } 
-          />
-          <Route 
-            path="projects/session" 
-            element={
-              <PageWrapper>
-                <Suspense fallback={<Loader />}>
-                  <Session />
-                </Suspense>
-              </PageWrapper>
-            } 
-          />
-          <Route 
-            path="projects/pathparcel" 
-            element={
-              <PageWrapper>
-                <Suspense fallback={<Loader />}>
-                  <PathParcel />
-                </Suspense>
-              </PageWrapper>
-            } 
-          />
-          <Route 
-            path="contact" 
-            element={
-              <PageWrapper>
-                <Suspense fallback={<Loader />}>
-                  <Contact />
-                </Suspense>
-              </PageWrapper>
-            } 
-          />
-          <Route 
-            path="about" 
-            element={
-              <PageWrapper>
-                <Suspense fallback={<Loader />}>
-                  <About />
-                </Suspense>
-              </PageWrapper>
-            } 
-          />
-          <Route 
-            path="privacy" 
-            element={
-              <PageWrapper>
-                <Suspense fallback={<Loader />}>
-                  <Privacy />
-                </Suspense>
-              </PageWrapper>
-            } 
-          />
-          <Route 
-            path="developers" 
-            element={
-              <PageWrapper>
-                <Suspense fallback={<Loader />}>
-                  <Developers />
-                </Suspense>
-              </PageWrapper>
-            } 
-          />
-          <Route 
-            path="docs" 
-            element={
-              <PageWrapper>
-                <Suspense fallback={<Loader />}>
-                  <Developers />
-                </Suspense>
-              </PageWrapper>
-            } 
-          />
-          <Route 
-            path="*" 
-            element={
-              <PageWrapper>
-                <div style={{ padding: '120px 5%', textAlign: 'center', color: '#fff', minHeight: '100vh' }}>
-                  <h1>404 - Not Found</h1>
-                  <p>The page you are looking for does not exist.</p>
-                </div>
-              </PageWrapper>
-            } 
-          />
-        </Route>
-      </Routes>
-    </AnimatePresence>
-  );
+function RouteFallback() {
+  return <div style={{ minHeight: '100vh', background: '#faf9f5' }} aria-hidden="true" />;
 }
 
-const sliceVariants = {
-  initial: {
-    y: "0%"
-  },
-  animate: (i) => ({
-    y: "-100%",
-    transition: {
-      duration: 0.7,
-      ease: [0.76, 0, 0.24, 1],
-      delay: i * 0.05
-    }
-  }),
-  exit: (i) => ({
-    y: ["100%", "0%"],
-    transition: {
-      duration: 0.7,
-      ease: [0.76, 0, 0.24, 1],
-      delay: i * 0.05
-    }
-  })
-};
+function AnimatedRoutes() {
+  const location = useLocation();
+  const prefersReduced = useReducedMotion();
+  const [displayLocation, setDisplayLocation] = useState(location);
+  const [waveId, setWaveId] = useState(0);
+  const swapTimerRef = useRef(null);
 
-function PageWrapper({ children }) {
-  const slices = 5;
+  const isCaseStudy = displayLocation.pathname.startsWith('/projects/');
+
+  useEffect(() => {
+    if (displayLocation.pathname.startsWith('/projects')) {
+      document.body.classList.add('theme-light');
+    } else {
+      document.body.classList.remove('theme-light');
+    }
+  }, [displayLocation.pathname]);
+
+  useEffect(() => {
+    if (location.pathname === displayLocation.pathname) {
+      if (location.hash) {
+        const el = document.getElementById(location.hash.slice(1));
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+      return undefined;
+    }
+
+    if (swapTimerRef.current) {
+      clearTimeout(swapTimerRef.current);
+      swapTimerRef.current = null;
+    }
+
+    if (prefersReduced) {
+      setDisplayLocation(location);
+      window.scrollTo(0, 0);
+      return undefined;
+    }
+
+    // Trigger one continuous Dusk Tide pass; swap route at peak cover (~400ms).
+    setWaveId((prev) => prev + 1);
+    const nextLocation = location;
+
+    swapTimerRef.current = setTimeout(() => {
+      setDisplayLocation(nextLocation);
+      if (nextLocation.hash) {
+        setTimeout(() => {
+          const el = document.getElementById(nextLocation.hash.slice(1));
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }, WAVE_SWAP_DELAY_MS);
+
+    return () => {
+      if (swapTimerRef.current) {
+        clearTimeout(swapTimerRef.current);
+        swapTimerRef.current = null;
+      }
+    };
+  }, [location, displayLocation.pathname, prefersReduced]);
 
   return (
     <>
-      <div 
-        style={{ 
-          position: "fixed", 
-          top: 0, 
-          left: 0, 
-          width: "100vw", 
-          height: "100vh", 
-          display: "flex", 
-          zIndex: 99999, 
-          pointerEvents: "none",
-          overflow: "hidden"
-        }}
-      >
-        {Array.from({ length: slices }).map((_, i) => (
-          <motion.div
-            key={i}
-            custom={i}
-            variants={sliceVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            style={{
-              flex: 1,
-              marginLeft: i > 0 ? "-1px" : "0",
-              backgroundColor: "#050505", // Slick dark brand color
-              willChange: "transform"
-            }}
+      <Nav />
+      {!isCaseStudy && <FloatingNoteButton />}
+      <DuskTideWave waveId={waveId} onComplete={() => {}} />
+      <main style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', overflowX: 'clip' }}>
+        <Routes location={displayLocation}>
+          <Route path="/" element={<Home />} />
+          <Route
+            path="/projects"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <Work />
+              </Suspense>
+            }
           />
-        ))}
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.5, ease: "easeInOut" }}
-        style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
-      >
-        {children}
-      </motion.div>
+          <Route
+            path="/projects/session"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <Session />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/projects/pathparcel"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <PathParcel />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/contact"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <Contact />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/about"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <About />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/privacy"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <Privacy />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/developers"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <Developers />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/docs"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <Developers />
+              </Suspense>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <div style={{ padding: '120px 5%', textAlign: 'center', color: '#141413', minHeight: '100vh' }}>
+                <h1>404 - Not Found</h1>
+                <p>The page you are looking for does not exist.</p>
+              </div>
+            }
+          />
+        </Routes>
+      </main>
     </>
   );
 }
-
-PageWrapper.propTypes = {
-  children: PropTypes.node.isRequired,
-};
 
 export default function App() {
   const [loading, setLoading] = useState(true);
