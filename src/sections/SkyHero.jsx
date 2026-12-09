@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useStudio } from '../context/StudioContext';
 import styles from './SkyHero.module.css';
@@ -71,14 +70,16 @@ export default function SkyHero() {
             <span>View Selected Work</span>
             <ArrowRight size={15} />
           </a>
-          <Link
-            to="/about"
+          <a
+            href="/Prathamesh_UXDesign.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => triggerSound('tick')}
             className={styles.secondaryBtn}
             data-cursor-hover="true"
           >
-            <span>About me</span>
-          </Link>
+            <span>Resume</span>
+          </a>
         </motion.div>
       </div>
     </section>
