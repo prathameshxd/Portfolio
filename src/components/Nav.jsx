@@ -49,7 +49,7 @@ export default function Nav() {
                 <tspan
                   key={index}
                   className={styles.charDraw}
-                  style={{ animationDelay: `${index * 0.12}s` }}
+                  style={{ '--i': index }}
                 >
                   {char}
                 </tspan>

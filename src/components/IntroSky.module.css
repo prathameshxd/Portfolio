@@ -1,0 +1,138 @@
+/* Intro: shader clouds + a self-writing signature. */
+
+.clouds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: 50% 45%;
+}
+
+/* Smooth even on slow devices: the cloud layer also swells and thins on the
+   compositor, while the shader parts it from the middle. */
+.revealing .clouds {
+  transform: scale(1.35);
+  opacity: 0;
+  transition:
+    transform 2.2s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 1.1s ease-in 1.1s;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* the cream "sky" behind the clouds, fades as they part */
+.wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #eef3fb 0%, rgba(238, 243, 251, 0) 60%),
+    #f7f5ef;
+  transition: opacity 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+}
+
+/* each cloud: layered soft lobes, lit from above */
+.cloud {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(38% 42% at 30% 45%, #ffffff 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(40% 46% at 62% 38%, #ffffff 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(46% 40% at 50% 64%, #f3efe6 0%, rgba(243, 239, 230, 0) 100%),
+    radial-gradient(60% 60% at 50% 55%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(14px);
+  transition:
+    translate 1.15s cubic-bezier(0.65, 0, 0.35, 1) var(--delay),
+    opacity 0.9s ease var(--delay),
+    scale 1.15s cubic-bezier(0.65, 0, 0.35, 1) var(--delay);
+}
+
+.revealing .wash {
+  opacity: 0;
+}
+
+.revealing .cloud {
+  translate: var(--drift) 0;
+  scale: 1.35;
+  opacity: 0;
+}
+
+/* ---------- signature ---------- */
+
+.signature {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(64vw, 420px);
+  translate: -50% -50%;
+  z-index: 2;
+  color: #2a2a33;
+  filter: drop-shadow(0 1px 10px rgba(255, 255, 255, 0.9));
+  transition:
+    opacity 0.7s ease,
+    filter 0.8s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* the signature dissolves into the mist as the sky opens */
+.revealing .signature {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(-14px) scale(1.04);
+}
+
+.sigSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sigText {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.65rem;
+  letter-spacing: 0.02em;
+}
+
+.char {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 0.35px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  opacity: 0;
+}
+
+.drawing .char {
+  animation:
+    sigStroke 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+    sigFill 0.35s ease forwards;
+  animation-delay: calc(var(--i) * 0.045s), calc(0.5s + var(--i) * 0.02s);
+}
+
+@keyframes sigStroke {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 200;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sigFill {
+  to {
+    fill: currentColor;
+    stroke-width: 0;
+  }
+}

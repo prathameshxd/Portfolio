@@ -1,9 +1,10 @@
-import { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import Nav from './components/Nav';
 import FloatingNoteButton from './components/FloatingNoteButton';
-import Preloader from './components/Preloader';
+import IntroSky from './components/IntroSky';
+import { shouldPlayIntro } from './components/introState';
 import CustomCursor from './components/CustomCursor';
 import DuskTideWave from './components/v2/PageTransition';
 import { StudioProvider } from './context/StudioContext';
@@ -173,14 +174,15 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  // The page renders straight away; the intro (first visit only) sits on top
+  // and clears to reveal it, so nothing waits behind a loading screen.
+  const [intro, setIntro] = useState(shouldPlayIntro);
+  const endIntro = useCallback(() => setIntro(false), []);
 
   return (
     <StudioProvider>
-      <AnimatePresence mode="wait">
-        {loading && <Preloader key="preloader" onComplete={() => setLoading(false)} />}
-      </AnimatePresence>
-      {!loading && <AnimatedRoutes />}
+      {intro && <IntroSky onDone={endIntro} />}
+      <AnimatedRoutes />
       <Analytics />
       <CustomCursor />
     </StudioProvider>

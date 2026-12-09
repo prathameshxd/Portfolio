@@ -115,6 +115,16 @@
   stroke-dashoffset: 200;
   opacity: 0;
   animation: charDrawAnim 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+
+/* While the intro plays the logo waits; it writes itself in as the sky opens. */
+:global(body.intro-playing) .logo {
+  opacity: 0;
+}
+
+:global(body.intro-playing) .charDraw {
+  animation: none;
 }
 
 @keyframes charDrawAnim {
