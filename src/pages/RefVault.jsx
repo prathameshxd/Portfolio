@@ -129,7 +129,7 @@ function Head({ num, label, title, lead, ill, illSize = 'md' }) {
       <div className={styles.head}>
         <Reveal as="p" className={styles.label}>
           {num}
-          <span className={styles.dash}>—</span>
+          <span className={styles.dash}>·</span>
           {label}
         </Reveal>
         <Reveal as="h2" delay={0.06} className={styles.h1}>
@@ -427,7 +427,7 @@ function Overview() {
     <Section id="overview" label="Overview">
       <div className={styles.head}>
         <Reveal as="p" className={styles.label}>
-          01<span className={styles.dash}>—</span>Overview
+          01<span className={styles.dash}>·</span>Overview
         </Reveal>
         <Reveal as="h2" delay={0.06} className={styles.h1}>
           I was saving references faster than I could find them again.
@@ -462,7 +462,7 @@ function Journey() {
     <Section id="journey" tight label="The journey">
       <div className={styles.head}>
         <Reveal as="p" className={styles.label}>
-          02<span className={styles.dash}>—</span>The journey
+          02<span className={styles.dash}>·</span>The journey
         </Reveal>
         <Reveal as="h2" delay={0.06} className={styles.h1}>
           How the project went
