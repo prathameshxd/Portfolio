@@ -7,7 +7,7 @@
   position: relative;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  height: clamp(360px, 56vh, 600px);
+  height: clamp(400px, 62vh, 680px);
   color: #141413;
 }
 
@@ -112,7 +112,7 @@
 
 @media (max-width: 768px) {
   .stage {
-    height: 300px;
+    height: 330px;
   }
 
   .hint {
@@ -153,7 +153,7 @@
 }
 
 .pinned .stage {
-  height: min(52vh, 540px);
+  height: min(62vh, 640px);
 }
 
 .pinned .info {

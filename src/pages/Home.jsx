@@ -18,8 +18,8 @@ const SELECTED_PROJECTS = [
     summary:
       'A local library for design references. Save from any page, sort by project, and let your own AI read what you collected.',
     to: '/projects/refvault',
-    cover: '/images/refvault/poster.webp',
-    coverAlt: 'RefVault poster: the Home screen and browser extension popup beside the line Your references, sorted and ready for your AI',
+    cover: '/images/refvault/thumbnail.webp',
+    coverAlt: 'RefVault: the wordmark above the app Home screen',
   },
   {
     id: 'session',

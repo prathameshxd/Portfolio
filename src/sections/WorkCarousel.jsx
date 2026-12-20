@@ -84,10 +84,10 @@ export default function WorkCarousel({ projects }) {
             items={items}
             preset="liquid"
             intro="rise"
-            cardHeight={0.66}
+            cardHeight={0.8}
             gap={20}
             radius={18}
-            fit="landscape"
+            fit="natural"
             squeeze={0.12}
             captions={false}
             captureWheel={false}

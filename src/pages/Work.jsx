@@ -75,9 +75,9 @@ export default function Work() {
               </div>
               <div className={styles.cardImagePlaceholder}>
                 <img
-                  src="/images/refvault/poster.webp"
-                  alt="RefVault poster: the Home screen and browser extension popup beside the line Your references, sorted and ready for your AI"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+                  src="/images/refvault/thumbnail.webp"
+                  alt="RefVault: the wordmark above the app Home screen"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }}
                   loading="lazy"
                 />
               </div>
