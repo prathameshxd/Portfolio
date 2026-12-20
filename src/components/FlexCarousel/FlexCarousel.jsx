@@ -282,6 +282,7 @@ const FlexCarousel = ({
   captureWheel = true,
   onChange,
   onSelect,
+  index,
   className = '',
   style
 }) => {
@@ -331,6 +332,11 @@ const FlexCarousel = ({
   useEffect(() => {
     engineRef.current?.setItems(itemsRef.current);
   }, [itemsKey]);
+
+  // Local addition: move to a card from outside (used to follow page scroll).
+  useEffect(() => {
+    if (typeof index === 'number') engineRef.current?.goTo(index);
+  }, [index]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -1213,6 +1219,12 @@ const FlexCarousel = ({
       wake: () => {
         dirty = true;
         start();
+      },
+      goTo: target => {
+        const s = settingsRef.current;
+        if (!s || !slots.length || target === activeIndex) return;
+        closeFocus();
+        goTo(metrics(s), target);
       },
       setItems
     };

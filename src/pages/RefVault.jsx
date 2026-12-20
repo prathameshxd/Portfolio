@@ -1059,7 +1059,7 @@ export default function RefVault() {
       <SEO
         title="RefVault | Design Reference Library Case Study"
         description="Case study: RefVault, a desktop app and browser extension for saving design references, organising them by project and sharing them with your own AI. Research, information architecture, user flows, UI, design system and build."
-        image="/images/refvault/hero.webp"
+        image="/images/refvault/poster.webp"
         type="article"
       />
       <Helmet>

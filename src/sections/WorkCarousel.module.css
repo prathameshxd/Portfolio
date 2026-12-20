@@ -134,3 +134,30 @@
     transition: none;
   }
 }
+
+/* ===== desktop: pin the section and step through projects on scroll ===== */
+.track {
+  position: relative;
+  height: calc(100vh + var(--slides, 3) * 55vh);
+}
+
+.pinned {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 72px;
+  box-sizing: border-box;
+}
+
+.pinned .stage {
+  height: min(52vh, 540px);
+}
+
+.pinned .info {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  min-height: 170px;
+}
