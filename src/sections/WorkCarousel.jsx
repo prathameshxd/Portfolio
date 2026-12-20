@@ -98,24 +98,6 @@ export default function WorkCarousel({ projects }) {
           />
         </div>
 
-        <div className={styles.controls}>
-          <div className={styles.dots} aria-hidden="true">
-            {projects.map((p, i) => (
-              <span
-                key={p.id}
-                className={styles.dot}
-                data-active={i === active || undefined}
-              />
-            ))}
-          </div>
-          <p className={styles.hint}>
-            {scrollMode
-              ? "Keep scrolling to move through the work · "
-              : "Drag or use arrow keys · "}
-            click the centre card to open
-          </p>
-        </div>
-
         <div className={styles.info}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -126,7 +108,6 @@ export default function WorkCarousel({ projects }) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className={styles.meta}>{project.meta}</span>
               <h3 className={styles.title}>{project.title}</h3>
               <p className={styles.desc}>{project.summary}</p>
             </motion.div>
@@ -150,7 +131,6 @@ WorkCarousel.propTypes = {
   projects: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string.isRequired,
-      meta: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
       summary: PropTypes.string.isRequired,
       to: PropTypes.string.isRequired,

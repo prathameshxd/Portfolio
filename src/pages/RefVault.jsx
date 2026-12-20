@@ -6,7 +6,6 @@ import {
   useInView,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -1046,8 +1045,6 @@ Lightbox.propTypes = { item: PropTypes.object, onClose: PropTypes.func.isRequire
 export default function RefVault() {
   const [zoom, setZoom] = useState(null);
   const { triggerSound } = useStudio();
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
 
   const onZoom = (item) => {
     triggerSound('pop');
@@ -1068,7 +1065,6 @@ export default function RefVault() {
           href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
         />
       </Helmet>
-      <motion.div className={styles.progress} style={{ scaleX: progress }} aria-hidden="true" />
 
       <Hero onZoom={onZoom} />
       <Overview />
