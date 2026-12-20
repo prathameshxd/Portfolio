@@ -1,0 +1,136 @@
+.wrap {
+  position: relative;
+}
+
+/* break out of the 980px column so the row runs edge to edge */
+.stage {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: clamp(360px, 56vh, 600px);
+  color: #141413;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #d9d4c7;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+
+.dot[data-active] {
+  width: 28px;
+  background: #141413;
+}
+
+.hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #7c7972;
+}
+
+.info {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid #e6e2d8;
+  min-height: 190px;
+}
+
+.text {
+  max-width: 560px;
+}
+
+.meta {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #7c7972;
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #141413;
+}
+
+.desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #57554f;
+}
+
+.cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: 999px;
+  background: #141413;
+  color: #faf9f5;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cta:hover {
+  background: #2e5bff;
+  transform: translateY(-2px);
+}
+
+.cta svg {
+  transition: transform 0.25s ease;
+}
+
+.cta:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 768px) {
+  .stage {
+    height: 300px;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .cta,
+  .cta svg {
+    transition: none;
+  }
+}

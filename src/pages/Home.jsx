@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Footer from '../components/Footer';
@@ -7,37 +6,40 @@ import SkyHero from '../sections/SkyHero';
 import BringToTable from '../sections/BringToTable';
 import ExperienceList from '../sections/ExperienceList';
 import NoteWall from '../sections/NoteWall';
+import WorkCarousel from '../sections/WorkCarousel';
 import { useStudio } from '../context/StudioContext';
 import styles from './Home.module.css';
 
 const SELECTED_PROJECTS = [
   {
+    id: 'refvault',
+    meta: '01 · Desktop App and Browser Extension · Product Design',
+    title: 'RefVault',
+    summary:
+      'A local library for design references. Save from any page, sort by project, and let your own AI read what you collected.',
+    to: '/projects/refvault',
+    cover: '/images/home/cover-refvault.webp',
+    coverAlt: 'RefVault Home screen',
+  },
+  {
     id: 'session',
-    meta: '01 · Mobile Research Tool · UX Case Study',
+    meta: '02 · Mobile Research Tool · UX Case Study',
     title: 'Session',
     summary:
       'An ephemeral research workspace where temporary screenshots and links clear themselves after 1, 3, or 7 days, while the best finds stay safe in Stash.',
     to: '/projects/session',
-    stage: 'session',
-    phones: [
-      { src: '/images/home/session-phone-left.webp', alt: 'Session onboarding: your best finds, safe in Stash' },
-      { src: '/images/home/session-phone-center.webp', alt: 'Session onboarding: capture without breaking focus' },
-      { src: '/images/home/session-phone-right.webp', alt: 'Session onboarding: research that clears itself' },
-    ],
+    cover: '/images/home/cover-session.webp',
+    coverAlt: 'Three Session onboarding screens on phones over a blue sky',
   },
   {
     id: 'pathparcel',
-    meta: '02 · Peer-to-Peer Delivery · Product & UX',
+    meta: '03 · Peer-to-Peer Delivery · Product & UX',
     title: 'PathParcel',
     summary:
       'Turning commuters’ daily routes into a trusted parcel network across dual sender and carrier flows.',
     to: '/projects/pathparcel',
-    stage: 'pathparcel',
-    phones: [
-      { src: '/images/home/pp-home-sender.webp', alt: 'PathParcel sender home' },
-      { src: '/images/home/pp-tracking.webp', alt: 'PathParcel live tracking with delivery PIN' },
-      { src: '/images/home/pp-home-commuter.webp', alt: 'PathParcel commuter earning requests' },
-    ],
+    cover: '/images/home/cover-pathparcel.webp',
+    coverAlt: 'PathParcel sender home, live tracking and commuter screens on phones',
   },
 ];
 
@@ -77,49 +79,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className={styles.workList}>
-          {SELECTED_PROJECTS.map((project, idx) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-            >
-              <Link
-                to={project.to}
-                onClick={() => triggerSound('pop')}
-                className={styles.workCard}
-                data-cursor-hover="true"
-              >
-                <div>
-                  <span className={styles.workMeta}>{project.meta}</span>
-                  <h3 className={styles.workTitle}>{project.title}</h3>
-                  <p className={styles.workDesc}>{project.summary}</p>
-                  <span className={styles.workCta}>
-                    <span>Read Case Study</span>
-                    <ArrowUpRight size={15} />
-                  </span>
-                </div>
-
-                <div className={`${styles.workVisual} ${styles[`stage_${project.stage}`]}`}>
-                  <div className={styles.phoneFan}>
-                    {project.phones.map((phone, i) => (
-                      <img
-                        key={phone.src}
-                        src={phone.src}
-                        alt={phone.alt}
-                        className={`${styles.fanPhone} ${styles[`fan${i}`]}`}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ))}
-                  </div>
-                </div>
-              </Link>
-            </motion.article>
-          ))}
-        </div>
+        <WorkCarousel projects={SELECTED_PROJECTS} />
       </section>
 
       {/* ================= EXPERIENCE ================= */}
