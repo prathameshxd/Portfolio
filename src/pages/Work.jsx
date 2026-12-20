@@ -41,6 +41,50 @@ export default function Work() {
       </section>
 
       <section className={styles.projectsSection}>
+        {/* ================= PROJECT 00: REFVAULT ================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 70, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          style={{ marginBottom: '2.5rem' }}
+        >
+          <Tilt tiltMaxAngleX={3} tiltMaxAngleY={3} tiltReverse={true} style={{ display: 'block' }}>
+            <Link
+              to="/projects/refvault"
+              className={styles.projectCard}
+              data-cursor-hover="true"
+              onClick={() => triggerSound('pop')}
+              onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
+                e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
+              }}
+            >
+              <div className={styles.cardContent}>
+                <p className="label-mono">CASE STUDY · PRODUCT DESIGN · DESKTOP &amp; EXTENSION</p>
+                <h2>RefVault</h2>
+                <p>
+                  A desktop app and browser extension that keeps design references in one library, sorted by project and readable by your own AI.
+                </p>
+                <div className={styles.viewProject}>
+                  Read Case Study <span>→</span>
+                </div>
+              </div>
+              <div className={styles.cardImagePlaceholder}>
+                <img
+                  src="/images/refvault/hero.webp"
+                  alt="RefVault Home screen"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top left' }}
+                  loading="lazy"
+                />
+              </div>
+            </Link>
+          </Tilt>
+        </motion.div>
+
         {/* ================= PROJECT 01: SESSION (ABOVE PATHPARCEL) ================= */}
         <motion.div
           initial={{ opacity: 0, y: 70, scale: 0.96 }}

@@ -45,6 +45,19 @@
     </image:image>
   </url>
 
+  <!-- RefVault Case Study -->
+  <url>
+    <loc>https://prathameshxd.vercel.app/projects/refvault</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://prathameshxd.vercel.app/images/refvault/hero.webp</image:loc>
+      <image:title>RefVault Home screen</image:title>
+      <image:caption>RefVault desktop app: a local library of design references that your own AI can read</image:caption>
+    </image:image>
+  </url>
+
   <!-- PathParcel Case Study -->
   <url>
     <loc>https://prathameshxd.vercel.app/projects/pathparcel</loc>

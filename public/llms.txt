@@ -27,6 +27,9 @@ The landing page showcasing Prathamesh's hero section, skills marquee, about ben
 ### Projects (/projects)
 A curated showcase of selected work and case studies. Currently features the PathParcel case study.
 
+### RefVault Case Study (/projects/refvault)
+A product design case study for RefVault, a desktop app and Chromium browser extension that keeps design references in one local library, groups them by project and lets your own AI read them. Covers the problem, a review of existing tools, jobs to be done, information architecture (sitemap and object model), user flows with failure paths, key screens, the browser extension, dialogs, the design system, mobile and light theme. Designed and built solo in 2026.
+
 ### PathParcel Case Study (/projects/pathparcel)
 A comprehensive UX case study on designing a peer-to-peer delivery network that connects local senders with daily Mumbai local train commuters. Features user research, personas, empathy maps, user workflows, high-fidelity mockups, and a "Zero-Trust Handover Protocol" design pattern. View the full case study on Behance: https://www.behance.net/gallery/250193989/Pathparcel-Detailed-Case-Study
 

@@ -13,6 +13,7 @@ import Home from './pages/Home';
 const Work = lazy(() => import('./pages/Work'));
 const Session = lazy(() => import('./pages/Session'));
 const PathParcel = lazy(() => import('./pages/PathParcel'));
+const RefVault = lazy(() => import('./pages/RefVault'));
 const Contact = lazy(() => import('./pages/Contact'));
 const About = lazy(() => import('./pages/About'));
 const Privacy = lazy(() => import('./pages/Privacy'));
@@ -107,6 +108,14 @@ function AnimatedRoutes() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <Session />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/projects/refvault"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <RefVault />
               </Suspense>
             }
           />
