@@ -2,7 +2,7 @@ export const SEEN_KEY = 'introSeen';
 
 // TESTING ONLY: plays the intro on every load. Set to false before going live
 // so it plays once per visit.
-const ALWAYS_PLAY_INTRO = true;
+const ALWAYS_PLAY_INTRO = false;
 
 /* The intro plays once per browser session, and never for reduced motion. */
 export function shouldPlayIntro() {

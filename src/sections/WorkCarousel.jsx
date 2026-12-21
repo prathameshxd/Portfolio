@@ -1,128 +1,131 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import PropTypes from "prop-types";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
-import { useStudio } from "../context/StudioContext";
-import FlexCarousel from "../components/FlexCarousel/FlexCarousel";
-import styles from "./WorkCarousel.module.css";
-
-// Pin and scroll through the projects only where a mouse and room exist.
-const SCROLL_QUERY = "(min-width: 900px) and (pointer: fine)";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
+import { Link, useNavigate } from 'react-router-dom';
+import { Hand } from 'lucide-react';
+import { useStudio } from '../context/StudioContext';
+import FlexCarousel from '../components/FlexCarousel/FlexCarousel';
+import { drawProjectCard } from '../components/ProjectCard/drawProjectCard';
+import styles from './WorkCarousel.module.css';
 
 function useMedia(query) {
   const [match, setMatch] = useState(
-    () => typeof window !== "undefined" && window.matchMedia(query).matches,
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches,
   );
   useEffect(() => {
     const mq = window.matchMedia(query);
     const onChange = () => setMatch(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, [query]);
   return match;
+}
+
+/* The split project cards, drawn as images so FlexCarousel can bend them. */
+function useCardImages(projects, stacked) {
+  const [urls, setUrls] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    let made = [];
+    Promise.all(projects.map((p) => drawProjectCard(p, { stacked }).catch(() => p.cover))).then((list) => {
+      made = list.filter((u) => u.startsWith('blob:'));
+      if (alive) setUrls(list);
+      else made.forEach((u) => URL.revokeObjectURL(u));
+    });
+    return () => {
+      alive = false;
+      made.forEach((u) => URL.revokeObjectURL(u));
+    };
+  }, [projects, stacked]);
+  return urls;
+}
+
+/* Card height (as a share of the stage) that keeps the card inside the flat
+   middle of the liquid lens: about 70% of the stage width. */
+function useCardHeight(stageRef, aspect) {
+  const [h, setH] = useState(0.6);
+  useLayoutEffect(() => {
+    const el = stageRef.current;
+    if (!el) return undefined;
+    const measure = () => {
+      const { width, height } = el.getBoundingClientRect();
+      if (!width || !height) return;
+      const next = Math.min(0.94, (width * 0.7) / aspect / height);
+      setH((prev) => (Math.abs(prev - next) < 0.01 ? prev : next));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [stageRef, aspect]);
+  return h;
 }
 
 export default function WorkCarousel({ projects }) {
   const { triggerSound } = useStudio();
   const navigate = useNavigate();
-  const [active, setActive] = useState(0);
   const leaving = useRef(false);
-  const trackRef = useRef(null);
-  const scrollMode = useMedia(SCROLL_QUERY);
-  const [scrollIndex, setScrollIndex] = useState(0);
-  const project = projects[active] || projects[0];
+  const narrow = useMedia('(max-width: 700px)');
+  const cardUrls = useCardImages(projects, narrow);
+  const stageRef = useRef(null);
+  // wide card is 2000x980; the stacked phone card is roughly 1000x1380
+  const cardHeight = useCardHeight(stageRef, narrow ? 0.72 : 2000 / 980);
 
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ["start start", "end end"],
-  });
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (!scrollMode) return;
-    const next = Math.min(
-      projects.length - 1,
-      Math.max(0, Math.floor(p * projects.length)),
-    );
-    setScrollIndex((prev) => (prev === next ? prev : next));
-  });
-
-  const items = projects.map((p) => ({
-    src: p.cover,
-    alt: p.coverAlt,
-    title: p.title,
-  }));
-
-  const handleChange = useCallback((index) => {
-    setActive(index);
-  }, []);
 
   const handleSelect = useCallback(
     (index) => {
       if (leaving.current) return;
       leaving.current = true;
-      triggerSound("pop");
+      triggerSound('pop');
       // the card grows into focus first, then the case study opens
       window.setTimeout(() => navigate(projects[index].to), 520);
     },
     [navigate, projects, triggerSound],
   );
 
+  const items = cardUrls
+    ? projects.map((p, i) => ({ src: cardUrls[i], alt: `${p.title}: ${p.tagline}`, title: p.title }))
+    : null;
+
   return (
-    <div
-      ref={trackRef}
-      className={scrollMode ? styles.track : undefined}
-      style={scrollMode ? { "--slides": projects.length } : undefined}
-    >
-      <div className={`${styles.wrap} ${scrollMode ? styles.pinned : ""}`}>
-        <div className={styles.stage} data-cursor-hover="true">
-          <FlexCarousel
-            items={items}
-            preset="liquid"
-            intro="rise"
-            cardHeight={0.8}
-            gap={20}
-            radius={18}
-            fit="natural"
-            squeeze={0.12}
-            captions={false}
-            captureWheel={false}
-            focusOnClick
-            onChange={handleChange}
-            onSelect={handleSelect}
-            index={scrollMode ? scrollIndex : undefined}
-          />
+    <div className={styles.wrap}>
+      <p className={styles.hint} aria-hidden="true">
+        <span className={styles.hintIcon}>
+          <Hand size={14} strokeWidth={1.75} />
+        </span>
+        <span className={styles.hintDesktop}>Hold and drag to explore</span>
+        <span className={styles.hintTouch}>Swipe to explore</span>
+        <span className={styles.hintArrows}>← →</span>
+      </p>
+
+        <div ref={stageRef} className={styles.stage} data-cursor-hover="true" aria-hidden="true">
+          {items && (
+            <FlexCarousel
+              items={items}
+              preset="liquid"
+              intro="rise"
+              cardHeight={cardHeight}
+              gap={28}
+              radius={20}
+              fit="natural"
+              squeeze={0.12}
+              captions={false}
+              captureWheel={false}
+              focusOnClick
+              onSelect={handleSelect}
+            />
+          )}
         </div>
 
-        <div className={styles.info}>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={project.id}
-              className={styles.text}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <h3 className={styles.title}>{project.title}</h3>
-              <p className={styles.desc}>{project.summary}</p>
-            </motion.div>
-          </AnimatePresence>
-          <Link
-            to={project.to}
-            onClick={() => triggerSound("pop")}
-            className={styles.cta}
-            data-cursor-hover="true"
-          >
-            <span>Read case study</span>
-            <ArrowUpRight size={15} />
-          </Link>
-        </div>
-      </div>
+        {/* the same projects as real links, for keyboards and screen readers */}
+        <ul className={styles.srList}>
+          {projects.map((p) => (
+            <li key={p.id}>
+              <Link to={p.to}>
+                {p.title}. {p.tagline} {p.story} View case study
+              </Link>
+            </li>
+          ))}
+        </ul>
     </div>
   );
 }
@@ -132,10 +135,10 @@ WorkCarousel.propTypes = {
     PropTypes.shape({
       id: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
-      summary: PropTypes.string.isRequired,
+      tagline: PropTypes.string.isRequired,
+      story: PropTypes.string.isRequired,
       to: PropTypes.string.isRequired,
       cover: PropTypes.string.isRequired,
-      coverAlt: PropTypes.string.isRequired,
     }),
   ).isRequired,
 };

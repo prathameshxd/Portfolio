@@ -23,6 +23,10 @@
   line-height: 1.65;
 }
 
+.cardRow + .cardRow {
+  margin-top: 2rem;
+}
+
 .projectsSection {
   padding: 1.5rem 2rem 5rem;
   max-width: 1120px;
