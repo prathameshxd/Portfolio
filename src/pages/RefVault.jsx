@@ -15,6 +15,7 @@ import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import { useStudio } from '../context/StudioContext';
 import { SVG } from '../components/refvault/svgs';
+import Film from '../components/refvault/Film';
 import styles from './RefVault.module.css';
 
 /* RefVault case study. Mirrors the "📰 Case study" page in the RefVault Figma file:
@@ -421,6 +422,21 @@ function Hero({ onZoom }) {
   );
 }
 Hero.propTypes = { onZoom: PropTypes.func.isRequired };
+
+function ProductFilm() {
+  return (
+    <section id="film" aria-label="Product film" className={`${styles.section} ${styles.dark} ${styles.filmSection}`}>
+      <Reveal className={styles.filmInner} y={40}>
+        <Film
+          src="/videos/refvault-film.mp4"
+          poster={`${IMG}/film-poster.webp`}
+          label="RefVault in 22 seconds"
+          description="RefVault product film: references saved everywhere and found nowhere, then saving a page from the browser, sorting it by project with its palette and source, and an AI tool designing from those references."
+        />
+      </Reveal>
+    </section>
+  );
+}
 
 function Overview() {
   return (
@@ -1067,6 +1083,7 @@ export default function RefVault() {
       </Helmet>
 
       <Hero onZoom={onZoom} />
+      <ProductFilm />
       <Overview />
       <Journey />
       <Problem onZoom={onZoom} />
