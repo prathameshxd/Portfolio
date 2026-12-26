@@ -83,6 +83,13 @@ function drawCover(ctx, img, x, y, w, h, r) {
   ctx.restore();
 }
 
+/* Where the cover sits on the drawn card, so a film can be played in the same place. */
+export function coverBox(stacked) {
+  const w = stacked ? 1000 - PAD * 2 : Math.round((W - PAD * 2 - GAP) * 0.608);
+  const h = stacked ? Math.round(w / (16 / 10.5)) : H - PAD * 2;
+  return { x: PAD, y: PAD, w, h, r: RADIUS - 16 };
+}
+
 function drawShell(ctx, w, h) {
   roundRect(ctx, 1, 1, w - 2, h - 2, RADIUS);
   ctx.fillStyle = '#ffffff';

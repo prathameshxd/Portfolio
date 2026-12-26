@@ -1,0 +1,193 @@
+/* --s is how big the phone is, 1 is 390 x 844. It fits the height of the window it stands in. */
+.wrap {
+  --s: 0.76;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+@supports (width: calc(1px * tan(atan2(1px, 1px)))) {
+  .wrap {
+    --s: clamp(0.56, tan(atan2(100svh - 190px, 844px)), 0.92);
+  }
+}
+/* the hardware: a metal rim, a black edge, and buttons on the sides */
+.device {
+  --u: calc(1px * var(--s));
+  position: relative;
+  padding: calc(3.5 * var(--u));
+  border-radius: calc(70 * var(--u));
+  background: linear-gradient(100deg, #6d727d, #c9ccd3 6%, #7d828d 14%, #8d929c 50%, #7d828d 86%, #d3d6dc 94%, #6d727d);
+  box-shadow: 0 46px 70px -38px rgba(8, 12, 30, 0.6);
+}
+.device::before,
+.device::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: calc(4 * var(--u));
+}
+.device::before {
+  left: calc(-3 * var(--u));
+  top: calc(150 * var(--u));
+  height: calc(200 * var(--u));
+  border-radius: calc(3 * var(--u)) 0 0 calc(3 * var(--u));
+  background: linear-gradient(#858a95 16%, transparent 16% 29%, #858a95 29% 61%, transparent 61% 68%, #858a95 68%);
+}
+.device::after {
+  right: calc(-3 * var(--u));
+  top: calc(238 * var(--u));
+  height: calc(98 * var(--u));
+  border-radius: 0 calc(3 * var(--u)) calc(3 * var(--u)) 0;
+  background: #858a95;
+}
+.wrap {
+  position: relative;
+  z-index: 0;
+}
+.body {
+  position: relative;
+  box-sizing: content-box;
+  width: calc(390 * var(--u));
+  height: calc(844 * var(--u));
+  border: calc(11 * var(--u)) solid #050608;
+  border-radius: calc(66 * var(--u));
+  overflow: hidden;
+  background: linear-gradient(#f8f8f9, #e9ebef);
+}
+.glass {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+}
+.screen {
+  display: block;
+  width: 390px;
+  height: 844px;
+  border: 0;
+}
+.chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #111318;
+}
+.time {
+  position: absolute;
+  left: 30px;
+  top: 20px;
+  width: 60px;
+  text-align: center;
+  font: 600 16.5px/24px var(--font);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.signs {
+  position: absolute;
+  right: 28px;
+  top: 25px;
+}
+.island {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: 122px;
+  height: 36px;
+  margin-left: -61px;
+  border-radius: 18px;
+  background: #000;
+  transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1), margin 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.island.open {
+  width: 150px;
+  margin-left: -75px;
+}
+.lens {
+  position: absolute;
+  right: 11px;
+  top: 11.5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #2c3a66, #10131f 55%, #07080c);
+}
+.mic {
+  position: absolute;
+  left: 15px;
+  top: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff9f0a;
+  opacity: 0;
+  scale: 0.4;
+  transition: opacity 0.3s, scale 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.open .mic {
+  opacity: 1;
+  scale: 1;
+}
+.homebar {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 136px;
+  height: 5px;
+  margin-left: -68px;
+  border-radius: 3px;
+  background: #0c0e13;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.bar {
+  display: flex;
+  gap: 0.5rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0c0e13;
+  font: 600 0.95rem/1 var(--font);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.icon {
+  width: 44px;
+  padding: 0;
+}
+@media (max-width: 900px) {
+  .wrap {
+    --s: 0.76;
+  }
+}
+@media (max-width: 370px) {
+  .wrap {
+    --s: 0.68;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .island,
+  .mic,
+  .btn {
+    transition: none;
+  }
+}

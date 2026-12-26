@@ -41,7 +41,8 @@
   min-height: clamp(260px, 30vw, 400px);
 }
 
-.media img {
+.media img,
+.media video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -51,7 +52,12 @@
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.card:hover .media img {
+.media[data-playing] img {
+  opacity: 0;
+}
+
+.card:hover .media img,
+.card:hover .media video {
   transform: scale(1.035);
 }
 
@@ -152,6 +158,7 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .media img,
+  .media video,
   .arrow {
     transition: none;
   }

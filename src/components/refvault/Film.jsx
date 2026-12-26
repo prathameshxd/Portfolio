@@ -5,17 +5,18 @@ import { Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import styles from './Film.module.css';
 
 /*
- * Product film. Plays silently while it is on screen and pauses when it leaves.
+ * Product film. Plays while it is on screen and pauses when it leaves: silently, or with its sound when it is `spoken`.
+ * Browsers may refuse sound until the visitor has clicked once on the site. Then the play button waits on the poster.
  * Nothing downloads until it first plays; people who prefer reduced motion or
  * have data saver on start it themselves.
  */
-export default function Film({ src, poster, label, description }) {
+export default function Film({ src, poster, label, description, spoken = false }) {
   const reduce = useReducedMotion();
   const videoRef = useRef(null);
   const barRef = useRef(null);
   const heldRef = useRef(false); // the viewer paused it (or it ended): don't restart on scroll
   const [status, setStatus] = useState('idle'); // idle | playing | paused | ended
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(!spoken);
 
   const play = () => {
     // Autoplay can be refused (e.g. low power mode); the play button stays available.
@@ -119,4 +120,6 @@ Film.propTypes = {
   poster: PropTypes.string.isRequired,
   label: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
+  /** It has a voice-over: it starts with the sound on. */
+  spoken: PropTypes.bool,
 };

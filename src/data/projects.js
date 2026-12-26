@@ -1,6 +1,19 @@
 // One source for the project cards on Home and Work.
 export const PROJECTS = [
   {
+    id: 'nivo',
+    category: 'Voice-first assistant',
+    title: 'Nivo',
+    tagline: 'Say what you need. It does the running around.',
+    story:
+      'An assistant for everyday buying in India. It goes to the apps you already use, gets things ready and keeps track until they arrive.',
+    to: '/projects/nivo',
+    cover: '/images/nivo/thumbnail.webp',
+    /* the cover, moving: it begins on the same picture as the still */
+    film: '/images/nivo/cover.mp4',
+    coverAlt: 'A phone on blue with the N of Nivo in the middle of its light screen',
+  },
+  {
     id: 'refvault',
     category: 'Desktop app · Browser extension',
     title: 'RefVault',

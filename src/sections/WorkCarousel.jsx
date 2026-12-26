@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Hand } from 'lucide-react';
 import { useStudio } from '../context/StudioContext';
 import FlexCarousel from '../components/FlexCarousel/FlexCarousel';
-import { drawProjectCard } from '../components/ProjectCard/drawProjectCard';
+import { coverBox, drawProjectCard } from '../components/ProjectCard/drawProjectCard';
 import styles from './WorkCarousel.module.css';
 
 function useMedia(query) {
@@ -83,7 +83,7 @@ export default function WorkCarousel({ projects }) {
   );
 
   const items = cardUrls
-    ? projects.map((p, i) => ({ src: cardUrls[i], alt: `${p.title}: ${p.tagline}`, title: p.title }))
+    ? projects.map((p, i) => ({ src: cardUrls[i], alt: `${p.title}: ${p.tagline}`, title: p.title, film: p.film && { src: p.film, ...coverBox(narrow) } }))
     : null;
 
   return (
@@ -139,6 +139,7 @@ WorkCarousel.propTypes = {
       story: PropTypes.string.isRequired,
       to: PropTypes.string.isRequired,
       cover: PropTypes.string.isRequired,
+      film: PropTypes.string,
     }),
   ).isRequired,
 };

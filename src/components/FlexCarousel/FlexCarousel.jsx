@@ -466,6 +466,45 @@ const FlexCarousel = ({
     const focus = { index: -1, pending: -1, t: 0, v: 0, target: 0 };
     let instances = [];
 
+    /* item.film = { src, x, y, w, h, r }: a silent loop played inside that box of the picture. */
+    const playFilm = (slot, image) => {
+      const { src, x, y, w, h, r } = slot.item.film;
+      const video = document.createElement('video');
+      if (!video.requestVideoFrameCallback) return;
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto', src });
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      // an empty corner would turn black on the way to the graphics card
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(image, 0, 0);
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      ctx.clip();
+      const show = () => {
+        if (!alive || !slots.includes(slot)) return;
+        const scale = Math.max(w / video.videoWidth, h / video.videoHeight);
+        const dw = video.videoWidth * scale;
+        ctx.drawImage(video, x + (w - dw) / 2, y, dw, video.videoHeight * scale);
+        slot.texture.image = canvas;
+        slot.texture.needsUpdate = true;
+        dirty = true;
+        start();
+        video.requestVideoFrameCallback(show);
+      };
+      video.requestVideoFrameCallback(show);
+      slot.video = video;
+      if (visible) video.play().catch(() => {});
+    };
+    const playFilms = () =>
+      slots.forEach(({ video }) => {
+        if (!video) return;
+        if (visible) video.play().catch(() => {});
+        else video.pause();
+      });
+
     const loadSlot = (item, index) => {
       const texture = new Texture(gl, {
         generateMipmaps: true,
@@ -514,6 +553,7 @@ const FlexCarousel = ({
           slot.color = [0.5, 0.5, 0.5];
         }
         slot.loaded = true;
+        if (item.film && !reducedMotion) playFilm(slot, image);
         dirty = true;
         start();
       };
@@ -527,6 +567,8 @@ const FlexCarousel = ({
       slot.dispose = () => {
         image.onload = null;
         image.onerror = null;
+        slot.video?.pause();
+        slot.video?.removeAttribute('src');
         gl.deleteTexture(texture.texture);
       };
       return slot;
@@ -1211,6 +1253,7 @@ const FlexCarousel = ({
     resizeObserver.observe(container);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      playFilms();
       start();
     });
     intersectionObserver.observe(container);

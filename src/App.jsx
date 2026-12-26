@@ -14,6 +14,7 @@ const Work = lazy(() => import('./pages/Work'));
 const Session = lazy(() => import('./pages/Session'));
 const PathParcel = lazy(() => import('./pages/PathParcel'));
 const RefVault = lazy(() => import('./pages/RefVault'));
+const Nivo = lazy(() => import('./pages/Nivo'));
 const Contact = lazy(() => import('./pages/Contact'));
 const About = lazy(() => import('./pages/About'));
 const Privacy = lazy(() => import('./pages/Privacy'));
@@ -116,6 +117,14 @@ function AnimatedRoutes() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <RefVault />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/projects/nivo"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <Nivo />
               </Suspense>
             }
           />

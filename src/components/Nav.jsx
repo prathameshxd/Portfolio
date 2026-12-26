@@ -24,7 +24,7 @@ export default function Nav() {
 
   const { pathname } = useLocation();
   // Light nav while it floats over the painted sky (home and contact).
-  const onHero = (pathname === '/' || pathname === '/contact' || pathname === '/projects/refvault') && !isScrolled && !isOpen;
+  const onHero = (pathname === '/' || pathname === '/contact' || pathname === '/projects/refvault' || pathname === '/projects/nivo') && !isScrolled && !isOpen;
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
