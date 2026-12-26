@@ -222,10 +222,10 @@ function Made() {
             </ul>
           </div>
           <div>
-            <h4>Waiting for</h4>
+            <h4>Next</h4>
             <ul>
-              <li>API access from Swiggy</li>
-              <li>API access from Zomato</li>
+              <li>A reply from District</li>
+              <li>Asking Swiggy for access</li>
               <li>Tests with real voices</li>
             </ul>
           </div>
