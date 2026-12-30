@@ -12,7 +12,7 @@ const RADIUS = 44;
 const FONTS = {
   mono: "500 27px 'JetBrains Mono', monospace",
   title: "500 80px 'Schibsted Grotesk', sans-serif",
-  tagline: "italic 400 58px 'Instrument Serif', Georgia, serif",
+  tagline: "500 48px 'Schibsted Grotesk', sans-serif",
   story: "400 36px 'Schibsted Grotesk', sans-serif",
   link: "400 30px 'JetBrains Mono', monospace",
 };
@@ -107,7 +107,7 @@ async function drawStacked(project, img) {
   const F = {
     mono: "500 26px 'JetBrains Mono', monospace",
     title: "500 66px 'Schibsted Grotesk', sans-serif",
-    tagline: "italic 400 50px 'Instrument Serif', Georgia, serif",
+    tagline: "500 44px 'Schibsted Grotesk', sans-serif",
     story: "400 33px 'Schibsted Grotesk', sans-serif",
     link: "400 29px 'JetBrains Mono', monospace",
   };

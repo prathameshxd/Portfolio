@@ -24,9 +24,6 @@ export default function Home() {
       {/* ================= MEADOW SKY HERO ================= */}
       <SkyHero />
 
-      {/* ================= THREE THINGS I CARE ABOUT ================= */}
-      <BringToTable />
-
       {/* ================= SELECTED WORK ================= */}
       <section id="selected-work" className={styles.sectionWrap}>
         <div className={styles.sectionTop}>
@@ -49,6 +46,9 @@ export default function Home() {
 
         <WorkCarousel projects={PROJECTS} />
       </section>
+
+      {/* ================= WHAT I BRING TO THE TABLE ================= */}
+      <BringToTable />
 
       {/* ================= EXPERIENCE ================= */}
       <ExperienceList />
