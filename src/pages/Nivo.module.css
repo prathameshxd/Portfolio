@@ -626,6 +626,147 @@
   color: #c6ccd8;
 }
 
+/* ------------------------------------------------ thanks for listening */
+.closing {
+  --mark: min(28vw, 43svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.25rem, 4svh, 2.5rem);
+  min-height: max(100svh, 560px);
+  padding: calc(var(--nav-height, 80px) + 1.5rem) clamp(1.25rem, 4vw, 5rem) clamp(2rem, 3.6vw, 4rem);
+  background: var(--blue);
+  color: #fff;
+  overflow: clip;
+}
+.closingTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 2rem;
+  font-size: clamp(1rem, 1.21vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  opacity: 0.88;
+}
+.closingTop b {
+  font-weight: 700;
+  margin-right: 0.35em;
+}
+.closingMark {
+  align-self: center;
+  display: flex;
+  gap: calc(var(--mark) * 0.056);
+}
+.closingMark i {
+  width: calc(var(--mark) * 0.44);
+  height: var(--mark);
+  background: #fff;
+  opacity: 0;
+  transition: transform 1.8s var(--ease), opacity 0.35s linear;
+}
+.closingMark i:first-child {
+  border-radius: 0 100% 0 0 / 0 54% 0 0;
+  transform: translateX(-100%);
+}
+.closingMark i:last-child {
+  border-radius: 0 0 0 100% / 0 0 0 54%;
+  transform: translateX(100%);
+}
+.closing[data-seen] .closingMark i {
+  opacity: 1;
+  transform: none;
+}
+.closingEnd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2.5rem;
+}
+.page .closing h2 {
+  font-size: clamp(3.4rem, min(8vw, 13.4svh), 9rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.closing h2 span {
+  opacity: 0.18;
+  transition: opacity 0.45s linear;
+}
+.closing[data-seen] h2 span {
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+.closing[data-seen] h2 span:nth-of-type(2) {
+  transition-delay: 0.9s;
+}
+.closing[data-seen] h2 span:nth-of-type(3) {
+  transition-delay: 1.3s;
+}
+.closing h2 i {
+  font-style: normal;
+  color: #ea834f;
+  opacity: 0;
+}
+.closing[data-seen] h2 i {
+  opacity: 1;
+  animation: dot 1.4s linear 2s 3 backwards;
+}
+@keyframes dot {
+  0%, 100% { opacity: 0; }
+  15%, 75% { opacity: 1; }
+}
+.closingLinks {
+  display: grid;
+  justify-items: end;
+  flex: none;
+  font-size: clamp(1.05rem, 1.36vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.closingLinks p {
+  margin-bottom: 0.3rem;
+  font-size: max(0.75em, 0.875rem);
+  opacity: 0.88;
+}
+.closingLinks a {
+  padding: 0.14em 0;
+  color: #fff;
+  text-decoration: none;
+}
+.closingLinks a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .closingLinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+@media (max-width: 900px) {
+  .closing {
+    --mark: min(74vw, 34svh);
+  }
+  .closingTop,
+  .closingEnd {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .page .closing h2 {
+    font-size: clamp(3.4rem, 17vw, 7rem);
+  }
+  .closingLinks {
+    justify-items: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .closing[data-seen] h2 i {
+    animation: none;
+  }
+}
+
 /* ------------------------------------------------ phones and small windows */
 @media (max-width: 900px) {
   .hero {

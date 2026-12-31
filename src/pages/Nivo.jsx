@@ -1,6 +1,6 @@
 import { Fragment, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import Footer from '../components/Footer';
@@ -257,6 +257,42 @@ function Learned() {
   );
 }
 
+/** The last slide: the N closes again, and the thanks lights up a word at a time, as Nivo does when it hears you. */
+function Closing() {
+  const ref = useRef(null);
+  const seen = useInView(ref, { once: true, amount: 0.45 });
+  const reduce = useReducedMotion();
+  // this page is the live demo, so its address leads back to the phone you can talk to
+  const toDemo = (e) => {
+    const demo = document.getElementById('turn')?.closest('section');
+    if (!demo) return;
+    e.preventDefault();
+    demo.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+  return (
+    <section ref={ref} className={styles.closing} data-seen={seen || undefined} aria-labelledby="thanks">
+      <div className={styles.closingTop}>
+        <p><b>Nivo</b> Say what you need. Get the lowest price.</p>
+        <p>Prathamesh Patil · 2026</p>
+      </div>
+      <div className={styles.closingMark} aria-hidden="true"><i /><i /></div>
+      <div className={styles.closingEnd}>
+        <h2 id="thanks" aria-label="Thanks for listening.">
+          <span>Thanks</span> <span>for</span> <br /><span>listening</span><i>.</i>
+        </h2>
+        <div className={styles.closingLinks}>
+          <p>Try the live demo</p>
+          <a href="#turn" onClick={toDemo} data-cursor-hover="true">prathameshxd.vercel.app/projects/nivo</a>
+          <a href="https://www.behance.net/prathmeshpatila5" target="_blank" rel="noreferrer" data-cursor-hover="true">
+            behance.net/prathmeshpatila5<span className={styles.sr}> (opens in a new tab)</span>
+          </a>
+          <a href="mailto:prathmeshpatila5@gmail.com" data-cursor-hover="true">prathmeshpatila5@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Nivo() {
   return (
     <div className={styles.page}>
@@ -331,6 +367,7 @@ export default function Nivo() {
 
       <Made />
       <Learned />
+      <Closing />
       <Footer />
     </div>
   );
