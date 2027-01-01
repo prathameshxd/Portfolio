@@ -44,10 +44,13 @@ CoverFilm.propTypes = { src: PropTypes.string.isRequired };
 /* Split project card: the work on the left, the story on the right. */
 export default function ProjectCard({ project, eager = false, className = '' }) {
   const { triggerSound } = useStudio();
+  // a project with its own site opens there, in a new tab
+  const Tag = project.href ? 'a' : Link;
+  const target = project.href ? { href: project.href, target: '_blank', rel: 'noopener' } : { to: project.to };
 
   return (
-    <Link
-      to={project.to}
+    <Tag
+      {...target}
       className={`${styles.card} ${className}`}
       onClick={() => triggerSound?.('pop')}
       data-cursor-hover="true"
@@ -66,13 +69,15 @@ export default function ProjectCard({ project, eager = false, className = '' }) 
       <div className={styles.body}>
         <p className={styles.category}>{project.category}</p>
         <h3 className={styles.title}>{project.title}</h3>
-        <p className={styles.tagline}>{project.tagline}</p>
+        {project.tagline && <p className={styles.tagline}>{project.tagline}</p>}
         <p className={styles.story}>{project.story}</p>
         <span className={styles.link}>
-          View case study <span className={styles.arrow} aria-hidden="true">→</span>
+          {project.href ? `Open ${project.title}` : 'View case study'}{' '}
+          <span className={styles.arrow} aria-hidden="true">{project.href ? '↗' : '→'}</span>
+          {project.href && <span className={styles.srOnly}> (opens in a new tab)</span>}
         </span>
       </div>
-    </Link>
+    </Tag>
   );
 }
 
@@ -81,9 +86,10 @@ ProjectCard.propTypes = {
     id: PropTypes.string.isRequired,
     category: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired,
+    tagline: PropTypes.string,
     story: PropTypes.string.isRequired,
-    to: PropTypes.string.isRequired,
+    to: PropTypes.string,
+    href: PropTypes.string,
     cover: PropTypes.string.isRequired,
     coverAlt: PropTypes.string.isRequired,
     film: PropTypes.string,

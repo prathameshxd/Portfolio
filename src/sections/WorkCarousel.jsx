@@ -76,14 +76,25 @@ export default function WorkCarousel({ projects }) {
       if (leaving.current) return;
       leaving.current = true;
       triggerSound('pop');
+      const { href, to } = projects[index];
+      if (href) {
+        // its own site: a new tab, and this page stays ready for the next press
+        window.setTimeout(() => {
+          leaving.current = false;
+          const tab = window.open(href, '_blank');
+          if (tab) tab.opener = null;
+          else window.location.assign(href);
+        }, 520);
+        return;
+      }
       // the card grows into focus first, then the case study opens
-      window.setTimeout(() => navigate(projects[index].to), 520);
+      window.setTimeout(() => navigate(to), 520);
     },
     [navigate, projects, triggerSound],
   );
 
   const items = cardUrls
-    ? projects.map((p, i) => ({ src: cardUrls[i], alt: `${p.title}: ${p.tagline}`, title: p.title, film: p.film && { src: p.film, ...coverBox(narrow) } }))
+    ? projects.map((p, i) => ({ src: cardUrls[i], alt: `${p.title}: ${p.tagline ?? p.category}`, title: p.title, film: p.film && { src: p.film, ...coverBox(narrow) } }))
     : null;
 
   return (
@@ -120,9 +131,15 @@ export default function WorkCarousel({ projects }) {
         <ul className={styles.srList}>
           {projects.map((p) => (
             <li key={p.id}>
-              <Link to={p.to}>
-                {p.title}. {p.tagline} {p.story} View case study
-              </Link>
+              {p.href ? (
+                <a href={p.href} target="_blank" rel="noopener">
+                  {p.title}. {p.tagline ?? ''} {p.story} Open {p.title} in a new tab
+                </a>
+              ) : (
+                <Link to={p.to}>
+                  {p.title}. {p.tagline ?? ''} {p.story} View case study
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -135,9 +152,10 @@ WorkCarousel.propTypes = {
     PropTypes.shape({
       id: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
-      tagline: PropTypes.string.isRequired,
+      tagline: PropTypes.string,
       story: PropTypes.string.isRequired,
-      to: PropTypes.string.isRequired,
+      to: PropTypes.string,
+      href: PropTypes.string,
       cover: PropTypes.string.isRequired,
       film: PropTypes.string,
     }),

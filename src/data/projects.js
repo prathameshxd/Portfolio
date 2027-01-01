@@ -14,6 +14,18 @@ export const PROJECTS = [
     coverAlt: 'A phone on blue with the N of Nivo in the middle of its light screen',
   },
   {
+    id: 'mottl',
+    category: 'Component library',
+    title: 'Mottl',
+    story:
+      'A free library of 190+ React components. Copy a prompt, paste it into your coding agent, and the component is in your project.',
+    /* its own site, not a case study: the card opens it in a new tab */
+    href: 'https://mottl.js.org/',
+    cover: '/images/mottl/thumbnail.webp',
+    film: '/images/mottl/cover.mp4',
+    coverAlt: 'The Mottl home page in a window on yellow: React components for your coding agent',
+  },
+  {
     id: 'refvault',
     category: 'Desktop app · Browser extension',
     title: 'RefVault',

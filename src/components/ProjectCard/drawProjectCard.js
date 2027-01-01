@@ -116,10 +116,10 @@ async function drawStacked(project, img) {
 
   const probe = document.createElement('canvas').getContext('2d');
   probe.font = F.tagline;
-  const tag = wrap(probe, project.tagline, maxW);
+  const tag = project.tagline ? wrap(probe, project.tagline, maxW) : [];
   probe.font = F.story;
   const story = wrap(probe, project.story, maxW);
-  const textH = 26 + 34 + 66 + 26 + tag.length * 60 + 30 + story.length * 54 + 44 + 29;
+  const textH = 26 + 34 + 66 + 26 + (tag.length ? tag.length * 60 + 30 : 0) + story.length * 54 + 44 + 29;
   const CH = PAD + IH + 56 + textH + 60;
 
   const canvas = document.createElement('canvas');
@@ -146,13 +146,13 @@ async function drawStacked(project, img) {
   ctx.font = F.tagline;
   ctx.fillStyle = '#57554f';
   tag.forEach((line, i) => ctx.fillText(line, x, y + 42 + i * 60));
-  y += tag.length * 60 + 30;
+  y += (tag.length ? tag.length * 60 + 30 : 0);
   ctx.font = F.story;
   story.forEach((line, i) => ctx.fillText(line, x, y + 32 + i * 54));
   y += story.length * 54 + 44;
   ctx.font = F.link;
   ctx.fillStyle = '#141413';
-  ctx.fillText('View case study →', x, y + 26);
+  ctx.fillText(project.href ? `Open ${project.title} ↗` : 'View case study →', x, y + 26);
   return finish(canvas);
 }
 
@@ -200,14 +200,14 @@ export async function drawProjectCard(project, { stacked = false } = {}) {
   ctx.textBaseline = 'alphabetic';
 
   ctx.font = FONTS.tagline;
-  const taglineLines = wrap(ctx, project.tagline, maxW);
+  const taglineLines = project.tagline ? wrap(ctx, project.tagline, maxW) : [];
   ctx.font = FONTS.story;
   const storyLines = wrap(ctx, project.story, maxW);
 
   const blocks = [
     { h: 27, gap: 40 }, // category
     { h: 80, gap: 30 }, // title
-    { h: taglineLines.length * 68, gap: 40 },
+    { h: taglineLines.length * 68, gap: taglineLines.length ? 40 : 0 },
     { h: storyLines.length * 60, gap: 64 },
     { h: 30, gap: 0 }, // link
   ];
@@ -240,7 +240,7 @@ export async function drawProjectCard(project, { stacked = false } = {}) {
 
   ctx.font = FONTS.link;
   ctx.fillStyle = '#141413';
-  ctx.fillText('View case study →', x, y + 27);
+  ctx.fillText(project.href ? `Open ${project.title} ↗` : 'View case study →', x, y + 27);
 
   return finish(canvas);
 }
