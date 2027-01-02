@@ -46,10 +46,6 @@ export default function SkyHero() {
       </div>
 
       <div className={styles.content}>
-        <motion.p className={styles.hello} {...rise(0.05)}>
-          Hey, I&apos;m Prathamesh <span className={styles.wave}>👋</span>
-        </motion.p>
-
         <motion.h1 className={styles.title} {...rise(0.15)}>
           Designing calm products where <em>complex ideas</em> feel effortless.
         </motion.h1>
